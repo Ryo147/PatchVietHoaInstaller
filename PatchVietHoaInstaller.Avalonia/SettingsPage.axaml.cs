@@ -41,6 +41,7 @@ namespace VietHoaInstaller
             ChkMinimizeToTray.IsChecked = settings.MinimizeToTrayOnClose;
             ChkAutoCheckPatch.IsChecked = settings.AutoCheckPatchUpdate;
             TxtPatchCheckInterval.Text = Math.Max(15, settings.PatchCheckIntervalMinutes).ToString();
+            TxtMaxDownloadSpeed.Text = Math.Max(0, settings.MaxDownloadSpeedKBps).ToString();
             TxtRememberedFolder.Text = settings.GameFolders.Count == 0
                 ? "(chưa có)"
                 : $"{settings.GameFolders.Count} game đã ghi nhớ thư mục";
@@ -132,6 +133,22 @@ namespace VietHoaInstaller
             SettingsManager.Save(settings);
             ToastRequested?.Invoke("Đã lưu cài đặt");
             TraySettingsChanged?.Invoke();
+        }
+
+        private void TxtMaxDownloadSpeed_LostFocus(object? sender, RoutedEventArgs e)
+        {
+            if (_isLoading) return;
+
+            if (!int.TryParse(TxtMaxDownloadSpeed.Text, out int kbps) || kbps < 0)
+            {
+                kbps = 0;
+            }
+            TxtMaxDownloadSpeed.Text = kbps.ToString();
+
+            var settings = SettingsManager.Load();
+            settings.MaxDownloadSpeedKBps = kbps;
+            SettingsManager.Save(settings);
+            ToastRequested?.Invoke("Đã lưu cài đặt");
         }
 
         private async void BtnClearFolder_Click(object? sender, RoutedEventArgs e)

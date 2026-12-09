@@ -292,6 +292,9 @@ namespace VietHoaInstaller
             _cts = new CancellationTokenSource();
             var progress = CreateProgressReporter();
 
+            // Đọc lại mỗi lần cài để nhận ngay giới hạn tốc độ mới nếu người dùng vừa đổi ở trang Cài đặt.
+            _installer.MaxDownloadSpeedKBps = SettingsManager.Load().MaxDownloadSpeedKBps;
+
             try
             {
                 await _installer.InstallAsync(gameFolder, progress, _cts.Token);

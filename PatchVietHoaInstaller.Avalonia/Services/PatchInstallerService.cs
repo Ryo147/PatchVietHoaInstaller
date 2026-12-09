@@ -77,6 +77,9 @@ namespace VietHoaInstaller.Services
         /// <summary>Hash kỳ vọng của file zip patch, dùng để xác thực tính toàn vẹn sau khi tải xong. Để rỗng nếu chưa có, sẽ bỏ qua bước xác thực.</summary>
         public string ExpectedHash { get; set; } = "";
 
+        /// <summary>Giới hạn tốc độ tải (KB/s) lấy từ AppSettings.MaxDownloadSpeedKBps. 0 = không giới hạn.</summary>
+        public int MaxDownloadSpeedKBps { get; set; } = 0;
+
         /// <summary>Thuật toán hash tương ứng với ExpectedHash: "MD5" hoặc "SHA256" (mặc định).</summary>
         public string HashAlgorithmName { get; set; } = "SHA256";
 
@@ -634,6 +637,17 @@ namespace VietHoaInstaller.Services
             return $"{bytes,7:0.00} {sizes[order],-2}";
         }
 
+        /// <summary>ETA dạng mm:ss (hoặc h:mm:ss nếu quá 1 giờ). "--:--" khi chưa đủ dữ liệu để ước tính
+        /// (tốc độ = 0 hoặc không biết tổng dung lượng) — tránh hiện "00:00" gây hiểu nhầm sắp xong.</summary>
+        private static string FormatEta(long remainingBytes, double speedBytesPerSec)
+        {
+            if (speedBytesPerSec <= 0 || remainingBytes <= 0) return "--:--";
+            long totalSeconds = (long)(remainingBytes / speedBytesPerSec);
+            return totalSeconds >= 3600
+                ? $"{totalSeconds / 3600}:{totalSeconds / 60 % 60:00}:{totalSeconds % 60:00}"
+                : $"{totalSeconds / 60:00}:{totalSeconds % 60:00}";
+        }
+
         /// <summary>
         /// Lớp bọc ngoài DownloadWithResumeAndVerifyAsync: tự retry khi gặp lỗi mạng thoáng qua
         /// (mất kết nối giữa chừng, "unexpected EOF", timeout...). Vì DownloadWithResumeAndVerifyAsync
@@ -724,6 +738,17 @@ namespace VietHoaInstaller.Services
                 await fileStream.WriteAsync(buffer.AsMemory(0, bytesRead), ct);
                 totalRead += bytesRead;
 
+                // Giới hạn tốc độ (Cài đặt > Tải xuống): so elapsed thực tế của stopwatch với elapsed
+                // "được phép" ở tốc độ giới hạn cho số byte đã tải trong phiên này; ngủ phần chênh lệch
+                // nếu đang tải nhanh hơn mức cho phép.
+                if (MaxDownloadSpeedKBps > 0)
+                {
+                    double allowedMs = (totalRead - existingBytes) / (MaxDownloadSpeedKBps * 1024.0) * 1000;
+                    double aheadMs = allowedMs - stopwatch.Elapsed.TotalMilliseconds;
+                    if (aheadMs > 0)
+                        await Task.Delay((int)aheadMs, ct);
+                }
+
                 long currentMs = stopwatch.ElapsedMilliseconds;
 
                 // 1. TÍNH TỐC ĐỘ MẠNG RIÊNG (STRICT 100ms)
@@ -747,8 +772,9 @@ namespace VietHoaInstaller.Services
                     string downloadedStr = FormatBytes(totalRead);
                     string totalStr = totalBytes > 0 ? FormatBytes(totalBytes) : "Unknown";
                     string speedStr = FormatBytes(currentSpeed);
+                    string etaStr = FormatEta(totalBytes - totalRead, currentSpeed);
 
-                    progress.Report(new InstallProgress(overall, $"Đang tải: {downloadedStr} / {totalStr} • {speedStr}/s"));
+                    progress.Report(new InstallProgress(overall, $"Đang tải: {downloadedStr} / {totalStr} • {speedStr}/s • còn {etaStr}"));
                 }
             }
 

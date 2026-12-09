@@ -86,6 +86,26 @@
 				</StackPanel>
 			</Border>
 
+			<!-- ===== NHÓM: TẢI XUỐNG ===== -->
+			<Border Classes="SettingCard">
+				<StackPanel>
+					<TextBlock Text="TẢI XUỐNG" Classes="SectionHeader" Margin="0,0,0,12"/>
+					<Grid ColumnDefinitions="*,Auto">
+						<StackPanel Grid.Column="0">
+							<TextBlock Text="Giới hạn tốc độ tải (KB/s)" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
+							<TextBlock Text="0 = không giới hạn" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
+						</StackPanel>
+
+						<Border Grid.Column="1" Background="#FF2C3244" CornerRadius="6" Height="24" Width="55" VerticalAlignment="Center">
+							<TextBox x:Name="TxtMaxDownloadSpeed" Width="50" VerticalAlignment="Center"
+							         HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+							         LostFocus="TxtMaxDownloadSpeed_LostFocus" Background="#FF2C3244" Text="0"
+							         Foreground="White" BorderThickness="0" Height="20"/>
+						</Border>
+					</Grid>
+				</StackPanel>
+			</Border>
+
 			<!-- ===== NHÓM: CỬA SỔ ỨNG DỤNG ===== -->
 			<Border Classes="SettingCard">
 				<StackPanel>

@@ -39,6 +39,9 @@ namespace VietHoaInstaller.Models
         public int PatchCheckIntervalMinutes { get; set; } = 60;
         public bool MinimizeToTrayOnClose { get; set; } = true;
 
+        /// <summary>Giới hạn tốc độ tải patch (KB/s), áp dụng cho PatchInstallerService. 0 = không giới hạn.</summary>
+        public int MaxDownloadSpeedKBps { get; set; } = 0;
+
         /// <summary>Version Patch mới nhất ĐÃ THÔNG BÁO cho từng game (key = GameProfile.Name) — tránh báo lặp.</summary>
         public Dictionary<string, string> LastNotifiedPatchVersions { get; set; } = new();
     }
