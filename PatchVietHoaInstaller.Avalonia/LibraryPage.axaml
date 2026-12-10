@@ -18,49 +18,52 @@
 		<Border Grid.Row="2" Background="{StaticResource BorderBrush1}"/>
 
 		<ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
-			<ItemsControl x:Name="GameList">
+			<ItemsControl x:Name="GameList" Margin="0,18,0,0">
+				<!-- Lưới thẻ: WrapPanel tự xuống hàng theo độ rộng cửa sổ (3 cột ở 880px, 2 cột ở 640px) -->
+				<ItemsControl.ItemsPanel>
+					<ItemsPanelTemplate>
+						<WrapPanel Orientation="Horizontal"/>
+					</ItemsPanelTemplate>
+				</ItemsControl.ItemsPanel>
 				<ItemsControl.ItemTemplate>
 					<DataTemplate x:DataType="local:GameListItem">
-						<!-- Hàng phẳng: không viền, không nền, không bóng — chỉ 1 đường kẻ mảnh phía dưới ngăn cách -->
-						<Border Classes="LibraryRow" Background="Transparent" Padding="0,12">
-							<Grid ColumnDefinitions="Auto,12,*,10,Auto,12,90">
-
-								<!-- Ảnh bìa -->
-								<Border Grid.Column="0" Width="52" Height="52" CornerRadius="6" Background="#2A2F42">
-									<Rectangle RadiusX="5" RadiusY="5">
-										<Rectangle.Fill>
-											<ImageBrush Source="{Binding BannerImagePath, Converter={StaticResource BannerConverter}}"
-											            Stretch="UniformToFill"/>
-										</Rectangle.Fill>
-									</Rectangle>
+						<Border Classes="LibraryCard" Width="248" Margin="0,0,16,16" CornerRadius="10"
+						        Background="{StaticResource BgPanelBrush}" BorderBrush="{StaticResource BorderBrush1}"
+						        BorderThickness="1" ClipToBounds="True">
+							<StackPanel>
+								<!-- Ảnh bìa 16:9 (248 x 140) + nhãn trạng thái -->
+								<Border Height="140" CornerRadius="9,9,0,0">
+									<Border.Background>
+										<ImageBrush Source="{Binding BannerImagePath, Converter={StaticResource BannerConverter}}"
+										            Stretch="UniformToFill"/>
+									</Border.Background>
+									<Grid>
+										<!-- Game chưa có bản Việt hóa: phủ tối ảnh bìa để không trông như bấm được -->
+										<Border Background="#7311141C" IsVisible="{Binding !CanInstall}"/>
+										<Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8"
+										        Background="#B811141C" CornerRadius="10" Padding="8,2">
+											<TextBlock Text="{Binding BadgeText}" Foreground="{Binding StatusBrush}"
+											           FontSize="10.5" FontWeight="SemiBold"/>
+										</Border>
+									</Grid>
 								</Border>
 
-								<!-- Tên + trạng thái -->
-								<StackPanel Grid.Column="2" VerticalAlignment="Center">
+								<StackPanel Margin="12" Spacing="8">
+									<!-- Tên: tối đa 2 dòng, luôn giữ chỗ 2 dòng để các thẻ cùng chiều cao -->
 									<TextBlock Text="{Binding Name}" Foreground="{StaticResource TextPrimaryBrush}"
-									           FontSize="13.5" FontWeight="SemiBold"
-									           TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
-									<StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+									           FontSize="13.5" FontWeight="SemiBold" TextWrapping="Wrap"
+									           MaxLines="2" TextTrimming="CharacterEllipsis"
+									           LineHeight="18" Height="36"/>
+									<StackPanel Orientation="Horizontal" Height="16">
 										<Ellipse Width="6" Height="6" Fill="{Binding StatusBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
 										<TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="11"
-										           TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+										           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
 									</StackPanel>
+									<Button Content="Cài đặt" Classes="FlatCardButton"
+									        HorizontalAlignment="Stretch" IsEnabled="{Binding CanInstall}"
+									        Click="BtnInstallGame_Click" Tag="{Binding Profile}"/>
 								</StackPanel>
-
-								<!-- Nhãn Khả dụng / Sắp ra mắt -->
-								<TextBlock Grid.Column="4" Text="{Binding BadgeText}" Foreground="{Binding StatusBrush}"
-								           FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
-
-								<!-- Nút cài đặt -->
-								<Button Grid.Column="6" Content="Cài đặt" Classes="FlatCardButton"
-								        HorizontalAlignment="Stretch" VerticalAlignment="Center"
-								        IsEnabled="{Binding CanInstall}"
-								        Click="BtnInstallGame_Click" Tag="{Binding Profile}"/>
-
-								<!-- Đường kẻ phân dòng -->
-								<Border Grid.ColumnSpan="7" Height="1" Background="{StaticResource BorderBrush1}"
-								        VerticalAlignment="Bottom" Margin="0,0,0,-12"/>
-							</Grid>
+							</StackPanel>
 						</Border>
 					</DataTemplate>
 				</ItemsControl.ItemTemplate>

@@ -307,9 +307,9 @@
 			<Setter Property="LetterSpacing" Value="0.5" />
 		</Style>
 
-		<!-- Hàng trong danh sách game (LibraryPage): rê chuột tô nền rất nhạt -->
-		<Style Selector="Border.LibraryRow:pointerover">
-			<Setter Property="Background" Value="#12FFFFFF" />
+		<!-- Thẻ game trong LibraryPage: rê chuột sáng nhẹ viền -->
+		<Style Selector="Border.LibraryCard:pointerover">
+			<Setter Property="BorderBrush" Value="#3A4260" />
 		</Style>
 	</Application.Styles>
 </Application>
