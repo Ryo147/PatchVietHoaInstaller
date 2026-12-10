@@ -10,6 +10,17 @@ namespace VietHoaInstaller.Services
     /// </summary>
     public static class PlatformHelper
     {
+        /// <summary>Phiên bản app: "4.3.0", hoặc "4.3.0.1" khi là bản DATA (số thứ 4 &gt; 0, xem VERSIONING.md).
+        /// Dùng chung cho hiển thị, kiểm tra cập nhật và báo lỗi để cả 3 luôn khớp nhau.</summary>
+        public static string AppVersion
+        {
+            get
+            {
+                var v = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+                return v is null ? "0.0.0" : v.ToString(v.Revision > 0 ? 4 : 3);
+            }
+        }
+
         public static void OpenUrlInBrowser(string url)
         {
             if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))

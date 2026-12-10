@@ -12,8 +12,7 @@ namespace VietHoaInstaller
         private const string AppUpdateOwner = "Ryo147";
         private const string AppUpdateRepo = "PatchVietHoaInstaller";
 
-        private static string AppVersion =>
-            System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(4) ?? "0.0.0.0";
+        private static string AppVersion => PlatformHelper.AppVersion;
 
         private GitHubReleaseAsset? _pendingAsset;
         private string? _pendingHash;

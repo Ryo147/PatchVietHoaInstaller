@@ -25,8 +25,7 @@ namespace VietHoaInstaller
     /// </summary>
     public partial class HomePage : UserControl
     {
-        private static string AppVersion =>
-            System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "0.0.0";
+        private static string AppVersion => PlatformHelper.AppVersion;
 
         private readonly PatchInstallerService _installer = new();
         private CancellationTokenSource? _cts;

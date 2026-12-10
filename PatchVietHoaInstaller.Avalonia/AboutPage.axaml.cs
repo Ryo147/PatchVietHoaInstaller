@@ -6,8 +6,7 @@ namespace VietHoaInstaller
 {
     public partial class AboutPage : UserControl
     {
-        private static string AppVersion =>
-            System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "0.0.0";
+        private static string AppVersion => PlatformHelper.AppVersion;
 
         public AboutPage()
         {
