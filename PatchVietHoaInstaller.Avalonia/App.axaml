@@ -381,16 +381,38 @@
 
 		<!-- Thẻ game trong LibraryPage: viền mảnh, game đang chọn viền màu nhấn, ảnh phóng nhẹ khi rê chuột -->
 		<Style Selector="Border.LibraryCard">
+			<Setter Property="BorderThickness" Value="0" />
+		</Style>
+		<!-- Viền vẽ đè lên trên ảnh (không chừa khe giữa ảnh và viền) -->
+		<Style Selector="Border.Edge">
+			<Setter Property="BorderThickness" Value="1" />
+			<Setter Property="CornerRadius" Value="2" />
 			<Setter Property="BorderBrush" Value="#1FFFFFFF" />
+			<Setter Property="IsHitTestVisible" Value="False" />
 			<Setter Property="Transitions">
 				<Transitions><BrushTransition Property="BorderBrush" Duration="0:0:0.3"/></Transitions>
 			</Setter>
 		</Style>
-		<Style Selector="Border.LibraryCard:pointerover">
+		<Style Selector="Border.LibraryCard:pointerover Border.Edge">
 			<Setter Property="BorderBrush" Value="#59FFFFFF" />
 		</Style>
-		<Style Selector="Border.LibraryCard.Current">
+		<Style Selector="Border.LibraryCard.Current Border.Edge">
 			<Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+		</Style>
+		<!-- 4 khung góc: dài ra từ 0 tới 18px khi rê chuột (như ::before của bản HTML) -->
+		<Style Selector="Path.Corner">
+			<Setter Property="Width" Value="18" />
+			<Setter Property="Height" Value="18" />
+			<Setter Property="Stroke" Value="White" />
+			<Setter Property="StrokeThickness" Value="1" />
+			<Setter Property="IsHitTestVisible" Value="False" />
+			<Setter Property="RenderTransform" Value="scale(0.01)" />
+			<Setter Property="Transitions">
+				<Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.3" Easing="CubicEaseOut"/></Transitions>
+			</Setter>
+		</Style>
+		<Style Selector="Border.LibraryCard:pointerover Path.Corner">
+			<Setter Property="RenderTransform" Value="scale(1)" />
 		</Style>
 		<Style Selector="Image.CardImage">
 			<Setter Property="Stretch" Value="UniformToFill" />

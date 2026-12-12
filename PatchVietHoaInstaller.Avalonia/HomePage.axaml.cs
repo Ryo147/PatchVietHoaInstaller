@@ -4,6 +4,7 @@ using Avalonia.Controls.Documents;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using Avalonia.Media.Transformation;
 using Avalonia.Platform;
 using Avalonia.Platform.Storage;
 using System;
@@ -626,6 +627,8 @@ namespace VietHoaInstaller
         private const int BannerDecodeTargetWidth = 1800;
 
         /// <summary>Đổi ảnh banner theo game đang chọn. Nếu thiếu đường dẫn hoặc ảnh lỗi thì giữ nguyên ảnh cũ, không crash app.</summary>
+        private bool _artFlip;
+
         private async void UpdateBanner(string bannerImagePath)
         {
             if (string.IsNullOrWhiteSpace(bannerImagePath))
@@ -653,17 +656,18 @@ namespace VietHoaInstaller
                 if (requestId != _bannerRequestId)
                     return;
 
-                ((ImageBrush)BannerBorder.Background!).Source = bitmap;
                 BannerChanged?.Invoke(bitmap);
 
-                // Hiệu ứng mờ-dần khi banner đổi ảnh (Transition khai báo sẵn trong XAML lo phần animate).
-                // Phải đặt Opacity=1 ở tick dispatcher SAU (xem ghi chú tương tự trong SetStatus).
+                // Đổi chéo 2 lớp: lớp mới hiện dần + hạ từ 1,05 về 1; lớp cũ mờ đi (Transition trong XAML lo phần animate).
+                var next = _artFlip ? BannerBorder : BannerBorder2;
+                var prev = _artFlip ? BannerBorder2 : BannerBorder;
+                _artFlip = !_artFlip;
+                ((ImageBrush)next.Background!).Source = bitmap;
+                next.Opacity = 1;
+                next.RenderTransform = TransformOperations.Parse("scale(1)");
+                prev.Opacity = 0;
+                prev.RenderTransform = TransformOperations.Parse("scale(1.05)");
                 PlaySweep();
-                BannerBorder.Opacity = 0.15;
-                Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-                {
-                    BannerBorder.Opacity = 1;
-                }, Avalonia.Threading.DispatcherPriority.Render);
             }
             catch
             {
@@ -676,7 +680,7 @@ namespace VietHoaInstaller
         {
             if (UiTheme.ReduceMotion || Bounds.Width < 1 || Bounds.Height < 1) return;
             var p = e.GetPosition(this);
-            var t = (TranslateTransform)BannerBorder.RenderTransform!;
+            var t = (TranslateTransform)ArtHost.RenderTransform!;
             t.X = -(p.X / Bounds.Width - 0.5) * 16;
             t.Y = -(p.Y / Bounds.Height - 0.5) * 8;
         }
@@ -708,18 +712,23 @@ namespace VietHoaInstaller
             timer.Start();
         }
 
+        // Đường quét: Transition của TranslateTransform.Y (1,1s) chạy theo đồng hồ khung hình nên mượt hơn timer thủ công.
+        // Muốn về 0 mà không bị animate ngược thì tắt Transition tạm thời rồi bật lại ở khung sau.
         private void PlaySweep()
         {
             if (UiTheme.ReduceMotion) return;
             var t = (TranslateTransform)SweepLine.RenderTransform!;
+            var saved = t.Transitions;
+            t.Transitions = null;
             t.Y = 0;
-            SweepLine.Opacity = 0.8;
-            // Đặt đích ở tick sau để Transition có điểm xuất phát; Opacity đưa về 0 cũng ở tick đó.
-            Avalonia.Threading.Dispatcher.UIThread.Post(() => SweepLine.Opacity = 0, Avalonia.Threading.DispatcherPriority.Render);
-            var timer = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(16) };
-            int step = 0;
-            timer.Tick += (_, _) => { t.Y = 440.0 * (++step / 30.0); if (step >= 30) timer.Stop(); };
-            timer.Start();
+            SweepLine.Opacity = 0;
+            Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+            {
+                t.Transitions = saved;
+                SweepLine.Opacity = 0.85;
+                t.Y = 440;
+                Avalonia.Threading.DispatcherTimer.RunOnce(() => SweepLine.Opacity = 0, TimeSpan.FromMilliseconds(850));
+            }, Avalonia.Threading.DispatcherPriority.Render);
         }
 
         private void BuildCredits(GameProfile profile)

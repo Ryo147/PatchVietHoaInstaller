@@ -32,6 +32,8 @@ namespace VietHoaInstaller
         private Avalonia.Animation.Transitions? _contentOpacityTransitions;
         private Avalonia.Animation.Transitions? _contentTransformTransitions;
 
+        private bool _backdropFlip;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -56,8 +58,12 @@ namespace VietHoaInstaller
 
             _homePage.BannerChanged += bmp =>
             {
-                ((Avalonia.Media.ImageBrush)BlurBackdrop.Background!).Source = bmp;
-                BlurBackdrop.Opacity = 1;
+                var next = _backdropFlip ? BlurBackdrop : BlurBackdrop2;
+                var prev = _backdropFlip ? BlurBackdrop2 : BlurBackdrop;
+                _backdropFlip = !_backdropFlip;
+                ((Avalonia.Media.ImageBrush)next.Background!).Source = bmp;
+                next.Opacity = 1;
+                prev.Opacity = 0;
             };
 
             SetPage(_homePage);

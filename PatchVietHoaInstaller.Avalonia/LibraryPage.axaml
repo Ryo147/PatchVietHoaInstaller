@@ -8,7 +8,8 @@
 
 		<!-- Lưới ngang: ảnh 400px bên trái, thông tin bên phải (cao 227px) -->
 		<DataTemplate x:Key="GridTpl" x:DataType="local:GameListItem">
-			<Border Classes="LibraryCard" Classes.Current="{Binding IsCurrent}" Height="227" BorderThickness="1" CornerRadius="2" ClipToBounds="True">
+			<Border Classes="LibraryCard" Classes.Current="{Binding IsCurrent}" Height="227" CornerRadius="2" ClipToBounds="True">
+				<Grid>
 				<Grid ColumnDefinitions="400,*">
 					<Grid ClipToBounds="True">
 						<Image Classes="CardImage" Source="{Binding BannerImagePath, Converter={StaticResource BannerConverter}}"/>
@@ -26,12 +27,21 @@
 						</StackPanel>
 					</Border>
 				</Grid>
+				<Grid Margin="7" IsHitTestVisible="False">
+						<Path Classes="Corner" Data="M0,18 L0,0 L18,0" HorizontalAlignment="Left" VerticalAlignment="Top" RenderTransformOrigin="0%,0%"/>
+						<Path Classes="Corner" Data="M0,0 L18,0 L18,18" HorizontalAlignment="Right" VerticalAlignment="Top" RenderTransformOrigin="100%,0%"/>
+						<Path Classes="Corner" Data="M0,0 L0,18 L18,18" HorizontalAlignment="Left" VerticalAlignment="Bottom" RenderTransformOrigin="0%,100%"/>
+						<Path Classes="Corner" Data="M18,0 L18,18 L0,18" HorizontalAlignment="Right" VerticalAlignment="Bottom" RenderTransformOrigin="100%,100%"/>
+					</Grid>
+					<Border Classes="Edge"/>
+				</Grid>
 			</Border>
 		</DataTemplate>
 
 		<!-- Danh sách: ảnh 128px, một dòng (cao 74px) -->
 		<DataTemplate x:Key="ListTpl" x:DataType="local:GameListItem">
-			<Border Classes="LibraryCard" Classes.Current="{Binding IsCurrent}" Height="74" BorderThickness="1" CornerRadius="2" ClipToBounds="True">
+			<Border Classes="LibraryCard" Classes.Current="{Binding IsCurrent}" Height="74" CornerRadius="2" ClipToBounds="True">
+				<Grid>
 				<Grid ColumnDefinitions="128,*,Auto">
 					<Grid ClipToBounds="True">
 						<Image Classes="CardImage" Source="{Binding BannerImagePath, Converter={StaticResource BannerConverter}}"/>
@@ -48,13 +58,21 @@
 					<Button Grid.Column="2" Content="Cài đặt" Classes="FlatCardButton Accent" Margin="0,0,18,0" VerticalAlignment="Center"
 					        IsEnabled="{Binding CanInstall}" Click="BtnInstallGame_Click" Tag="{Binding Profile}"/>
 				</Grid>
+				<Grid Margin="7" IsHitTestVisible="False">
+						<Path Classes="Corner" Data="M0,18 L0,0 L18,0" HorizontalAlignment="Left" VerticalAlignment="Top" RenderTransformOrigin="0%,0%"/>
+						<Path Classes="Corner" Data="M0,0 L18,0 L18,18" HorizontalAlignment="Right" VerticalAlignment="Top" RenderTransformOrigin="100%,0%"/>
+						<Path Classes="Corner" Data="M0,0 L0,18 L18,18" HorizontalAlignment="Left" VerticalAlignment="Bottom" RenderTransformOrigin="0%,100%"/>
+						<Path Classes="Corner" Data="M18,0 L18,18 L0,18" HorizontalAlignment="Right" VerticalAlignment="Bottom" RenderTransformOrigin="100%,100%"/>
+					</Grid>
+					<Border Classes="Edge"/>
+				</Grid>
 			</Border>
 		</DataTemplate>
 
 		<!-- Lưới vuông: 3 cột, tên hiện khi rê chuột -->
 		<DataTemplate x:Key="SquareTpl" x:DataType="local:GameListItem">
-			<Border Classes="LibraryCard SqCard" Classes.Current="{Binding IsCurrent}" Height="225" Margin="0,0,12,12"
-			        BorderThickness="1" CornerRadius="2" ClipToBounds="True">
+			<Border Classes="LibraryCard SqCard" Classes.Current="{Binding IsCurrent}" Height="225" Margin="6,0,6,12"
+			        CornerRadius="2" ClipToBounds="True">
 				<Border.Styles>
 					<Style Selector="Border.SqCard Border#NameBar"><Setter Property="Opacity" Value="0"/></Style>
 					<Style Selector="Border.SqCard:pointerover Border#NameBar"><Setter Property="Opacity" Value="1"/></Style>
@@ -71,6 +89,13 @@
 					</Border>
 					<Button Opacity="0" Click="BtnInstallGame_Click" Tag="{Binding Profile}" IsEnabled="{Binding CanInstall}"
 					        HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+					<Grid Margin="7" IsHitTestVisible="False">
+						<Path Classes="Corner" Data="M0,18 L0,0 L18,0" HorizontalAlignment="Left" VerticalAlignment="Top" RenderTransformOrigin="0%,0%"/>
+						<Path Classes="Corner" Data="M0,0 L18,0 L18,18" HorizontalAlignment="Right" VerticalAlignment="Top" RenderTransformOrigin="100%,0%"/>
+						<Path Classes="Corner" Data="M0,0 L0,18 L18,18" HorizontalAlignment="Left" VerticalAlignment="Bottom" RenderTransformOrigin="0%,100%"/>
+						<Path Classes="Corner" Data="M18,0 L18,18 L0,18" HorizontalAlignment="Right" VerticalAlignment="Bottom" RenderTransformOrigin="100%,100%"/>
+					</Grid>
+					<Border Classes="Edge"/>
 				</Grid>
 			</Border>
 		</DataTemplate>
@@ -89,7 +114,7 @@
 		</Grid>
 
 		<TextBlock x:Name="TxtEmpty" Grid.Row="2" Text="Không có game nào khớp." Foreground="#A8FFFFFF" HorizontalAlignment="Center" Margin="0,40,0,0" IsVisible="False"/>
-		<ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+		<ScrollViewer x:Name="GameScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto" SizeChanged="GameScroll_SizeChanged">
 			<ItemsControl x:Name="GameList"/>
 		</ScrollViewer>
 	</Grid>

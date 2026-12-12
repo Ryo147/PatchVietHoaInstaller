@@ -5,25 +5,47 @@
 	<Grid RowDefinitions="44,440,*">
 
 		<!-- ẢNH GAME: nằm dưới thanh tiêu đề, mờ dần ở 20% cuối -->
-		<Border x:Name="BannerBorder" Grid.Row="1" IsHitTestVisible="False" Margin="-10,-10,-10,0">
-			<Border.RenderTransform>
-				<TranslateTransform X="0" Y="0"/>
-			</Border.RenderTransform>
-			<Border.Background>
-				<ImageBrush Stretch="UniformToFill" AlignmentY="Top"/>
-			</Border.Background>
-			<Border.OpacityMask>
+		<!-- Hai lớp ảnh đổi chéo nhau (crossfade 0,9s + phóng nhẹ 1,4s như bản HTML); ArtHost trượt mượt theo chuột -->
+		<Grid x:Name="ArtHost" Grid.Row="1" IsHitTestVisible="False" Margin="-10,-10,-10,0">
+			<Grid.RenderTransform>
+				<TranslateTransform X="0" Y="0">
+					<TranslateTransform.Transitions>
+						<Transitions>
+							<DoubleTransition Property="X" Duration="0:0:0.6" Easing="CubicEaseOut"/>
+							<DoubleTransition Property="Y" Duration="0:0:0.6" Easing="CubicEaseOut"/>
+						</Transitions>
+					</TranslateTransform.Transitions>
+				</TranslateTransform>
+			</Grid.RenderTransform>
+			<Grid.OpacityMask>
 				<LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
 					<GradientStop Color="#FF000000" Offset="0.8"/>
 					<GradientStop Color="#00000000" Offset="1"/>
 				</LinearGradientBrush>
-			</Border.OpacityMask>
-			<Border.Transitions>
-				<Transitions>
-					<DoubleTransition Property="Opacity" Duration="0:0:0.26"/>
-				</Transitions>
-			</Border.Transitions>
-		</Border>
+			</Grid.OpacityMask>
+			<Border x:Name="BannerBorder" Opacity="0" RenderTransformOrigin="50%,50%" RenderTransform="scale(1.05)">
+				<Border.Background>
+					<ImageBrush Stretch="UniformToFill" AlignmentY="Top"/>
+				</Border.Background>
+				<Border.Transitions>
+					<Transitions>
+						<DoubleTransition Property="Opacity" Duration="0:0:0.9" Easing="CubicEaseOut"/>
+						<TransformOperationsTransition Property="RenderTransform" Duration="0:0:1.4" Easing="CubicEaseOut"/>
+					</Transitions>
+				</Border.Transitions>
+			</Border>
+			<Border x:Name="BannerBorder2" Opacity="0" RenderTransformOrigin="50%,50%" RenderTransform="scale(1.05)">
+				<Border.Background>
+					<ImageBrush Stretch="UniformToFill" AlignmentY="Top"/>
+				</Border.Background>
+				<Border.Transitions>
+					<Transitions>
+						<DoubleTransition Property="Opacity" Duration="0:0:0.9" Easing="CubicEaseOut"/>
+						<TransformOperationsTransition Property="RenderTransform" Duration="0:0:1.4" Easing="CubicEaseOut"/>
+					</Transitions>
+				</Border.Transitions>
+			</Border>
+		</Grid>
 
 		<StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,24,40,0" IsHitTestVisible="False">
 			<TextBlock x:Name="TxtHudSys" FontSize="11" LetterSpacing="1.5" Foreground="#B8FFFFFF" FontFamily="Consolas,DejaVu Sans Mono,monospace"/>
@@ -36,11 +58,17 @@
 		<Border x:Name="SweepLine" Grid.Row="1" Height="1" VerticalAlignment="Top"
 		        Background="#CCFFFFFF" Opacity="0" IsHitTestVisible="False">
 			<Border.RenderTransform>
-				<TranslateTransform Y="0"/>
+				<TranslateTransform Y="0">
+					<TranslateTransform.Transitions>
+						<Transitions>
+							<DoubleTransition Property="Y" Duration="0:0:1.1" Easing="CubicEaseInOut"/>
+						</Transitions>
+					</TranslateTransform.Transitions>
+				</TranslateTransform>
 			</Border.RenderTransform>
 			<Border.Transitions>
 				<Transitions>
-					<DoubleTransition Property="Opacity" Duration="0:0:0.5"/>
+					<DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
 				</Transitions>
 			</Border.Transitions>
 		</Border>

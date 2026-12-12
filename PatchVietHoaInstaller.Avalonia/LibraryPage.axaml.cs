@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using System;
@@ -73,10 +74,20 @@ namespace VietHoaInstaller
             GameList.ItemTemplate = (IDataTemplate)Resources[key]!;
             GameList.ItemsPanel = tag switch
             {
-                "square" => new FuncTemplate<Panel?>(() => new UniformGrid { Columns = 3 }),
+                // WrapPanel + ItemWidth = (rộng + 12)/3: 3 cột đều nhau, khe 12px (thẻ có lề 6px mỗi bên, panel lùi -6px), hàng sát nhau.
+                "square" => new FuncTemplate<Panel?>(() => new WrapPanel { ItemWidth = SquareCellWidth(), Margin = new Thickness(-6, 0, -6, 0) }),
                 "list" => new FuncTemplate<Panel?>(() => new StackPanel { Spacing = 8 }),
                 _ => new FuncTemplate<Panel?>(() => new StackPanel { Spacing = 14 }),
             };
+        }
+
+        private double SquareCellWidth() => Math.Max(120, Math.Floor(((GameScroll?.Bounds.Width ?? 700) - 14 + 12) / 3));
+
+        // Đổi cỡ cửa sổ: cập nhật độ rộng ô của lưới vuông.
+        private void GameScroll_SizeChanged(object? sender, SizeChangedEventArgs e)
+        {
+            if (GameList.ItemsPanelRoot is WrapPanel { ItemWidth: > 0 } wp)
+                wp.ItemWidth = SquareCellWidth();
         }
 
         private void BtnInstallGame_Click(object? sender, RoutedEventArgs e)
