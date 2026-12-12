@@ -1,21 +1,22 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="VietHoaInstaller.HomePage">
-	<Grid RowDefinitions="480,*">
+	<!-- Bố cục bám sát bản HTML đã duyệt: hàng 0 = vùng thanh tiêu đề (44px), hàng 1 = ảnh game 440px, hàng 2 = thân trang -->
+	<Grid RowDefinitions="44,440,*">
 
-		<!-- ===== NỀN: ảnh game làm mờ phủ toàn trang + lớp tối để chữ luôn đọc được ===== -->
-		<Border x:Name="BlurBackground" Grid.RowSpan="2" Margin="-40" IsHitTestVisible="False">
+		<!-- NỀN: ảnh game làm mờ + tối (tương đương blur 48 / brightness .38 của bản HTML) -->
+		<Border x:Name="BlurBackground" Grid.RowSpan="3" Margin="-40" IsHitTestVisible="False">
 			<Border.Background>
 				<ImageBrush Stretch="UniformToFill"/>
 			</Border.Background>
 			<Border.Effect>
-				<BlurEffect Radius="40"/>
+				<BlurEffect Radius="48"/>
 			</Border.Effect>
 		</Border>
-		<Border Grid.RowSpan="2" Background="#CC0C0E13" IsHitTestVisible="False"/>
+		<Border Grid.RowSpan="3" Background="#B8070809" IsHitTestVisible="False"/>
 
-		<!-- ===== ẢNH GAME: tràn lên dưới thanh tiêu đề, mờ dần xuống đáy ===== -->
-		<Border x:Name="BannerBorder" Grid.Row="0" IsHitTestVisible="False" Margin="-10,-10,-10,0">
+		<!-- ẢNH GAME: nằm dưới thanh tiêu đề, mờ dần ở 20% cuối -->
+		<Border x:Name="BannerBorder" Grid.Row="1" IsHitTestVisible="False" Margin="-10,-10,-10,0">
 			<Border.RenderTransform>
 				<TranslateTransform X="0" Y="0"/>
 			</Border.RenderTransform>
@@ -24,8 +25,7 @@
 			</Border.Background>
 			<Border.OpacityMask>
 				<LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
-					<GradientStop Color="#FF000000" Offset="0.4"/>
-					<GradientStop Color="#4D000000" Offset="0.65"/>
+					<GradientStop Color="#FF000000" Offset="0.8"/>
 					<GradientStop Color="#00000000" Offset="1"/>
 				</LinearGradientBrush>
 			</Border.OpacityMask>
@@ -37,9 +37,9 @@
 		</Border>
 
 		<!-- Sci-Fi mức 1: khung góc HUD + đường quét mỗi khi đổi ảnh game -->
-		<Path Grid.Row="0" Data="M0,16 L0,0 L16,0" Stroke="#66FFFFFF" StrokeThickness="1" Margin="18,58,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False"/>
-		<Path Grid.Row="0" Data="M0,0 L16,0 L16,16" Stroke="#66FFFFFF" StrokeThickness="1" Margin="0,58,18,0" HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False"/>
-		<Border x:Name="SweepLine" Grid.Row="0" Height="1" VerticalAlignment="Top" Margin="0,44,0,0"
+		<Path Grid.Row="1" Data="M0,16 L0,0 L16,0" Stroke="#66FFFFFF" StrokeThickness="1" Margin="18,14,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False"/>
+		<Path Grid.Row="1" Data="M0,0 L16,0 L16,16" Stroke="#66FFFFFF" StrokeThickness="1" Margin="0,14,18,0" HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False"/>
+		<Border x:Name="SweepLine" Grid.Row="1" Height="1" VerticalAlignment="Top"
 		        Background="#CCFFFFFF" Opacity="0" IsHitTestVisible="False">
 			<Border.RenderTransform>
 				<TranslateTransform Y="0"/>
@@ -51,42 +51,41 @@
 			</Border.Transitions>
 		</Border>
 
-		<!-- Tên game + trạng thái + ghi công -->
-		<StackPanel Grid.Row="0" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="40,0,40,12" MaxWidth="800">
-			<TextBlock x:Name="TxtSelectedGame" Text="—"
-			           Foreground="White" FontSize="30" FontWeight="Light"
-			           HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-			<StackPanel Orientation="Horizontal" Margin="0,6,0,0" x:Name="StatusRow"
-			            HorizontalAlignment="Center" RenderTransformOrigin="50%,50%">
-				<StackPanel.RenderTransform>
-					<ScaleTransform ScaleX="1" ScaleY="1">
-						<ScaleTransform.Transitions>
-							<Transitions>
-								<DoubleTransition Property="ScaleX" Duration="0:0:0.18"/>
-								<DoubleTransition Property="ScaleY" Duration="0:0:0.18"/>
-							</Transitions>
-						</ScaleTransform.Transitions>
-					</ScaleTransform>
-				</StackPanel.RenderTransform>
-				<Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="{StaticResource WarnBrush}"
-				         Margin="0,0,6,0" VerticalAlignment="Center"/>
-				<TextBlock x:Name="TxtStatus" Text="Chưa cài đặt Việt hóa"
-				           Foreground="{StaticResource WarnBrush}" FontWeight="SemiBold"
-				           FontSize="12.5" VerticalAlignment="Center"/>
+		<!-- ===== THÂN TRANG: tên game, ghi công, thư mục, nút, tiến trình, nhật ký ===== -->
+		<Grid Grid.Row="2" Margin="90,10,90,16" RowDefinitions="Auto,14,Auto,8,34,14,52,Auto,12,1,8,*">
+
+			<StackPanel Grid.Row="0">
+				<TextBlock x:Name="TxtSelectedGame" Text="—"
+				           Foreground="White" FontSize="34" FontWeight="Light"
+				           HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+				<StackPanel Orientation="Horizontal" Margin="0,4,0,0" x:Name="StatusRow"
+				            HorizontalAlignment="Center" RenderTransformOrigin="50%,50%">
+					<StackPanel.RenderTransform>
+						<ScaleTransform ScaleX="1" ScaleY="1">
+							<ScaleTransform.Transitions>
+								<Transitions>
+									<DoubleTransition Property="ScaleX" Duration="0:0:0.18"/>
+									<DoubleTransition Property="ScaleY" Duration="0:0:0.18"/>
+								</Transitions>
+							</ScaleTransform.Transitions>
+						</ScaleTransform>
+					</StackPanel.RenderTransform>
+					<Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="{StaticResource WarnBrush}"
+					         Margin="0,0,6,0" VerticalAlignment="Center"/>
+					<TextBlock x:Name="TxtStatus" Text="Chưa cài đặt Việt hóa"
+					           Foreground="{StaticResource WarnBrush}" FontWeight="SemiBold"
+					           FontSize="12.5" VerticalAlignment="Center"/>
+				</StackPanel>
+				<TextBlock x:Name="TxtApplicableVersion" Text=""
+				           Foreground="{StaticResource TextMutedBrush}" FontSize="11"
+				           HorizontalAlignment="Center" Margin="0,3,0,0" IsVisible="False"/>
+				<Grid x:Name="CreditsPanel" Margin="0,12,0,0" ColumnDefinitions="*,20,1.5*"/>
 			</StackPanel>
-			<TextBlock x:Name="TxtApplicableVersion" Text=""
-			           Foreground="{StaticResource TextMutedBrush}" FontSize="11"
-			           HorizontalAlignment="Center" Margin="0,4,0,0" IsVisible="False"/>
-			<Grid x:Name="CreditsPanel" Margin="0,12,0,0" HorizontalAlignment="Center" ColumnDefinitions="Auto,12,Auto"/>
-		</StackPanel>
 
-		<!-- ===== PHẦN THÂN ===== -->
-		<Grid Grid.Row="1" Margin="90,8,90,16" RowDefinitions="Auto,10,34,18,52,Auto,16,1,10,*">
+			<TextBlock x:Name="LblFolderLabel" Grid.Row="2" Text="Thư mục game:"
+			           Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
 
-			<TextBlock x:Name="LblFolderLabel" Grid.Row="0" Text="Thư mục game:"
-			           Foreground="{StaticResource TextPrimaryBrush}" FontSize="13.5"/>
-
-			<Grid Grid.Row="2" ColumnDefinitions="*,10,Auto,10,Auto">
+			<Grid Grid.Row="4" ColumnDefinitions="*,10,Auto,10,Auto">
 				<TextBox x:Name="TxtGamePath" Grid.Column="0" Classes="PathTextBox"
 				         Text="Nhấp Chọn... để cài đặt thư mục cần cài đặt Việt hóa"
 				         TextWrapping="NoWrap" Foreground="White"/>
@@ -96,30 +95,26 @@
 				        Classes="BrowseButton" Click="BtnBrowse_Click"/>
 			</Grid>
 
-			<Grid Grid.Row="4" ColumnDefinitions="*,14,*">
+			<Grid Grid.Row="6" ColumnDefinitions="*,14,*">
 				<Button x:Name="BtnInstall" Grid.Column="0" Content="Cài Việt hóa"
-						Classes="PrimaryButton" Height="52"
-						HorizontalAlignment="Stretch"
-						Click="BtnInstall_Click"/>
+				        Classes="PrimaryButton" Height="52" HorizontalAlignment="Stretch"
+				        Click="BtnInstall_Click"/>
 				<Button x:Name="BtnUninstall" Grid.Column="2" Content="Gỡ Việt Hóa"
-						Classes="SecondaryButton" Height="52"
-						HorizontalAlignment="Stretch"
-						Click="BtnUninstall_Click"
-						IsEnabled="False"/>
+				        Classes="SecondaryButton" Height="52" HorizontalAlignment="Stretch"
+				        Click="BtnUninstall_Click" IsEnabled="False"/>
 			</Grid>
 
-			<StackPanel Grid.Row="5" x:Name="PanelProgress" IsVisible="False" Margin="0,16,0,0">
+			<StackPanel Grid.Row="7" x:Name="PanelProgress" IsVisible="False" Margin="0,14,0,0">
 				<Grid ColumnDefinitions="Auto,*,Auto,Auto">
 					<TextBlock Grid.Column="0" Text="Đang cài đặt:" Foreground="{StaticResource TextMutedBrush}"
 					           FontSize="12.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
 					<Grid Grid.Column="1" VerticalAlignment="Center">
 						<ProgressBar x:Name="ProgressInstall" Minimum="0" Maximum="100" Value="0" MinHeight="8" Height="8" CornerRadius="0"/>
-						<!-- Các khe dọc tạo cảm giác thanh chia đoạn -->
 						<Border Height="8" IsHitTestVisible="False">
 							<Border.Background>
-								<DrawingBrush TileMode="Tile" DestinationRect="0,0,10,8">
+								<DrawingBrush TileMode="Tile" DestinationRect="0,0,8,8">
 									<DrawingBrush.Drawing>
-										<GeometryDrawing Brush="#FF0C0E13" Geometry="M8,0 L10,0 L10,8 L8,8 Z"/>
+										<GeometryDrawing Brush="#FF0C0E13" Geometry="M6,0 L8,0 L8,8 L6,8 Z"/>
 									</DrawingBrush.Drawing>
 								</DrawingBrush>
 							</Border.Background>
@@ -133,14 +128,15 @@
 					        Click="BtnCancel_Click"/>
 				</Grid>
 				<TextBlock x:Name="TxtProgressDetail" Text=""
-				           Foreground="{StaticResource TextMutedBrush}" FontSize="11.5"
+				           Foreground="White" FontSize="12"
 				           FontFamily="Consolas,DejaVu Sans Mono,monospace"
+				           HorizontalAlignment="Center"
 				           Margin="0,6,0,0" TextTrimming="CharacterEllipsis"/>
 			</StackPanel>
 
-			<Border Grid.Row="7" Height="1" Background="{StaticResource BorderBrush1}"/>
+			<Border Grid.Row="9" Height="1" Background="#24FFFFFF"/>
 
-			<Grid Grid.Row="9" RowDefinitions="Auto,8,*">
+			<Grid Grid.Row="11" RowDefinitions="Auto,6,*">
 				<TextBlock Grid.Row="0" Text="NHẬT KÝ HOẠT ĐỘNG" Foreground="{StaticResource TextMutedBrush}" FontSize="11" FontWeight="SemiBold"/>
 				<ScrollViewer Grid.Row="2" x:Name="LogScrollViewer" VerticalScrollBarVisibility="Auto">
 					<TextBlock x:Name="TxtLog" FontSize="11" FontFamily="Consolas,DejaVu Sans Mono,monospace" TextWrapping="Wrap" LineHeight="17"/>

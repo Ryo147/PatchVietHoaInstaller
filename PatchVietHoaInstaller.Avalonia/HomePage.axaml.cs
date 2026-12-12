@@ -674,7 +674,7 @@ namespace VietHoaInstaller
             Avalonia.Threading.Dispatcher.UIThread.Post(() => SweepLine.Opacity = 0, Avalonia.Threading.DispatcherPriority.Render);
             var timer = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(16) };
             int step = 0;
-            timer.Tick += (_, _) => { t.Y = 430.0 * (++step / 30.0); if (step >= 30) timer.Stop(); };
+            timer.Tick += (_, _) => { t.Y = 440.0 * (++step / 30.0); if (step >= 30) timer.Stop(); };
             timer.Start();
         }
 
@@ -686,8 +686,9 @@ namespace VietHoaInstaller
             foreach (var c in profile.Credits)
             {
                 CreditsPanel.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-                var role = new TextBlock { Text = c.Role.ToUpperInvariant(), FontSize = 10.5, Margin = new Thickness(0, 1, 0, 1), HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center, Foreground = (IBrush)Application.Current!.Resources["AccentBrush"]! };
-                var names = new TextBlock { Text = string.Join(" · ", c.Names), FontSize = 12, Margin = new Thickness(0, 1, 0, 1), Foreground = Brushes.White };
+                // Nhãn mono hoa nhỏ mờ 50% bên phải, tên bên trái — như bản HTML (dt/dd).
+                var role = new TextBlock { Text = c.Role.ToUpperInvariant(), FontSize = 10.5, LetterSpacing = 1.5, FontFamily = new FontFamily("Consolas,DejaVu Sans Mono,monospace"), Margin = new Thickness(0, 3, 0, 3), HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top, Foreground = new SolidColorBrush(Color.Parse("#80FFFFFF")) };
+                var names = new TextBlock { Text = string.Join("   ", c.Names), FontSize = 13, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 1, 0, 1), Foreground = Brushes.White };
                 Grid.SetRow(role, r); Grid.SetColumn(role, 0);
                 Grid.SetRow(names, r); Grid.SetColumn(names, 2);
                 CreditsPanel.Children.Add(role);
