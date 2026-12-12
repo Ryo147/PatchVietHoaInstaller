@@ -25,7 +25,7 @@
 					<Grid.Background>
 						<LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
 							<GradientStop Color="#F2161A24" Offset="0"/>
-							<GradientStop Color="#B3161A24" Offset="0.75"/>
+							<GradientStop Color="#D9161A24" Offset="0.85"/>
 							<GradientStop Color="#00161A24" Offset="1"/>
 						</LinearGradientBrush>
 					</Grid.Background>

@@ -25,6 +25,7 @@
 			<Border.OpacityMask>
 				<LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
 					<GradientStop Color="#FF000000" Offset="0.4"/>
+					<GradientStop Color="#4D000000" Offset="0.65"/>
 					<GradientStop Color="#00000000" Offset="1"/>
 				</LinearGradientBrush>
 			</Border.OpacityMask>
