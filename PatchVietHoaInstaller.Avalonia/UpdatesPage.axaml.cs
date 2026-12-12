@@ -34,12 +34,19 @@ namespace VietHoaInstaller
         private void BuildPatchList()
         {
             bool first = true;
+            var settings = SettingsManager.Load();
             foreach (var g in GameCatalog.All)
             {
+                // Version patch phải là bản THẬT đã cài trên máy (manifest ghi lúc cài), không phải KnownPatchVersion
+                // hardcode trong app (chỉ là mốc lúc build, hay lệch với bản thật) — cùng nguồn với update-checker.
+                string installed = settings.GameFolders.TryGetValue(g.Name, out var folder)
+                    ? PatchInstallerService.TryGetInstalledPatchVersion(folder, g.Name)
+                    : "";
                 string text = g.IsPlanned ? "Dự kiến"
                     : g.IsComingSoon ? (g.TranslationPercent > 0 ? $"Đang dịch {g.TranslationPercent}%" : "Đang thực hiện")
-                    : string.IsNullOrWhiteSpace(g.KnownPatchVersion) ? "Hoàn thành" : $"Hoàn thành · {g.KnownPatchVersion}";
-                string dot = g.IsComingSoon ? "#59FFFFFF" : "#3EC486";
+                    : installed != "" ? $"Đã cài · v{installed.TrimStart('v', 'V')}"
+                    : "Chưa cài";
+                string dot = g.IsComingSoon ? "#59FFFFFF" : installed != "" ? "#3EC486" : "#8CFFFFFF";
 
                 var row = new Border { Classes = { "Row" } };
                 if (first) row.Classes.Add("First");
