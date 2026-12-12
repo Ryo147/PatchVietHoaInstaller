@@ -389,6 +389,71 @@
 			<Setter Property="Background" Value="#0FFFFFFF" />
 		</Style>
 
+		<!-- ============ THANH TRƯỢT: mảnh, nền trong suốt, nút kéo mờ -> sáng khi rê chuột -> màu nhấn khi kéo ============ -->
+		<Style Selector="Thumb.Slim /template/ Border#V">
+			<Setter Property="Background" Value="#40FFFFFF" />
+			<Setter Property="CornerRadius" Value="2" />
+			<Setter Property="Transitions">
+				<Transitions><BrushTransition Property="Background" Duration="0:0:0.15"/></Transitions>
+			</Setter>
+		</Style>
+		<Style Selector="Thumb.Slim:pointerover /template/ Border#V">
+			<Setter Property="Background" Value="#8CFFFFFF" />
+		</Style>
+		<Style Selector="Thumb.Slim:pressed /template/ Border#V">
+			<Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+		</Style>
+		<Style Selector="ScrollBar:vertical">
+			<Setter Property="Width" Value="10" />
+			<Setter Property="MinWidth" Value="10" />
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border Background="Transparent">
+						<Track Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+						       Value="{TemplateBinding Value, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}"
+						       Orientation="{TemplateBinding Orientation}" IsDirectionReversed="True" Name="PART_Track">
+							<Track.DecreaseButton>
+								<RepeatButton Name="PART_PageUpButton" Background="Transparent" BorderThickness="0" Focusable="False" Opacity="0"/>
+							</Track.DecreaseButton>
+							<Track.IncreaseButton>
+								<RepeatButton Name="PART_PageDownButton" Background="Transparent" BorderThickness="0" Focusable="False" Opacity="0"/>
+							</Track.IncreaseButton>
+							<Thumb Classes="Slim" Margin="3,0">
+								<Thumb.Template>
+									<ControlTemplate><Border Name="V" MinHeight="28"/></ControlTemplate>
+								</Thumb.Template>
+							</Thumb>
+						</Track>
+					</Border>
+				</ControlTemplate>
+			</Setter>
+		</Style>
+		<Style Selector="ScrollBar:horizontal">
+			<Setter Property="Height" Value="10" />
+			<Setter Property="MinHeight" Value="10" />
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border Background="Transparent">
+						<Track Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+						       Value="{TemplateBinding Value, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}"
+						       Orientation="{TemplateBinding Orientation}" Name="PART_Track">
+							<Track.DecreaseButton>
+								<RepeatButton Name="PART_PageUpButton" Background="Transparent" BorderThickness="0" Focusable="False" Opacity="0"/>
+							</Track.DecreaseButton>
+							<Track.IncreaseButton>
+								<RepeatButton Name="PART_PageDownButton" Background="Transparent" BorderThickness="0" Focusable="False" Opacity="0"/>
+							</Track.IncreaseButton>
+							<Thumb Classes="Slim" Margin="0,3">
+								<Thumb.Template>
+									<ControlTemplate><Border Name="V" MinWidth="28"/></ControlTemplate>
+								</Thumb.Template>
+							</Thumb>
+						</Track>
+					</Border>
+				</ControlTemplate>
+			</Setter>
+		</Style>
+
 		<!-- Thẻ game trong LibraryPage: viền mảnh, game đang chọn viền màu nhấn, ảnh phóng nhẹ khi rê chuột -->
 		<Style Selector="Border.LibraryCard">
 			<Setter Property="BorderThickness" Value="0" />
