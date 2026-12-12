@@ -37,7 +37,8 @@ namespace VietHoaInstaller
             ChkAutoUpdate.IsChecked = settings.AutoCheckUpdate;
             ChkConfirmUninstall.IsChecked = settings.ConfirmBeforeUninstall;
             ChkAlwaysOnTop.IsChecked = settings.AlwaysOnTop;
-            ChkAutoOpenFolder.IsChecked = settings.AutoOpenFolderAfterInstall;
+            ChkReduceMotion.IsChecked = settings.ReduceMotion;
+            CmbLibraryView.SelectedIndex = settings.LibraryDefaultView switch { "list" => 1, "square" => 2, _ => 0 };
             ChkMinimizeToTray.IsChecked = settings.MinimizeToTrayOnClose;
             ChkAutoCheckPatch.IsChecked = settings.AutoCheckPatchUpdate;
             TxtPatchCheckInterval.Text = Math.Max(15, settings.PatchCheckIntervalMinutes).ToString();
@@ -86,12 +87,24 @@ namespace VietHoaInstaller
             AlwaysOnTopChanged?.Invoke(isOn);
         }
 
-        private void ChkAutoOpenFolder_Changed(object? sender, RoutedEventArgs e)
+        private void ChkReduceMotion_Changed(object? sender, RoutedEventArgs e)
+        {
+            if (_isLoading) return;
+
+            bool isOn = ChkReduceMotion.IsChecked == true;
+            var settings = SettingsManager.Load();
+            settings.ReduceMotion = isOn;
+            SettingsManager.Save(settings);
+            UiTheme.ReduceMotion = isOn;
+            ToastRequested?.Invoke("Đã lưu cài đặt");
+        }
+
+        private void CmbLibraryView_Changed(object? sender, SelectionChangedEventArgs e)
         {
             if (_isLoading) return;
 
             var settings = SettingsManager.Load();
-            settings.AutoOpenFolderAfterInstall = ChkAutoOpenFolder.IsChecked == true;
+            settings.LibraryDefaultView = (CmbLibraryView.SelectedItem as ComboBoxItem)?.Tag as string ?? "grid";
             SettingsManager.Save(settings);
             ToastRequested?.Invoke("Đã lưu cài đặt");
         }

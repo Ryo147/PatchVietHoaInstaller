@@ -18,6 +18,8 @@
 		<SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
 		<SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}" />
 		<SolidColorBrush x:Key="WarnBrush" Color="{StaticResource WarnColor}" />
+			<!-- Màu cho LỖI, cố định đỏ. AccentBrush giờ đổi theo game đang chọn nên không dùng cho lỗi nữa. -->
+			<SolidColorBrush x:Key="DangerBrush" Color="#FF5A4A" />
 		<SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
 		<SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}" />
 		<SolidColorBrush x:Key="BorderBrush1" Color="#2C3244" />
@@ -61,7 +63,7 @@
 			<Setter Property="HorizontalContentAlignment" Value="Center" />
 			<Setter Property="VerticalContentAlignment" Value="Center" />
 			<Setter Property="BorderThickness" Value="0" />
-			<Setter Property="CornerRadius" Value="6" />
+			<Setter Property="CornerRadius" Value="2" />
 			<Setter Property="Cursor" Value="Hand" />
 			<Setter Property="Template">
 				<ControlTemplate>
@@ -117,7 +119,7 @@
 		     cửa sổ, thay vì để góc vuông chờm ra (ClipToBounds của Border ngoài che được phần thừa,
 		     nhưng bo sẵn ở đây nhìn tự nhiên hơn, không phụ thuộc clip). -->
 		<Style Selector="Button.CloseButton">
-			<Setter Property="CornerRadius" Value="0,9,0,0" />
+			<Setter Property="CornerRadius" Value="0,2,0,0" />
 		</Style>
 		<Style Selector="Button.TitleBarButton:pointerover /template/ Border">
 			<Setter Property="Background" Value="#33FFFFFF" />
@@ -149,7 +151,7 @@
 			<Setter Property="FontWeight" Value="SemiBold" />
 			<Setter Property="Background" Value="{StaticResource AccentGradientBrush}" />
 			<Setter Property="BorderThickness" Value="0" />
-			<Setter Property="CornerRadius" Value="8" />
+			<Setter Property="CornerRadius" Value="2" />
 			<Setter Property="HorizontalContentAlignment" Value="Center" />
 			<Setter Property="VerticalContentAlignment" Value="Center" />
 			<Setter Property="Cursor" Value="Hand" />
@@ -184,7 +186,7 @@
 			<Setter Property="Background" Value="Transparent" />
 			<Setter Property="BorderBrush" Value="#3A3F4E" />
 			<Setter Property="BorderThickness" Value="1" />
-			<Setter Property="CornerRadius" Value="8" />
+			<Setter Property="CornerRadius" Value="2" />
 			<Setter Property="HorizontalContentAlignment" Value="Center" />
 			<Setter Property="VerticalContentAlignment" Value="Center" />
 			<Setter Property="Cursor" Value="Hand" />
@@ -214,7 +216,7 @@
 			<Setter Property="FontSize" Value="13" />
 			<Setter Property="Background" Value="#2C3244" />
 			<Setter Property="BorderThickness" Value="0" />
-			<Setter Property="CornerRadius" Value="8" />
+			<Setter Property="CornerRadius" Value="2" />
 			<Setter Property="HorizontalContentAlignment" Value="Center" />
 			<Setter Property="VerticalContentAlignment" Value="Center" />
 			<Setter Property="Cursor" Value="Hand" />
@@ -238,7 +240,7 @@
 			<Setter Property="CaretBrush" Value="{StaticResource TextPrimaryBrush}" />
 			<Setter Property="BorderBrush" Value="#3A3F4E" />
 			<Setter Property="BorderThickness" Value="1" />
-			<Setter Property="CornerRadius" Value="8" />
+			<Setter Property="CornerRadius" Value="2" />
 			<Setter Property="Padding" Value="10,0" />
 			<Setter Property="FontSize" Value="13" />
 			<Setter Property="IsReadOnly" Value="True" />
@@ -252,7 +254,7 @@
 			<Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
 			<Setter Property="Background" Value="#232838" />
 			<Setter Property="BorderThickness" Value="0" />
-			<Setter Property="CornerRadius" Value="6" />
+			<Setter Property="CornerRadius" Value="2" />
 			<Setter Property="FontSize" Value="12" />
 			<Setter Property="HorizontalContentAlignment" Value="Center" />
 			<Setter Property="VerticalContentAlignment" Value="Center" />
@@ -296,7 +298,7 @@
 			<Setter Property="Background" Value="{StaticResource BgPanelBrush}" />
 			<Setter Property="BorderBrush" Value="#3A3F4E" />
 			<Setter Property="BorderThickness" Value="1" />
-			<Setter Property="CornerRadius" Value="10" />
+			<Setter Property="CornerRadius" Value="2" />
 			<Setter Property="Padding" Value="16" />
 			<Setter Property="Margin" Value="0,0,0,14" />
 		</Style>

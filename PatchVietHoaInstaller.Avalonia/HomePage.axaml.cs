@@ -338,19 +338,6 @@ namespace VietHoaInstaller
                     }
                 }
 
-                // ===== Tự động mở thư mục game (nếu người dùng đã bật ở trang Cài đặt) =====
-                if (SettingsManager.Load().AutoOpenFolderAfterInstall)
-                {
-                    try
-                    {
-                        PlatformHelper.OpenFolderInFileManager(gameFolder);
-                    }
-                    catch (Exception ex)
-                    {
-                        AppendLog($"Không thể tự mở thư mục game: {ex.Message}");
-                    }
-                }
-
                 // Hiện "Hoàn tất" trong chốc lát rồi tự ẩn thanh tiến trình
                 await Task.Delay(800);
                 PanelProgress.IsVisible = false;
@@ -547,7 +534,7 @@ namespace VietHoaInstaller
         private IBrush ClassifyLogBrush(string message)
         {
             if (message.Contains("LỖI", StringComparison.OrdinalIgnoreCase) || message.StartsWith("Không thể", StringComparison.OrdinalIgnoreCase))
-                return GetBrushResource("AccentBrush", Brushes.OrangeRed);
+                return GetBrushResource("DangerBrush", Brushes.OrangeRed);
 
             if (message.Contains("CẢNH BÁO", StringComparison.OrdinalIgnoreCase))
                 return GetBrushResource("WarnBrush", Brushes.Orange);

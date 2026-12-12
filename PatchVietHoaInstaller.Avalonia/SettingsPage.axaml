@@ -51,7 +51,7 @@
 							<TextBlock Text="Tối thiểu 15 phút để tránh bị GitHub giới hạn request" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
 						</StackPanel>
 
-						<Border Grid.Column="1" Background="#FF2C3244" CornerRadius="6" Height="24" Width="45" VerticalAlignment="Center">
+						<Border Grid.Column="1" Background="#FF2C3244" CornerRadius="2" Height="24" Width="45" VerticalAlignment="Center">
 							<TextBox x:Name="TxtPatchCheckInterval" Width="40" VerticalAlignment="Center"
 							         HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
 							         LostFocus="TxtPatchCheckInterval_LostFocus" Background="#FF2C3244" Text="15"
@@ -66,22 +66,12 @@
 				<StackPanel>
 					<TextBlock Text="CÀI ĐẶT &amp; GỠ VIỆT HÓA" Classes="SectionHeader" Margin="0,0,0,12"/>
 
-					<Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+					<Grid ColumnDefinitions="*,Auto">
 						<StackPanel Grid.Column="0">
 							<TextBlock Text="Xác nhận trước khi Gỡ Việt hóa" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
 							<TextBlock Text="Hiện thông báo hỏi lại trước khi gỡ" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
 						</StackPanel>
 						<ToggleSwitch Grid.Column="1" x:Name="ChkConfirmUninstall" OnContent="" OffContent="" VerticalAlignment="Center" IsCheckedChanged="ChkConfirmUninstall_Changed"/>
-					</Grid>
-
-					<Border Height="1" Background="{StaticResource BorderBrush1}" Margin="0,4"/>
-
-					<Grid ColumnDefinitions="*,Auto" Margin="0,12,0,0">
-						<StackPanel Grid.Column="0">
-							<TextBlock Text="Tự động mở thư mục game sau khi cài xong" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
-							<TextBlock Text="Mở trình quản lý file ngay khi cài đặt hoàn tất" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
-						</StackPanel>
-						<ToggleSwitch Grid.Column="1" x:Name="ChkAutoOpenFolder" OnContent="" OffContent="" VerticalAlignment="Center" IsCheckedChanged="ChkAutoOpenFolder_Changed"/>
 					</Grid>
 				</StackPanel>
 			</Border>
@@ -96,7 +86,7 @@
 							<TextBlock Text="0 = không giới hạn" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
 						</StackPanel>
 
-						<Border Grid.Column="1" Background="#FF2C3244" CornerRadius="6" Height="24" Width="55" VerticalAlignment="Center">
+						<Border Grid.Column="1" Background="#FF2C3244" CornerRadius="2" Height="24" Width="55" VerticalAlignment="Center">
 							<TextBox x:Name="TxtMaxDownloadSpeed" Width="50" VerticalAlignment="Center"
 							         HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
 							         LostFocus="TxtMaxDownloadSpeed_LostFocus" Background="#FF2C3244" Text="0"
@@ -116,6 +106,31 @@
 							<TextBlock Text="Giữ phần mềm luôn nổi trên các phần mềm khác" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
 						</StackPanel>
 						<ToggleSwitch Grid.Column="1" x:Name="ChkAlwaysOnTop" OnContent="" OffContent="" VerticalAlignment="Center" IsCheckedChanged="ChkAlwaysOnTop_Changed"/>
+					</Grid>
+
+					<Border Height="1" Background="{StaticResource BorderBrush1}" Margin="0,12,0,4"/>
+
+					<Grid ColumnDefinitions="*,Auto" Margin="0,12,0,12">
+						<StackPanel Grid.Column="0">
+							<TextBlock Text="Giảm chuyển động" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
+							<TextBlock Text="Tắt hiệu ứng chuyển cảnh, giải mã chữ và chuyển màu" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
+						</StackPanel>
+						<ToggleSwitch Grid.Column="1" x:Name="ChkReduceMotion" OnContent="" OffContent="" VerticalAlignment="Center" IsCheckedChanged="ChkReduceMotion_Changed"/>
+					</Grid>
+
+					<Border Height="1" Background="{StaticResource BorderBrush1}" Margin="0,4"/>
+
+					<Grid ColumnDefinitions="*,Auto" Margin="0,12,0,0">
+						<StackPanel Grid.Column="0">
+							<TextBlock Text="Kiểu xem mặc định ở Dự án" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
+							<TextBlock Text="Áp dụng mỗi khi mở tab Dự án" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
+						</StackPanel>
+						<ComboBox Grid.Column="1" x:Name="CmbLibraryView" VerticalAlignment="Center" MinWidth="130"
+						          SelectionChanged="CmbLibraryView_Changed">
+							<ComboBoxItem Tag="grid" Content="Lưới ngang"/>
+							<ComboBoxItem Tag="list" Content="Danh sách"/>
+							<ComboBoxItem Tag="square" Content="Lưới vuông"/>
+						</ComboBox>
 					</Grid>
 				</StackPanel>
 			</Border>

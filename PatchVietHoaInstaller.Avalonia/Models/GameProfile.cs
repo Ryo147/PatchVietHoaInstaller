@@ -3,9 +3,36 @@ using System.IO;
 
 namespace VietHoaInstaller.Models
 {
+    /// <summary>Một dòng ghi công ở Trang chủ, vd Role = "Dịch giả", Names = { "Nhand", "Nhựa Inox" }.</summary>
+    public class CreditLine
+    {
+        public string Role { get; set; } = "";
+        public List<string> Names { get; set; } = new();
+
+        public CreditLine() { }
+        public CreditLine(string role, params string[] names) { Role = role; Names = new List<string>(names); }
+    }
+
     public class GameProfile
     {
+        /// <summary>Khóa định danh game, được dùng làm key trong settings.json (GameFolders...) nên KHÔNG đổi sau khi đã phát hành.</summary>
         public string Name { get; set; } = "";
+
+        /// <summary>Tên ngắn hiển thị trên giao diện (vd "Devil May Cry 5"). Để rỗng = dùng Name.</summary>
+        public string DisplayName { get; set; } = "";
+        public string Title => string.IsNullOrWhiteSpace(DisplayName) ? Name : DisplayName;
+
+        /// <summary>Màu nhấn của game (hex), giao diện đổi theo khi chọn game này (xem UiTheme).</summary>
+        public string AccentColor { get; set; } = "#FF5A4A";
+
+        /// <summary>Danh sách ghi công hiển thị ở Trang chủ (Dịch giả, Kỹ thuật...). Để trống nếu chưa có.</summary>
+        public List<CreditLine> Credits { get; set; } = new();
+
+        /// <summary>True = dự án mới ở mức "Dự kiến": nhóm sẽ làm sau khi xong các dự án đang thực hiện. Luôn đi kèm IsComingSoon = true.</summary>
+        public bool IsPlanned { get; set; } = false;
+
+        /// <summary>Tiến độ dịch (0–100) hiển thị cho game đang thực hiện. 0 = không hiện.</summary>
+        public int TranslationPercent { get; set; } = 0;
         public string PatchDownloadUrl { get; set; } = "";
         public List<string> RequiredGameFiles { get; set; } = new();
 
@@ -100,6 +127,12 @@ namespace VietHoaInstaller.Models
                     Path.Combine("PlagueIncEvolved_Data", "resources.assets"),
                     Path.Combine("PlagueIncEvolved_Data", "sharedassets0.assets")
                 },
+                AccentColor = "#D93A2B",
+                Credits = new()
+                {
+                    new CreditLine("Dịch giả", "Nhand", "Nhựa Inox", "megabomb"),
+                    new CreditLine("Kỹ thuật", "Nhand", "Nhựa Inox"),
+                },
                 BannerImagePath = "avares://PatchVietHoaInstaller/Assets/PlagueIncVH.jpg",
                 SteamAppId = "246620",
                 GitHubOwner = "Ryo147",
@@ -117,6 +150,15 @@ namespace VietHoaInstaller.Models
             new GameProfile
             {
                 Name = "Devil May Cry 5 w/ Fluffy Mod Manager",
+                DisplayName = "Devil May Cry 5",
+                AccentColor = "#2A72B4",
+                TranslationPercent = 46,
+                Credits = new()
+                {
+                    new CreditLine("Dịch giả", "Nhựa Inox", "Nhand", "megabomb", "Aki Satou", "Dais"),
+                    new CreditLine("Kỹ thuật", "Nhựa Inox"),
+                    new CreditLine("Kiểm duyệt", "Nhựa Inox", "Aki Satou"),
+                },
                 PatchDownloadUrl = "EMPTY", // TODO: đổi link thật
                 IsComingSoon = true,
                 InstallMode = GameInstallMode.CopyToModFolder,
@@ -134,6 +176,13 @@ namespace VietHoaInstaller.Models
             new GameProfile
             {
                 Name = "Resident Evil 2 Remake (DX11_NON-RT) w/ Fluffy Mod Manager",
+                DisplayName = "Resident Evil 2 Remake",
+                AccentColor = "#2F7A80",
+                TranslationPercent = 38,
+                Credits = new()
+                {
+                    new CreditLine("Kỹ thuật và dịch giả", "Nhựa Inox"),
+                },
                 PatchDownloadUrl = "EMPTY", // TODO: đổi link thật
                 IsComingSoon = true,
                 RequiredGameFiles = new() { "re2.exe" }, // file dùng để nhận diện đúng thư mục game
@@ -148,6 +197,22 @@ namespace VietHoaInstaller.Models
                 GitHubReleaseTag = "", // TODO: điền tag/release thật của RE2R trước khi bỏ IsComingSoon, để không dùng chung "latest" với game khác
                 AssetNameContains = "RE2R",
                 InstallNote = "Đây là PATCH đi kèm với FluffyModManager nên bạn cần CHỌN THƯ MỤC THỦ CÔNG. Bản dịch có sử dụng phương ngữ miền Nam vào lời thoại nhân vật. Cân nhắc trước khi chơi."
+            },
+            new GameProfile
+            {
+                Name = "Devil May Cry 4 Special Edition",
+                DisplayName = "Devil May Cry 4 Special Edition",
+                AccentColor = "#4A55C8",
+                // Dự án giữ chỗ: chưa có patch, chưa có Steam AppID/link tải. Chỉ để hiện trong Dự án với trạng thái "Dự kiến".
+                PatchDownloadUrl = "EMPTY",
+                IsComingSoon = true,
+                IsPlanned = true,
+                Credits = new()
+                {
+                    new CreditLine("Thể loại", "Hack & Slash"),
+                    new CreditLine("Nhân lực", "Cần người hỗ trợ"),
+                },
+                BannerImagePath = "avares://PatchVietHoaInstaller/Assets/DMC4SE_VH.jpg",
             },
             // TODO: thêm game khác của nhóm, copy y hệt khối trên và đổi 3 dòng
         };

@@ -32,8 +32,11 @@ namespace VietHoaInstaller.Models
         /// <summary>Giữ cửa sổ app luôn nổi trên các cửa sổ khác (Window.Topmost).</summary>
         public bool AlwaysOnTop { get; set; } = false;
 
-        /// <summary>Tự mở File Explorer tại thư mục game ngay khi cài đặt Việt hóa hoàn tất.</summary>
-        public bool AutoOpenFolderAfterInstall { get; set; } = false;
+        /// <summary>Tắt hiệu ứng chuyển cảnh/giải mã chữ/chuyển màu nhấn (cho máy yếu hoặc người dễ say chuyển động).</summary>
+        public bool ReduceMotion { get; set; } = false;
+
+        /// <summary>Kiểu xem mặc định ở tab Dự án: "grid" (lưới ngang), "list" (danh sách) hoặc "square" (lưới vuông).</summary>
+        public string LibraryDefaultView { get; set; } = "grid";
 
         public bool AutoCheckPatchUpdate { get; set; } = true;
         public int PatchCheckIntervalMinutes { get; set; } = 60;
