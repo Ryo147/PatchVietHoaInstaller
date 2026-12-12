@@ -65,6 +65,11 @@ jobs:
             -p:IncludeNativeLibrariesForSelfExtract=true \
             -o publish/${{ matrix.rid }}
 
+      # Chỉ để chẩn đoán: in nội dung thư mục publish. Bản đúng phải chỉ có 1 file chạy (single-file).
+      - name: Liệt kê file publish (${{ matrix.rid }})
+        shell: bash
+        run: ls -la publish/${{ matrix.rid }}
+
       # Linux cần quyền thực thi trước khi zip lại — nếu không, người dùng giải nén xong sẽ không chạy
       # được file cho tới khi tự chmod tay (AppUpdaterService.LaunchUpdaterLinux có tự chmod khi TỰ CẬP
       # NHẬT, nhưng lần cài lần đầu từ trang GitHub Releases thì không đi qua đường đó).
