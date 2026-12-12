@@ -613,6 +613,7 @@ namespace VietHoaInstaller
 
                 // Hiệu ứng mờ-dần khi banner đổi ảnh (Transition khai báo sẵn trong XAML lo phần animate).
                 // Phải đặt Opacity=1 ở tick dispatcher SAU (xem ghi chú tương tự trong SetStatus).
+                PlaySweep();
                 BannerBorder.Opacity = 0.15;
                 Avalonia.Threading.Dispatcher.UIThread.Post(() =>
                 {
@@ -623,6 +624,20 @@ namespace VietHoaInstaller
             {
                 // Ảnh banner bị thiếu/lỗi -> bỏ qua, giữ nguyên banner hiện tại thay vì crash app
             }
+        }
+
+        private void PlaySweep()
+        {
+            if (UiTheme.ReduceMotion) return;
+            var t = (TranslateTransform)SweepLine.RenderTransform!;
+            t.Y = 0;
+            SweepLine.Opacity = 0.8;
+            // Đặt đích ở tick sau để Transition có điểm xuất phát; Opacity đưa về 0 cũng ở tick đó.
+            Avalonia.Threading.Dispatcher.UIThread.Post(() => SweepLine.Opacity = 0, Avalonia.Threading.DispatcherPriority.Render);
+            var timer = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(16) };
+            int step = 0;
+            timer.Tick += (_, _) => { t.Y = 430.0 * (++step / 30.0); if (step >= 30) timer.Stop(); };
+            timer.Start();
         }
 
         private void BuildCredits(GameProfile profile)
