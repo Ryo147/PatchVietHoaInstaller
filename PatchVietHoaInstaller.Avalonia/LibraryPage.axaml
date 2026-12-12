@@ -105,7 +105,7 @@
 		<Grid Grid.Row="0" ColumnDefinitions="*,10,Auto">
 			<TextBox x:Name="TxtSearch" Grid.Column="0" Classes="SearchBox" Watermark="Tìm game…" TextChanged="TxtSearch_Changed"/>
 			<Border Grid.Column="2" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="2" ClipToBounds="True" Height="38">
-				<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+				<StackPanel Orientation="Horizontal">
 					<ToggleButton x:Name="BtnViewGrid" Classes="Seg" Content="Lưới ngang" Click="View_Click" Tag="grid"/>
 					<ToggleButton x:Name="BtnViewList" Classes="Seg" Content="Danh sách" Click="View_Click" Tag="list"/>
 					<ToggleButton x:Name="BtnViewSquare" Classes="Seg" Content="Lưới vuông" Click="View_Click" Tag="square"/>
