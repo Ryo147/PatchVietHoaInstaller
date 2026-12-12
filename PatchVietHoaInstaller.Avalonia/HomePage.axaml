@@ -24,7 +24,7 @@
 			</Border.Background>
 			<Border.OpacityMask>
 				<LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
-					<GradientStop Color="#FF000000" Offset="0.6"/>
+					<GradientStop Color="#FF000000" Offset="0.4"/>
 					<GradientStop Color="#00000000" Offset="1"/>
 				</LinearGradientBrush>
 			</Border.OpacityMask>
@@ -76,7 +76,7 @@
 			<TextBlock x:Name="TxtApplicableVersion" Text=""
 			           Foreground="{StaticResource TextMutedBrush}" FontSize="11"
 			           HorizontalAlignment="Center" Margin="0,4,0,0" IsVisible="False"/>
-			<StackPanel x:Name="CreditsPanel" Margin="0,12,0,0" HorizontalAlignment="Center"/>
+			<Grid x:Name="CreditsPanel" Margin="0,12,0,0" HorizontalAlignment="Center" ColumnDefinitions="Auto,12,Auto"/>
 		</StackPanel>
 
 		<!-- ===== PHẦN THÂN ===== -->

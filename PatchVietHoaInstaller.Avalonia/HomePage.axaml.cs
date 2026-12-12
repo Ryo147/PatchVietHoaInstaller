@@ -681,12 +681,18 @@ namespace VietHoaInstaller
         private void BuildCredits(GameProfile profile)
         {
             CreditsPanel.Children.Clear();
+            CreditsPanel.RowDefinitions.Clear();
+            int r = 0;
             foreach (var c in profile.Credits)
             {
-                var row = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 8, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center };
-                row.Children.Add(new TextBlock { Text = c.Role.ToUpperInvariant(), FontSize = 10.5, Foreground = (IBrush)Application.Current!.Resources["AccentBrush"]!, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
-                row.Children.Add(new TextBlock { Text = string.Join(" · ", c.Names), FontSize = 12, Foreground = Brushes.White });
-                CreditsPanel.Children.Add(row);
+                CreditsPanel.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+                var role = new TextBlock { Text = c.Role.ToUpperInvariant(), FontSize = 10.5, Margin = new Thickness(0, 1, 0, 1), HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center, Foreground = (IBrush)Application.Current!.Resources["AccentBrush"]! };
+                var names = new TextBlock { Text = string.Join(" · ", c.Names), FontSize = 12, Margin = new Thickness(0, 1, 0, 1), Foreground = Brushes.White };
+                Grid.SetRow(role, r); Grid.SetColumn(role, 0);
+                Grid.SetRow(names, r); Grid.SetColumn(names, 2);
+                CreditsPanel.Children.Add(role);
+                CreditsPanel.Children.Add(names);
+                r++;
             }
         }
 
