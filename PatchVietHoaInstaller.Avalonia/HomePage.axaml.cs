@@ -346,13 +346,14 @@ namespace VietHoaInstaller
             }
             catch (OperationCanceledException)
             {
-                SetStatus("Đã hủy cài đặt", "#FFB454");
                 AppendLog("Đã hủy cài đặt.");
+                ResetAfterAbort(gameFolder);
             }
             catch (Exception ex)
             {
                 SetStatus("Cài đặt thất bại", "#FF5A4A");
                 AppendLog($"LỖI: {ex.Message}");
+                ResetAfterAbort(gameFolder, keepStatus: true);
                 await OfferErrorReport("Cài đặt thất bại", ex);
             }
             finally
@@ -401,10 +402,16 @@ namespace VietHoaInstaller
                 PanelProgress.IsVisible = false;
                 AppendLog("Gỡ Việt hóa thành công.");
             }
+            catch (OperationCanceledException)
+            {
+                AppendLog("Đã hủy gỡ Việt hóa.");
+                ResetAfterAbort(gameFolder);
+            }
             catch (Exception ex)
             {
                 SetStatus("Gỡ Việt hóa thất bại", "#FF5A4A");
                 AppendLog($"LỖI: {ex.Message}");
+                ResetAfterAbort(gameFolder, keepStatus: true);
                 await OfferErrorReport("Gỡ Việt hóa thất bại", ex);
             }
             finally
@@ -486,6 +493,9 @@ namespace VietHoaInstaller
 
             return new Progress<InstallProgress>(p =>
             {
+                // Báo cáo đến trễ sau khi người dùng đã bấm Hủy sẽ làm thanh tiến trình nhảy lại -> bỏ qua.
+                if (_cts is null || _cts.IsCancellationRequested) return;
+
                 ProgressInstall.Value = p.Percent;
                 TxtPercent.Text = $"{p.Percent}%";
                 TxtProgressDetail.Text = p.Message;
@@ -562,6 +572,30 @@ namespace VietHoaInstaller
             BtnCancel.IsEnabled = false;
             AppendLog("Đang hủy, vui lòng đợi thao tác hiện tại kết thúc...");
             _cts.Cancel();
+        }
+
+        /// <summary>
+        /// Sau khi hủy/lỗi: ẩn và đưa thanh tiến trình về 0, rồi dò lại thư mục để bật đúng nút Cài/Gỡ.
+        /// Trước đây nhánh hủy chỉ đổi chữ trạng thái nên thanh tiến trình đứng nguyên và 2 nút bị khóa mãi.
+        /// keepStatus: giữ dòng trạng thái lỗi vừa đặt, chỉ khôi phục nút.
+        /// </summary>
+        private void ResetAfterAbort(string gameFolder, bool keepStatus = false)
+        {
+            PanelProgress.IsVisible = false;
+            ProgressInstall.Value = 0;
+            TxtPercent.Text = "0%";
+            TxtProgressDetail.Text = "";
+
+            if (keepStatus)
+            {
+                bool installed = _installer.IsInstalled(gameFolder);
+                BtnInstall.IsEnabled = !installed && _installer.ValidateGameFolder(gameFolder).IsValid;
+                BtnUninstall.IsEnabled = installed;
+            }
+            else
+            {
+                RefreshStatusForFolder(gameFolder);
+            }
         }
 
         private void SetBusyState(bool isBusy)
