@@ -66,7 +66,7 @@ Xem báo cáo chi tiết trên VirusTotal: [Windows](https://www.virustotal.com/
 - Bỏ tùy chọn tự mở thư mục game sau khi cài.
 - Publish Windows/Linux luôn ra một file duy nhất.
 
-### 4.3.0 (2026-10-23)
+### 4.3.0 (2026-10-24)
 
 - Thêm thời gian còn lại (ETA) khi tải Patch và tùy chọn giới hạn tốc độ tải.
 - Tab Dự án chuyển sang dạng lưới thẻ với banner lớn, sửa banner bị mờ.
