@@ -15,7 +15,10 @@
 		<Border Grid.RowSpan="2" Background="#CC0C0E13" IsHitTestVisible="False"/>
 
 		<!-- ===== ẢNH GAME: tràn lên dưới thanh tiêu đề, mờ dần xuống đáy ===== -->
-		<Border x:Name="BannerBorder" Grid.Row="0" IsHitTestVisible="False">
+		<Border x:Name="BannerBorder" Grid.Row="0" IsHitTestVisible="False" Margin="-10,-10,-10,0">
+			<Border.RenderTransform>
+				<TranslateTransform X="0" Y="0"/>
+			</Border.RenderTransform>
 			<Border.Background>
 				<ImageBrush Stretch="UniformToFill" AlignmentY="Top"/>
 			</Border.Background>
@@ -108,8 +111,19 @@
 				<Grid ColumnDefinitions="Auto,*,Auto,Auto">
 					<TextBlock Grid.Column="0" Text="Đang cài đặt:" Foreground="{StaticResource TextMutedBrush}"
 					           FontSize="12.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
-					<ProgressBar x:Name="ProgressInstall" Grid.Column="1"
-					             Minimum="0" Maximum="100" Value="0" VerticalAlignment="Center"/>
+					<Grid Grid.Column="1" VerticalAlignment="Center">
+						<ProgressBar x:Name="ProgressInstall" Minimum="0" Maximum="100" Value="0" MinHeight="8" Height="8" CornerRadius="0"/>
+						<!-- Các khe dọc tạo cảm giác thanh chia đoạn -->
+						<Border Height="8" IsHitTestVisible="False">
+							<Border.Background>
+								<DrawingBrush TileMode="Tile" DestinationRect="0,0,10,8">
+									<DrawingBrush.Drawing>
+										<GeometryDrawing Brush="#FF0C0E13" Geometry="M8,0 L10,0 L10,8 L8,8 Z"/>
+									</DrawingBrush.Drawing>
+								</DrawingBrush>
+							</Border.Background>
+						</Border>
+					</Grid>
 					<TextBlock x:Name="TxtPercent" Grid.Column="2" Text="0%"
 					           Foreground="{StaticResource TextPrimaryBrush}" FontSize="12.5"
 					           VerticalAlignment="Center" Margin="10,0,0,0" Width="36"/>

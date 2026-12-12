@@ -71,14 +71,19 @@
 	</DataTemplate>
 
 	<DataTemplate x:Key="SquareTpl" x:DataType="local:GameListItem">
-		<Border Classes="LibraryCard" Width="170" Height="170" Margin="0,0,12,12" CornerRadius="2" ClipToBounds="True"
+		<Border Classes="LibraryCard SqCard" Width="170" Height="170" Margin="0,0,12,12" CornerRadius="2" ClipToBounds="True"
 		        BorderBrush="{StaticResource BorderBrush1}" BorderThickness="1">
 			<Border.Background>
 				<ImageBrush Source="{Binding BannerImagePath, Converter={StaticResource BannerConverter}}" Stretch="UniformToFill"/>
 			</Border.Background>
+			<Border.Styles>
+				<Style Selector="Border.SqCard Border#NameBar"><Setter Property="Opacity" Value="0"/></Style>
+				<Style Selector="Border.SqCard:pointerover Border#NameBar"><Setter Property="Opacity" Value="1"/></Style>
+			</Border.Styles>
 			<Grid>
 				<Border Background="#7311141C" IsVisible="{Binding !CanInstall}"/>
-				<Border VerticalAlignment="Bottom" Background="#B011141C" Padding="8,6">
+				<Border x:Name="NameBar" VerticalAlignment="Bottom" Background="#B011141C" Padding="8,6">
+					<Border.Transitions><Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.15"/></Transitions></Border.Transitions>
 					<TextBlock Text="{Binding Title}" Foreground="White" FontSize="11.5" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
 				</Border>
 				<Button Opacity="0" Click="BtnInstallGame_Click" Tag="{Binding Profile}" IsEnabled="{Binding CanInstall}"

@@ -40,6 +40,7 @@ namespace VietHoaInstaller
         public HomePage()
         {
             InitializeComponent();
+            PointerMoved += OnParallaxMove;
             AppendLog($"Khởi động ứng dụng v{AppVersion}");
             LoadDefaultGame();
         }
@@ -68,7 +69,7 @@ namespace VietHoaInstaller
         private void ApplySelectedProfile(GameProfile profile)
         {
             _selectedProfile = profile;
-            TxtSelectedGame.Text = profile.Title;
+            DecodeTitle(profile.Title);
             UiTheme.ApplyAccent(profile.AccentColor);
             BuildCredits(profile);
 
@@ -624,6 +625,43 @@ namespace VietHoaInstaller
             {
                 // Ảnh banner bị thiếu/lỗi -> bỏ qua, giữ nguyên banner hiện tại thay vì crash app
             }
+        }
+
+        // Ảnh game xê dịch tối đa ±8px ngược chiều chuột (Margin -10 ở XAML che mép).
+        private void OnParallaxMove(object? sender, Avalonia.Input.PointerEventArgs e)
+        {
+            if (UiTheme.ReduceMotion || Bounds.Width < 1 || Bounds.Height < 1) return;
+            var p = e.GetPosition(this);
+            var t = (TranslateTransform)BannerBorder.RenderTransform!;
+            t.X = -(p.X / Bounds.Width - 0.5) * 16;
+            t.Y = -(p.Y / Bounds.Height - 0.5) * 8;
+        }
+
+        private static readonly char[] DecodeChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&".ToCharArray();
+
+        private int _decodeId;
+
+        // Chữ tên game "giải mã" từ ký tự ngẫu nhiên sang tên thật, 12 nhịp x 30ms.
+        // _decodeId: đổi game giữa chừng thì lượt cũ tự dừng, không ghi đè tên mới.
+        private void DecodeTitle(string finalText)
+        {
+            int id = ++_decodeId;
+            TxtSelectedGame.Text = finalText;
+            if (UiTheme.ReduceMotion || finalText.Length == 0) return;
+            var rnd = new Random();
+            int step = 0;
+            var timer = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(30) };
+            timer.Tick += (_, _) =>
+            {
+                step++;
+                if (id != _decodeId) { timer.Stop(); return; }
+                if (step >= 12) { timer.Stop(); TxtSelectedGame.Text = finalText; return; }
+                var chars = finalText.ToCharArray();
+                for (int i = finalText.Length * step / 12; i < chars.Length; i++)
+                    if (!char.IsWhiteSpace(chars[i])) chars[i] = DecodeChars[rnd.Next(DecodeChars.Length)];
+                TxtSelectedGame.Text = new string(chars);
+            };
+            timer.Start();
         }
 
         private void PlaySweep()

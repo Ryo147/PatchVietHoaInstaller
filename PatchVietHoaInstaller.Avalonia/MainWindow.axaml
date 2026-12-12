@@ -14,9 +14,9 @@
 	     pixel-perfect. Nâng lên nếu co nhỏ hơn làm vỡ layout title bar. -->
 	<Grid>
 		<!-- Lớp nền trong suốt để chứa bóng đổ -->
-		<Border Margin="10" Background="{StaticResource BgDarkBrush}" CornerRadius="10"
+		<Border Margin="10" Background="{StaticResource BgDarkBrush}" CornerRadius="2"
 		        BoxShadow="0 0 25 0 #99000000">
-		<Border BorderBrush="{StaticResource BorderBrush1}" BorderThickness="1" CornerRadius="10" ClipToBounds="True">
+		<Border BorderBrush="{StaticResource BorderBrush1}" BorderThickness="1" CornerRadius="2" ClipToBounds="True">
 			<Grid RowDefinitions="44,*">
 
 				<!-- ============ TITLE BAR + ĐIỀU HƯỚNG ============ -->
