@@ -97,24 +97,36 @@ namespace VietHoaInstaller.Services
             if (root is ScrollViewer sv) root = sv.Content as Control;
             if (root is not Panel panel || panel.Children.Count == 0) return;
 
-            var kids = panel.Children.ToArray();
+            StaggerChildren(panel.Children.ToArray(), 45, -14, 0);
+        }
+
+        /// <summary>Cho từng control trượt từ (dx, dy) về chỗ cũ + hiện dần, lệch nhau stepMs (tổng không quá ~500ms).</summary>
+        public static void StaggerChildren(Control[] kids, int stepMs, double dx, double dy)
+        {
+            if (ReduceMotion || kids.Length == 0) return;
+            stepMs = Math.Max(8, Math.Min(stepMs, 450 / kids.Length));
+
             foreach (var k in kids)
             {
                 k.Opacity = 0;
-                var t = new TranslateTransform(-14, 0);
-                t.Transitions = new Transitions { new DoubleTransition { Property = TranslateTransform.XProperty, Duration = TimeSpan.FromMilliseconds(450), Easing = new CubicEaseOut() } };
+                var t = new TranslateTransform(dx, dy);
+                t.Transitions = new Transitions
+                {
+                    new DoubleTransition { Property = TranslateTransform.XProperty, Duration = TimeSpan.FromMilliseconds(450), Easing = new CubicEaseOut() },
+                    new DoubleTransition { Property = TranslateTransform.YProperty, Duration = TimeSpan.FromMilliseconds(450), Easing = new CubicEaseOut() },
+                };
                 k.RenderTransform = t;
                 k.Transitions = new Transitions { new DoubleTransition { Property = Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(450), Easing = new CubicEaseOut() } };
             }
 
             int i = 0;
-            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(45) };
+            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(stepMs) };
             timer.Tick += (_, _) =>
             {
                 if (i >= kids.Length) { timer.Stop(); return; }
                 var k = kids[i++];
                 k.Opacity = 1;
-                if (k.RenderTransform is TranslateTransform tt) tt.X = 0;
+                if (k.RenderTransform is TranslateTransform tt) { tt.X = 0; tt.Y = 0; }
             };
             timer.Start();
         }

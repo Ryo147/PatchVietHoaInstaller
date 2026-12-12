@@ -39,7 +39,11 @@ namespace VietHoaInstaller
 
             _all = items;
             GameList.ItemsSource = items;
-            SetView(settings.LibraryDefaultView);
+            GameList.Transitions = new Avalonia.Animation.Transitions
+            {
+                new Avalonia.Animation.DoubleTransition { Property = Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(130) }
+            };
+            SetView(settings.LibraryDefaultView, animate: false);
         }
 
         private readonly List<GameListItem> _all = new();
@@ -59,17 +63,44 @@ namespace VietHoaInstaller
 
         private void View_Click(object? sender, RoutedEventArgs e)
         {
-            if (sender is ToggleButton { Tag: string tag }) SetView(tag);
+            if (sender is ToggleButton { Tag: string tag }) SetView(tag, animate: true);
         }
 
         /// <summary>Đổi kiểu xem: lưới ngang (mặc định) / danh sách / lưới vuông 3 cột.</summary>
-        private void SetView(string tag)
+        private string _view = "";
+
+        private void SetView(string tag, bool animate)
         {
             if (tag != "list" && tag != "square") tag = "grid";
             BtnViewGrid.IsChecked = tag == "grid";
             BtnViewList.IsChecked = tag == "list";
             BtnViewSquare.IsChecked = tag == "square";
 
+            if (tag == _view) return;
+            _view = tag;
+
+            // Chuyển kiểu xem: danh sách mờ đi (130ms) -> đổi mẫu hiển thị -> các thẻ trượt lên + hiện dần lần lượt.
+            if (animate && !UiTheme.ReduceMotion)
+            {
+                GameList.Opacity = 0;
+                Avalonia.Threading.DispatcherTimer.RunOnce(() =>
+                {
+                    ApplyTemplate(tag);
+                    GameList.Opacity = 1;
+                    Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+                    {
+                        if (GameList.ItemsPanelRoot is { } root)
+                            UiTheme.StaggerChildren(root.Children.ToArray(), 40, 0, 18);
+                    }, Avalonia.Threading.DispatcherPriority.Loaded);
+                }, TimeSpan.FromMilliseconds(140));
+                return;
+            }
+
+            ApplyTemplate(tag);
+        }
+
+        private void ApplyTemplate(string tag)
+        {
             var key = tag == "list" ? "ListTpl" : tag == "square" ? "SquareTpl" : "GridTpl";
             GameList.ItemTemplate = (IDataTemplate)Resources[key]!;
             GameList.ItemsPanel = tag switch
