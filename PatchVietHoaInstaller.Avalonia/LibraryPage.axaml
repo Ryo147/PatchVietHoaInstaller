@@ -5,15 +5,104 @@
              x:Class="VietHoaInstaller.LibraryPage">
 	<UserControl.Resources>
 		<conv:BannerPathToImageConverter x:Key="BannerConverter"/>
+						<DataTemplate x:Key="GridTpl" x:DataType="local:GameListItem">
+		<Border Classes="LibraryCard" Width="248" Margin="0,0,16,16" CornerRadius="2"
+		        Background="{StaticResource BgPanelBrush}" BorderBrush="{StaticResource BorderBrush1}"
+		        BorderThickness="1" ClipToBounds="True">
+			<StackPanel>
+				<!-- Ảnh bìa 16:9 (248 x 140) + nhãn trạng thái -->
+				<Border Height="140" CornerRadius="1,1,0,0">
+					<Border.Background>
+						<ImageBrush Source="{Binding BannerImagePath, Converter={StaticResource BannerConverter}}"
+						            Stretch="UniformToFill"/>
+					</Border.Background>
+					<Grid>
+						<!-- Game chưa có bản Việt hóa: phủ tối ảnh bìa để không trông như bấm được -->
+						<Border Background="#7311141C" IsVisible="{Binding !CanInstall}"/>
+						<Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8"
+						        Background="#B811141C" CornerRadius="2" Padding="8,2">
+							<TextBlock Text="{Binding BadgeText}" Foreground="{Binding StatusBrush}"
+							           FontSize="10.5" FontWeight="SemiBold"/>
+						</Border>
+					</Grid>
+				</Border>
+
+				<StackPanel Margin="12" Spacing="8">
+					<!-- Tên: tối đa 2 dòng, luôn giữ chỗ 2 dòng để các thẻ cùng chiều cao -->
+					<TextBlock Text="{Binding Title}" Foreground="{StaticResource TextPrimaryBrush}"
+					           FontSize="13.5" FontWeight="SemiBold" TextWrapping="Wrap"
+					           MaxLines="2" TextTrimming="CharacterEllipsis"
+					           LineHeight="18" Height="36"/>
+					<StackPanel Orientation="Horizontal" Height="16">
+						<Ellipse Width="6" Height="6" Fill="{Binding StatusBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+						<TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="11"
+						           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+					</StackPanel>
+					<Button Content="Cài đặt" Classes="FlatCardButton"
+					        HorizontalAlignment="Stretch" IsEnabled="{Binding CanInstall}"
+					        Click="BtnInstallGame_Click" Tag="{Binding Profile}"/>
+				</StackPanel>
+			</StackPanel>
+		</Border>
+	</DataTemplate>
+
+	<DataTemplate x:Key="ListTpl" x:DataType="local:GameListItem">
+		<Border Classes="LibraryCard" Margin="0,0,0,10" CornerRadius="2" Height="90"
+		        Background="{StaticResource BgPanelBrush}" BorderBrush="{StaticResource BorderBrush1}"
+		        BorderThickness="1" ClipToBounds="True">
+			<Grid ColumnDefinitions="160,*,Auto">
+				<Border Grid.Column="0">
+					<Border.Background>
+						<ImageBrush Source="{Binding BannerImagePath, Converter={StaticResource BannerConverter}}" Stretch="UniformToFill"/>
+					</Border.Background>
+					<Border Background="#7311141C" IsVisible="{Binding !CanInstall}"/>
+				</Border>
+				<StackPanel Grid.Column="1" Margin="14,0" VerticalAlignment="Center" Spacing="6">
+					<TextBlock Text="{Binding Title}" Foreground="{StaticResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+					<StackPanel Orientation="Horizontal">
+						<Ellipse Width="6" Height="6" Fill="{Binding StatusBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+						<TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="11.5"/>
+					</StackPanel>
+				</StackPanel>
+				<Button Grid.Column="2" Content="Cài đặt" Classes="FlatCardButton" Margin="0,0,14,0" VerticalAlignment="Center"
+				        IsEnabled="{Binding CanInstall}" Click="BtnInstallGame_Click" Tag="{Binding Profile}"/>
+			</Grid>
+		</Border>
+	</DataTemplate>
+
+	<DataTemplate x:Key="SquareTpl" x:DataType="local:GameListItem">
+		<Border Classes="LibraryCard" Width="170" Height="170" Margin="0,0,12,12" CornerRadius="2" ClipToBounds="True"
+		        BorderBrush="{StaticResource BorderBrush1}" BorderThickness="1">
+			<Border.Background>
+				<ImageBrush Source="{Binding BannerImagePath, Converter={StaticResource BannerConverter}}" Stretch="UniformToFill"/>
+			</Border.Background>
+			<Grid>
+				<Border Background="#7311141C" IsVisible="{Binding !CanInstall}"/>
+				<Border VerticalAlignment="Bottom" Background="#B011141C" Padding="8,6">
+					<TextBlock Text="{Binding Title}" Foreground="White" FontSize="11.5" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+				</Border>
+				<Button Opacity="0" Click="BtnInstallGame_Click" Tag="{Binding Profile}" IsEnabled="{Binding CanInstall}"
+				        HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+			</Grid>
+		</Border>
+	</DataTemplate>
 	</UserControl.Resources>
 
 	<Grid Margin="20,20,24,16" RowDefinitions="Auto,18,1,*">
 
-		<StackPanel Grid.Row="0">
+		<Grid Grid.Row="0" ColumnDefinitions="*,Auto,10,Auto">
+		<StackPanel>
 			<TextBlock Text="Danh sách Việt hóa"
 			           Foreground="{StaticResource TextPrimaryBrush}" FontSize="16" FontWeight="SemiBold"/>
 			<TextBlock x:Name="TxtProjectCount" Foreground="{StaticResource TextMutedBrush}" FontSize="11.5" Margin="0,3,0,0"/>
 		</StackPanel>
+		<TextBox x:Name="TxtSearch" Grid.Column="1" Width="220" Watermark="Tìm dự án..." VerticalAlignment="Center" TextChanged="TxtSearch_Changed"/>
+		<ComboBox x:Name="CmbView" Grid.Column="3" Width="130" VerticalAlignment="Center" SelectionChanged="CmbView_Changed">
+			<ComboBoxItem Tag="grid" Content="Lưới ngang"/>
+			<ComboBoxItem Tag="list" Content="Danh sách"/>
+			<ComboBoxItem Tag="square" Content="Lưới vuông"/>
+		</ComboBox>
+		</Grid>
 
 		<Border Grid.Row="2" Background="{StaticResource BorderBrush1}"/>
 
@@ -25,48 +114,6 @@
 						<WrapPanel Orientation="Horizontal"/>
 					</ItemsPanelTemplate>
 				</ItemsControl.ItemsPanel>
-				<ItemsControl.ItemTemplate>
-					<DataTemplate x:DataType="local:GameListItem">
-						<Border Classes="LibraryCard" Width="248" Margin="0,0,16,16" CornerRadius="10"
-						        Background="{StaticResource BgPanelBrush}" BorderBrush="{StaticResource BorderBrush1}"
-						        BorderThickness="1" ClipToBounds="True">
-							<StackPanel>
-								<!-- Ảnh bìa 16:9 (248 x 140) + nhãn trạng thái -->
-								<Border Height="140" CornerRadius="9,9,0,0">
-									<Border.Background>
-										<ImageBrush Source="{Binding BannerImagePath, Converter={StaticResource BannerConverter}}"
-										            Stretch="UniformToFill"/>
-									</Border.Background>
-									<Grid>
-										<!-- Game chưa có bản Việt hóa: phủ tối ảnh bìa để không trông như bấm được -->
-										<Border Background="#7311141C" IsVisible="{Binding !CanInstall}"/>
-										<Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8"
-										        Background="#B811141C" CornerRadius="10" Padding="8,2">
-											<TextBlock Text="{Binding BadgeText}" Foreground="{Binding StatusBrush}"
-											           FontSize="10.5" FontWeight="SemiBold"/>
-										</Border>
-									</Grid>
-								</Border>
-
-								<StackPanel Margin="12" Spacing="8">
-									<!-- Tên: tối đa 2 dòng, luôn giữ chỗ 2 dòng để các thẻ cùng chiều cao -->
-									<TextBlock Text="{Binding Name}" Foreground="{StaticResource TextPrimaryBrush}"
-									           FontSize="13.5" FontWeight="SemiBold" TextWrapping="Wrap"
-									           MaxLines="2" TextTrimming="CharacterEllipsis"
-									           LineHeight="18" Height="36"/>
-									<StackPanel Orientation="Horizontal" Height="16">
-										<Ellipse Width="6" Height="6" Fill="{Binding StatusBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
-										<TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="11"
-										           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
-									</StackPanel>
-									<Button Content="Cài đặt" Classes="FlatCardButton"
-									        HorizontalAlignment="Stretch" IsEnabled="{Binding CanInstall}"
-									        Click="BtnInstallGame_Click" Tag="{Binding Profile}"/>
-								</StackPanel>
-							</StackPanel>
-						</Border>
-					</DataTemplate>
-				</ItemsControl.ItemTemplate>
 			</ItemsControl>
 		</ScrollViewer>
 	</Grid>

@@ -36,17 +36,22 @@ namespace VietHoaInstaller
 
         public GameProfile Profile { get; }
         public string Name => Profile.Name;
+        public string Title => Profile.Title;
         public string BannerImagePath => Profile.BannerImagePath;
         public bool CanInstall => !Profile.IsComingSoon;
         public bool IsInstalled { get; }
 
-        public string StatusText => Profile.IsComingSoon
+        public string StatusText => Profile.IsPlanned
+            ? "Dự kiến"
+            : Profile.IsComingSoon
             ? "Bản Việt hóa đang được thực hiện"
             : IsInstalled
                 ? "Đã cài đặt trên máy này"
                 : "Có thể cài đặt";
 
-        public string BadgeText => Profile.IsComingSoon
+        public string BadgeText => Profile.IsPlanned
+            ? "Dự kiến"
+            : Profile.IsComingSoon
             ? "Đang thực hiện"
             : IsInstalled
                 ? "Đã cài"
