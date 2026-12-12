@@ -32,7 +32,7 @@ Phần mềm cài đặt Patch Việt Hóa dành cho nhóm Dịch Những Năm 2
 
 1. Tải file cài đặt phù hợp với HĐH của bạn từ trang Releases (https://github.com/Ryo147/PatchVietHoaInstaller/releases).
    - **Windows:** `PatchVietHoaInstaller.exe`
-   - **Linux:** `PatchVietHoaInstaller-linux.zip`
+   - **Linux:** `PatchVietHoaInstaller_linux-x64.zip`
 2. Chạy file thực thi (trên Linux có thể cần cấp quyền execute: `chmod +x PatchVietHoaInstaller`).
 3. Chọn game bạn muốn cài đặt bản Việt hóa từ danh sách.
 4. Nhấn **Cài đặt** và chờ quá trình hoàn tất.
@@ -50,6 +50,27 @@ Xem báo cáo chi tiết trên VirusTotal: [Windows](https://www.virustotal.com/
 
 
 ## Phiên bản gần đây
+
+### 4.4.1 (2026-12-12)
+
+- Sửa trang Cập nhật hiển thị sai phiên bản Patch: nay đọc phiên bản thật đã cài trên máy thay vì số ghi sẵn trong app.
+
+### 4.4.0 (2026-12-12)
+
+- **Làm mới giao diện** theo phong cách Sci-Fi nhẹ: ảnh game tràn lên thanh tiêu đề, nền mờ theo ảnh game dùng chung cho mọi trang, màu nhấn đổi theo từng game, bo góc vuông hơn.
+- Trang chủ: hiển thị tên người dịch / kỹ thuật của từng game, thanh tiến trình chia đoạn, bỏ nút "Đổi game" (đã có tab Dự án).
+- Tab Dự án: thêm ô tìm kiếm và 3 kiểu xem (lưới ngang, danh sách, lưới vuông), có hiệu ứng chuyển kiểu xem và khung góc khi rê chuột; thêm dự án Devil May Cry 4 Special Edition (Dự kiến).
+- Tab Cập nhật: thêm danh sách Patch Việt hóa từng game.
+- Thêm hiệu ứng vào trang, thanh trượt mới và tùy chọn **Giảm chuyển động** trong Cài đặt.
+- Sửa lỗi bấm Hủy khi cài/gỡ làm thanh tiến trình đứng yên và khóa nút; gỡ Việt hóa không còn đếm ngược 3 giây.
+- Bỏ tùy chọn tự mở thư mục game sau khi cài.
+- Publish Windows/Linux luôn ra một file duy nhất.
+
+### 4.3.0 (2026-10-23)
+
+- Thêm thời gian còn lại (ETA) khi tải Patch và tùy chọn giới hạn tốc độ tải.
+- Tab Dự án chuyển sang dạng lưới thẻ với banner lớn, sửa banner bị mờ.
+- Thêm quy ước đánh số phiên bản (VERSIONING.md).
 
 ### 4.2.0.1 (2026-08-04)
 
@@ -81,7 +102,7 @@ Tải phiên bản mới nhất tại trang Releases (https://github.com/Ryo147/
 | Nền tảng | File | Dung lượng (xấp xỉ) |
 |---|---|---|
 | Windows | PatchVietHoaInstaller.exe | ~74 MB |
-| Linux | PatchVietHoaInstaller-linux.zip | ~40 MB |
+| Linux | PatchVietHoaInstaller_linux-x64.zip | ~40 MB |
 
 
 ## Đóng góp & Phản hồi
