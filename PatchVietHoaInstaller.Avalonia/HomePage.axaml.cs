@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
 using Avalonia.Interactivity;
@@ -46,9 +47,6 @@ namespace VietHoaInstaller
         /// <summary>Thư mục game đang hiển thị trong ô đường dẫn — dùng khi shell cần lưu lại trước khi tự cập nhật.</summary>
         public string CurrentGameFolder => TxtGamePath.Text?.Trim() ?? "";
 
-        /// <summary>Được gọi khi người dùng bấm "Đổi game" — Shell (MainWindow) sẽ chuyển sang trang Thư viện.</summary>
-        public event Action? ChangeGameRequested;
-
         /// <summary>Cho phép trang Thư viện yêu cầu chọn sẵn 1 game khi chuyển về Trang chủ.</summary>
         public void SelectGame(GameProfile profile) => ApplySelectedProfile(profile);
 
@@ -67,12 +65,12 @@ namespace VietHoaInstaller
                 ApplySelectedProfile(GameCatalog.All[0]);
         }
 
-        private void BtnChangeGame_Click(object? sender, RoutedEventArgs e) => ChangeGameRequested?.Invoke();
-
         private void ApplySelectedProfile(GameProfile profile)
         {
             _selectedProfile = profile;
-            TxtSelectedGame.Text = profile.Name;
+            TxtSelectedGame.Text = profile.Title;
+            UiTheme.ApplyAccent(profile.AccentColor);
+            BuildCredits(profile);
 
             _installer.PatchDownloadUrl = profile.PatchDownloadUrl;
             _installer.RequiredGameFiles = profile.RequiredGameFiles;
@@ -105,7 +103,8 @@ namespace VietHoaInstaller
                 BtnAutoDetect.IsEnabled = false;
                 BtnInstall.IsEnabled = false;
                 BtnUninstall.IsEnabled = false;
-                SetStatus("Chưa hoàn thành bản Việt hóa", "#FF5A4A");
+                SetStatus(profile.IsPlanned ? "Dự kiến" : profile.TranslationPercent > 0
+                    ? $"Đang dịch {profile.TranslationPercent}%" : "Chưa hoàn thành bản Việt hóa", "#FFB454");
                 UpdateBanner(profile.BannerImagePath);
                 AppendLog($"Đã chọn game: {profile.Name} (bản Việt hóa chưa hoàn thành, chưa thể cài đặt).");
                 return; // dừng ở đây, không chạy các bước validate/refresh thư mục phía dưới
@@ -610,6 +609,7 @@ namespace VietHoaInstaller
                     return;
 
                 ((ImageBrush)BannerBorder.Background!).Source = bitmap;
+                ((ImageBrush)BlurBackground.Background!).Source = bitmap;
 
                 // Hiệu ứng mờ-dần khi banner đổi ảnh (Transition khai báo sẵn trong XAML lo phần animate).
                 // Phải đặt Opacity=1 ở tick dispatcher SAU (xem ghi chú tương tự trong SetStatus).
@@ -622,6 +622,18 @@ namespace VietHoaInstaller
             catch
             {
                 // Ảnh banner bị thiếu/lỗi -> bỏ qua, giữ nguyên banner hiện tại thay vì crash app
+            }
+        }
+
+        private void BuildCredits(GameProfile profile)
+        {
+            CreditsPanel.Children.Clear();
+            foreach (var c in profile.Credits)
+            {
+                var row = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 8, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center };
+                row.Children.Add(new TextBlock { Text = c.Role.ToUpperInvariant(), FontSize = 10.5, Foreground = (IBrush)Application.Current!.Resources["AccentBrush"]!, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
+                row.Children.Add(new TextBlock { Text = string.Join(" · ", c.Names), FontSize = 12, Foreground = Brushes.White });
+                CreditsPanel.Children.Add(row);
             }
         }
 

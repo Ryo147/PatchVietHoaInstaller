@@ -1,62 +1,68 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="VietHoaInstaller.HomePage">
-	<Grid RowDefinitions="477,*">
+	<Grid RowDefinitions="480,*">
 
-		<!-- ===== BANNER ===== -->
-		<Grid Grid.Row="0">
-			<Border x:Name="BannerBorder">
-				<Border.Background>
-					<ImageBrush Stretch="UniformToFill"/>
-				</Border.Background>
-				<Border.Transitions>
-					<Transitions>
-						<DoubleTransition Property="Opacity" Duration="0:0:0.26"/>
-					</Transitions>
-				</Border.Transitions>
-			</Border>
-			<!-- Lớp phủ tối dần từ dưới lên để chữ luôn đọc được dù ảnh sáng hay tối -->
-			<Border>
-				<Border.Background>
-					<LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
-						<GradientStop Color="#001B1F2A" Offset="0"/>
-						<GradientStop Color="#CC1B1F2A" Offset="1"/>
-					</LinearGradientBrush>
-				</Border.Background>
-			</Border>
-			<Grid Margin="20,0,20,14" VerticalAlignment="Bottom" ColumnDefinitions="*,Auto">
-				<StackPanel Grid.Column="0" VerticalAlignment="Bottom">
-					<TextBlock x:Name="TxtSelectedGame" Text="—"
-					           Foreground="White" FontSize="19" FontWeight="Bold"
-					           TextTrimming="CharacterEllipsis"/>
-					<StackPanel Orientation="Horizontal" Margin="0,6,0,0" x:Name="StatusRow" RenderTransformOrigin="0,0.5">
-						<StackPanel.RenderTransform>
-							<ScaleTransform ScaleX="1" ScaleY="1">
-								<ScaleTransform.Transitions>
-									<Transitions>
-										<DoubleTransition Property="ScaleX" Duration="0:0:0.18"/>
-										<DoubleTransition Property="ScaleY" Duration="0:0:0.18"/>
-									</Transitions>
-								</ScaleTransform.Transitions>
-							</ScaleTransform>
-						</StackPanel.RenderTransform>
-						<Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="{StaticResource WarnBrush}"
-						         Margin="0,0,6,0" VerticalAlignment="Center"/>
-						<TextBlock x:Name="TxtStatus" Text="Chưa cài đặt Việt hóa"
-						           Foreground="{StaticResource WarnBrush}" FontWeight="SemiBold"
-						           FontSize="12.5" VerticalAlignment="Center"/>
-					</StackPanel>
-					<TextBlock x:Name="TxtApplicableVersion" Text=""
-					           Foreground="{StaticResource TextMutedBrush}" FontSize="11"
-					           Margin="0,4,0,0" IsVisible="False"/>
-				</StackPanel>
-				<Button Grid.Column="1" x:Name="BtnChangeGame" Content="Đổi game" VerticalAlignment="Bottom"
-				        Classes="FlatCardButton" Click="BtnChangeGame_Click"/>
-			</Grid>
-		</Grid>
+		<!-- ===== NỀN: ảnh game làm mờ phủ toàn trang + lớp tối để chữ luôn đọc được ===== -->
+		<Border x:Name="BlurBackground" Grid.RowSpan="2" Margin="-40" IsHitTestVisible="False">
+			<Border.Background>
+				<ImageBrush Stretch="UniformToFill"/>
+			</Border.Background>
+			<Border.Effect>
+				<BlurEffect Radius="40"/>
+			</Border.Effect>
+		</Border>
+		<Border Grid.RowSpan="2" Background="#CC0C0E13" IsHitTestVisible="False"/>
+
+		<!-- ===== ẢNH GAME: tràn lên dưới thanh tiêu đề, mờ dần xuống đáy ===== -->
+		<Border x:Name="BannerBorder" Grid.Row="0" IsHitTestVisible="False">
+			<Border.Background>
+				<ImageBrush Stretch="UniformToFill" AlignmentY="Top"/>
+			</Border.Background>
+			<Border.OpacityMask>
+				<LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+					<GradientStop Color="#FF000000" Offset="0.6"/>
+					<GradientStop Color="#00000000" Offset="1"/>
+				</LinearGradientBrush>
+			</Border.OpacityMask>
+			<Border.Transitions>
+				<Transitions>
+					<DoubleTransition Property="Opacity" Duration="0:0:0.26"/>
+				</Transitions>
+			</Border.Transitions>
+		</Border>
+
+		<!-- Tên game + trạng thái + ghi công -->
+		<StackPanel Grid.Row="0" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="40,0,40,12" MaxWidth="800">
+			<TextBlock x:Name="TxtSelectedGame" Text="—"
+			           Foreground="White" FontSize="30" FontWeight="Light"
+			           HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+			<StackPanel Orientation="Horizontal" Margin="0,6,0,0" x:Name="StatusRow"
+			            HorizontalAlignment="Center" RenderTransformOrigin="50%,50%">
+				<StackPanel.RenderTransform>
+					<ScaleTransform ScaleX="1" ScaleY="1">
+						<ScaleTransform.Transitions>
+							<Transitions>
+								<DoubleTransition Property="ScaleX" Duration="0:0:0.18"/>
+								<DoubleTransition Property="ScaleY" Duration="0:0:0.18"/>
+							</Transitions>
+						</ScaleTransform.Transitions>
+					</ScaleTransform>
+				</StackPanel.RenderTransform>
+				<Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="{StaticResource WarnBrush}"
+				         Margin="0,0,6,0" VerticalAlignment="Center"/>
+				<TextBlock x:Name="TxtStatus" Text="Chưa cài đặt Việt hóa"
+				           Foreground="{StaticResource WarnBrush}" FontWeight="SemiBold"
+				           FontSize="12.5" VerticalAlignment="Center"/>
+			</StackPanel>
+			<TextBlock x:Name="TxtApplicableVersion" Text=""
+			           Foreground="{StaticResource TextMutedBrush}" FontSize="11"
+			           HorizontalAlignment="Center" Margin="0,4,0,0" IsVisible="False"/>
+			<StackPanel x:Name="CreditsPanel" Margin="0,12,0,0" HorizontalAlignment="Center"/>
+		</StackPanel>
 
 		<!-- ===== PHẦN THÂN ===== -->
-		<Grid Grid.Row="1" Margin="20,18,24,16" RowDefinitions="Auto,10,34,18,42,Auto,16,1,10,*">
+		<Grid Grid.Row="1" Margin="90,8,90,16" RowDefinitions="Auto,10,34,18,52,Auto,16,1,10,*">
 
 			<TextBlock x:Name="LblFolderLabel" Grid.Row="0" Text="Thư mục game:"
 			           Foreground="{StaticResource TextPrimaryBrush}" FontSize="13.5"/>
@@ -72,12 +78,12 @@
 			</Grid>
 
 			<Grid Grid.Row="4" ColumnDefinitions="*,14,*">
-				<Button x:Name="BtnInstall" Grid.Column="0" Content="CÀI ĐẶT PATCH"
-						Classes="PrimaryButton" Height="44"
+				<Button x:Name="BtnInstall" Grid.Column="0" Content="Cài Việt hóa"
+						Classes="PrimaryButton" Height="52"
 						HorizontalAlignment="Stretch"
 						Click="BtnInstall_Click"/>
 				<Button x:Name="BtnUninstall" Grid.Column="2" Content="Gỡ Việt Hóa"
-						Classes="SecondaryButton" Height="44"
+						Classes="SecondaryButton" Height="52"
 						HorizontalAlignment="Stretch"
 						Click="BtnUninstall_Click"
 						IsEnabled="False"/>

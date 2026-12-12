@@ -37,9 +37,9 @@ namespace VietHoaInstaller
             InitializeComponent();
 
             Topmost = SettingsManager.Load().AlwaysOnTop;
+            UiTheme.ReduceMotion = SettingsManager.Load().ReduceMotion;
 
             _libraryPage.InstallRequested += OnInstallRequestedFromLibrary;
-            _homePage.ChangeGameRequested += () => NavLibrary.IsChecked = true;
             _updatesPage.UpdateNowRequested += OnUpdateNowRequested;
             _settingsPage.AlwaysOnTopChanged += isOn => Topmost = isOn;
             _settingsPage.ClearActivityLogRequested += () => _homePage.ClearLog();
@@ -302,6 +302,8 @@ namespace VietHoaInstaller
 
             transform.Y = 10;
             MainContent.Opacity = 0;
+            // Nội dung nằm dưới thanh tiêu đề trong suốt: Trang chủ tràn lên trên, các trang khác chừa 44px.
+            page.Margin = new Thickness(0, page == _homePage ? 0 : 44, 0, 0);
             MainContent.Content = page;
 
             // ===== BƯỚC 2: Bật lại Transitions rồi mới đặt giá trị đích -> lần này mới thực sự animate =====

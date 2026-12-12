@@ -20,8 +20,14 @@
 			<Grid RowDefinitions="44,*">
 
 				<!-- ============ TITLE BAR + ĐIỀU HƯỚNG ============ -->
-				<Grid Grid.Row="0" Background="#161A24" ColumnDefinitions="Auto,*,Auto"
+				<Grid Grid.Row="0" ZIndex="1" ColumnDefinitions="Auto,*,Auto"
 				      PointerPressed="TitleBar_PointerPressed">
+					<Grid.Background>
+						<LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+							<GradientStop Color="#F2161A24" Offset="0"/>
+							<GradientStop Color="#00161A24" Offset="1"/>
+						</LinearGradientBrush>
+					</Grid.Background>
 
 					<Image Grid.Column="0" Source="avares://PatchVietHoaInstaller/Assets/Dich2000sICON.ico"
 					       Width="16" Height="16" VerticalAlignment="Center" Margin="14,0,14,0"/>
@@ -86,7 +92,7 @@
 				</Grid>
 
 				<!-- ============ NỘI DUNG TRANG ============ -->
-				<ContentControl Grid.Row="1" x:Name="MainContent" Focusable="False" Opacity="1">
+				<ContentControl Grid.Row="0" Grid.RowSpan="2" x:Name="MainContent" Focusable="False" Opacity="1">
 					<ContentControl.RenderTransform>
 						<TranslateTransform Y="0">
 							<TranslateTransform.Transitions>
