@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using VietHoaInstaller.Models;
 using VietHoaInstaller.Services;
@@ -37,16 +38,7 @@ namespace VietHoaInstaller
 
             _all = items;
             GameList.ItemsSource = items;
-            var view = settings.LibraryDefaultView;
-            CmbView.SelectedIndex = view == "list" ? 1 : view == "square" ? 2 : 0;
-            ApplyView();
-
-            int available = items.Count(i => i.CanInstall);
-            int installed = items.Count(i => i.IsInstalled);
-            int comingSoon = items.Count - available;
-            TxtProjectCount.Text = comingSoon > 0
-                ? $"{items.Count} dự án — {available} hoàn thành ({installed} đã cài), {comingSoon} đang thực hiện"
-                : $"{items.Count} dự án hoàn thành ({installed} đã cài)";
+            SetView(settings.LibraryDefaultView);
         }
 
         private readonly List<GameListItem> _all = new();
@@ -59,19 +51,32 @@ namespace VietHoaInstaller
         private void TxtSearch_Changed(object? sender, TextChangedEventArgs e)
         {
             var q = Fold(TxtSearch.Text?.Trim() ?? "");
-            GameList.ItemsSource = q.Length == 0 ? _all : _all.Where(i => Fold(i.Title).Contains(q) || Fold(i.Name).Contains(q)).ToList();
+            var found = q.Length == 0 ? _all : _all.Where(i => Fold(i.Title).Contains(q) || Fold(i.Name).Contains(q)).ToList();
+            GameList.ItemsSource = found;
+            TxtEmpty.IsVisible = found.Count == 0;
         }
 
-        private void CmbView_Changed(object? sender, SelectionChangedEventArgs e) => ApplyView();
-
-        private void ApplyView()
+        private void View_Click(object? sender, RoutedEventArgs e)
         {
-            if (GameList == null || CmbView?.SelectedItem is not ComboBoxItem { Tag: string tag }) return;
+            if (sender is ToggleButton { Tag: string tag }) SetView(tag);
+        }
+
+        /// <summary>Đổi kiểu xem: lưới ngang (mặc định) / danh sách / lưới vuông 3 cột.</summary>
+        private void SetView(string tag)
+        {
+            if (tag != "list" && tag != "square") tag = "grid";
+            BtnViewGrid.IsChecked = tag == "grid";
+            BtnViewList.IsChecked = tag == "list";
+            BtnViewSquare.IsChecked = tag == "square";
+
             var key = tag == "list" ? "ListTpl" : tag == "square" ? "SquareTpl" : "GridTpl";
             GameList.ItemTemplate = (IDataTemplate)Resources[key]!;
-            GameList.ItemsPanel = tag == "list"
-                ? new FuncTemplate<Panel?>(() => new StackPanel())
-                : new FuncTemplate<Panel?>(() => new WrapPanel());
+            GameList.ItemsPanel = tag switch
+            {
+                "square" => new FuncTemplate<Panel?>(() => new UniformGrid { Columns = 3 }),
+                "list" => new FuncTemplate<Panel?>(() => new StackPanel { Spacing = 8 }),
+                _ => new FuncTemplate<Panel?>(() => new StackPanel { Spacing = 14 }),
+            };
         }
 
         private void BtnInstallGame_Click(object? sender, RoutedEventArgs e)

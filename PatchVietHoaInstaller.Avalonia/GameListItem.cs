@@ -40,6 +40,8 @@ namespace VietHoaInstaller
         public string BannerImagePath => Profile.BannerImagePath;
         public bool CanInstall => !Profile.IsComingSoon;
         public bool IsInstalled { get; }
+        /// <summary>Game đang chọn ở Trang chủ — thẻ được viền bằng màu nhấn.</summary>
+        public bool IsCurrent => Profile.Name == UiTheme.CurrentGameName;
 
         public string StatusText => Profile.IsPlanned
             ? "Dự kiến"

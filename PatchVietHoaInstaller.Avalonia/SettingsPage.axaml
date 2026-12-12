@@ -2,128 +2,142 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="VietHoaInstaller.SettingsPage">
 	<ScrollViewer VerticalScrollBarVisibility="Auto">
-		<StackPanel Margin="20,20,24,16">
+		<StackPanel Margin="0,0,14,16">
 
-			<TextBlock Text="Cài đặt phần mềm" Foreground="{StaticResource TextPrimaryBrush}" FontSize="18" FontWeight="Bold" Margin="0,0,0,16"/>
+			<TextBlock Text="Cài đặt phần mềm" Classes="PageTitle"/>
 
 			<!-- ===== NHÓM: CẬP NHẬT ===== -->
 			<Border Classes="SettingCard">
+				<Grid>
+					<Border Width="2" HorizontalAlignment="Left" Background="{DynamicResource AccentBrush}" Margin="-17,-13,0,-13"/>
 				<StackPanel>
-					<TextBlock Text="CẬP NHẬT" Classes="SectionHeader" Margin="0,0,0,12"/>
+					<TextBlock Classes="SectionHeader" Margin="0,0,0,8"><Run Text="// " Foreground="{DynamicResource AccentBrush}"/><Run Text="CẬP NHẬT"/></TextBlock>
 					<Grid ColumnDefinitions="*,Auto">
 						<StackPanel Grid.Column="0">
-							<TextBlock Text="Tự động kiểm tra cập nhật" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
-							<TextBlock Text="Kiểm tra bản mới mỗi khi mở phần mềm" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
+							<TextBlock Text="Tự động kiểm tra cập nhật" Foreground="White" FontSize="14"/>
+							<TextBlock Text="Kiểm tra bản mới mỗi khi mở phần mềm" Foreground="#8CFFFFFF" FontSize="12" Margin="0,3,0,0"/>
 						</StackPanel>
 						<ToggleSwitch Grid.Column="1" x:Name="ChkAutoUpdate" OnContent="" OffContent="" VerticalAlignment="Center" IsCheckedChanged="ChkAutoUpdate_Changed"/>
 					</Grid>
 				</StackPanel>
+				</Grid>
 			</Border>
 
 			<!-- ===== NHÓM: KHAY HỆ THỐNG (TRAY) ===== -->
 			<Border Classes="SettingCard">
+				<Grid>
+					<Border Width="2" HorizontalAlignment="Left" Background="{DynamicResource AccentBrush}" Margin="-17,-13,0,-13"/>
 				<StackPanel>
-					<TextBlock Text="KHAY HỆ THỐNG" Classes="SectionHeader" Margin="0,0,0,12"/>
+					<TextBlock Classes="SectionHeader" Margin="0,0,0,8"><Run Text="// " Foreground="{DynamicResource AccentBrush}"/><Run Text="KHAY HỆ THỐNG"/></TextBlock>
 
 					<Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
 						<StackPanel Grid.Column="0">
-							<TextBlock Text="Thu nhỏ xuống khay hệ thống khi đóng" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
-							<TextBlock Text="Bấm nút X sẽ ẩn phần mềm xuống khay thay đóng phần mềm" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
+							<TextBlock Text="Thu nhỏ xuống khay hệ thống khi đóng" Foreground="White" FontSize="14"/>
+							<TextBlock Text="Bấm nút X sẽ ẩn phần mềm xuống khay thay đóng phần mềm" Foreground="#8CFFFFFF" FontSize="12" Margin="0,3,0,0"/>
 						</StackPanel>
 						<ToggleSwitch Grid.Column="1" x:Name="ChkMinimizeToTray" OnContent="" OffContent="" VerticalAlignment="Center" IsCheckedChanged="ChkMinimizeToTray_Changed"/>
 					</Grid>
 
-					<Border Height="1" Background="{StaticResource BorderBrush1}" Margin="0,4"/>
+					<Border Height="1" Background="#12FFFFFF" Margin="0,4"/>
 
 					<Grid ColumnDefinitions="*,Auto" Margin="0,12,0,12">
 						<StackPanel Grid.Column="0">
-							<TextBlock Text="Tự động kiểm tra bản Patch Việt Hóa mới" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
-							<TextBlock Text="Chạy ngầm và báo qua khay hệ thống khi có bản Patch mới" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
+							<TextBlock Text="Tự động kiểm tra bản Patch Việt Hóa mới" Foreground="White" FontSize="14"/>
+							<TextBlock Text="Chạy ngầm và báo qua khay hệ thống khi có bản Patch mới" Foreground="#8CFFFFFF" FontSize="12" Margin="0,3,0,0"/>
 						</StackPanel>
 						<ToggleSwitch Grid.Column="1" x:Name="ChkAutoCheckPatch" OnContent="" OffContent="" VerticalAlignment="Center" IsCheckedChanged="ChkAutoCheckPatch_Changed"/>
 					</Grid>
 
-					<Border Height="1" Background="{StaticResource BorderBrush1}" Margin="0,4"/>
+					<Border Height="1" Background="#12FFFFFF" Margin="0,4"/>
 
 					<Grid ColumnDefinitions="*,Auto" Margin="0,12,0,0">
 						<StackPanel Grid.Column="0">
-							<TextBlock Text="Thời gian kiểm tra (phút)" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
-							<TextBlock Text="Tối thiểu 15 phút để tránh bị GitHub giới hạn request" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
+							<TextBlock Text="Thời gian kiểm tra (phút)" Foreground="White" FontSize="14"/>
+							<TextBlock Text="Tối thiểu 15 phút để tránh bị GitHub giới hạn request" Foreground="#8CFFFFFF" FontSize="12" Margin="0,3,0,0"/>
 						</StackPanel>
 
-						<Border Grid.Column="1" Background="#FF2C3244" CornerRadius="2" Height="24" Width="45" VerticalAlignment="Center">
-							<TextBox x:Name="TxtPatchCheckInterval" Width="40" VerticalAlignment="Center"
+						<Border Grid.Column="1" Classes="Field" Height="32" Width="90" VerticalAlignment="Center">
+							<TextBox x:Name="TxtPatchCheckInterval" Width="86" VerticalAlignment="Center"
 							         HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-							         LostFocus="TxtPatchCheckInterval_LostFocus" Background="#FF2C3244" Text="15"
-							         Foreground="White" BorderThickness="0" Height="20"/>
+							         LostFocus="TxtPatchCheckInterval_LostFocus" Background="Transparent" Text="15"
+							         Foreground="White" BorderThickness="0" Height="30"/>
 						</Border>
 					</Grid>
 				</StackPanel>
+				</Grid>
 			</Border>
 
 			<!-- ===== NHÓM: CÀI ĐẶT & GỠ VIỆT HÓA ===== -->
 			<Border Classes="SettingCard">
+				<Grid>
+					<Border Width="2" HorizontalAlignment="Left" Background="{DynamicResource AccentBrush}" Margin="-17,-13,0,-13"/>
 				<StackPanel>
-					<TextBlock Text="CÀI ĐẶT &amp; GỠ VIỆT HÓA" Classes="SectionHeader" Margin="0,0,0,12"/>
+					<TextBlock Classes="SectionHeader" Margin="0,0,0,8"><Run Text="// " Foreground="{DynamicResource AccentBrush}"/><Run Text="CÀI ĐẶT &amp; GỠ VIỆT HÓA"/></TextBlock>
 
 					<Grid ColumnDefinitions="*,Auto">
 						<StackPanel Grid.Column="0">
-							<TextBlock Text="Xác nhận trước khi Gỡ Việt hóa" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
-							<TextBlock Text="Hiện thông báo hỏi lại trước khi gỡ" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
+							<TextBlock Text="Xác nhận trước khi Gỡ Việt hóa" Foreground="White" FontSize="14"/>
+							<TextBlock Text="Hiện thông báo hỏi lại trước khi gỡ" Foreground="#8CFFFFFF" FontSize="12" Margin="0,3,0,0"/>
 						</StackPanel>
 						<ToggleSwitch Grid.Column="1" x:Name="ChkConfirmUninstall" OnContent="" OffContent="" VerticalAlignment="Center" IsCheckedChanged="ChkConfirmUninstall_Changed"/>
 					</Grid>
 				</StackPanel>
+				</Grid>
 			</Border>
 
 			<!-- ===== NHÓM: TẢI XUỐNG ===== -->
 			<Border Classes="SettingCard">
+				<Grid>
+					<Border Width="2" HorizontalAlignment="Left" Background="{DynamicResource AccentBrush}" Margin="-17,-13,0,-13"/>
 				<StackPanel>
-					<TextBlock Text="TẢI XUỐNG" Classes="SectionHeader" Margin="0,0,0,12"/>
+					<TextBlock Classes="SectionHeader" Margin="0,0,0,8"><Run Text="// " Foreground="{DynamicResource AccentBrush}"/><Run Text="TẢI XUỐNG"/></TextBlock>
 					<Grid ColumnDefinitions="*,Auto">
 						<StackPanel Grid.Column="0">
-							<TextBlock Text="Giới hạn tốc độ tải (KB/s)" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
-							<TextBlock Text="0 = không giới hạn" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
+							<TextBlock Text="Giới hạn tốc độ tải (KB/s)" Foreground="White" FontSize="14"/>
+							<TextBlock Text="0 = không giới hạn" Foreground="#8CFFFFFF" FontSize="12" Margin="0,3,0,0"/>
 						</StackPanel>
 
-						<Border Grid.Column="1" Background="#FF2C3244" CornerRadius="2" Height="24" Width="55" VerticalAlignment="Center">
-							<TextBox x:Name="TxtMaxDownloadSpeed" Width="50" VerticalAlignment="Center"
+						<Border Grid.Column="1" Classes="Field" Height="32" Width="90" VerticalAlignment="Center">
+							<TextBox x:Name="TxtMaxDownloadSpeed" Width="86" VerticalAlignment="Center"
 							         HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-							         LostFocus="TxtMaxDownloadSpeed_LostFocus" Background="#FF2C3244" Text="0"
-							         Foreground="White" BorderThickness="0" Height="20"/>
+							         LostFocus="TxtMaxDownloadSpeed_LostFocus" Background="Transparent" Text="0"
+							         Foreground="White" BorderThickness="0" Height="30"/>
 						</Border>
 					</Grid>
 				</StackPanel>
+				</Grid>
 			</Border>
 
 			<!-- ===== NHÓM: CỬA SỔ ỨNG DỤNG ===== -->
 			<Border Classes="SettingCard">
+				<Grid>
+					<Border Width="2" HorizontalAlignment="Left" Background="{DynamicResource AccentBrush}" Margin="-17,-13,0,-13"/>
 				<StackPanel>
-					<TextBlock Text="HIỂN THỊ PHẦN MỀM" Classes="SectionHeader" Margin="0,0,0,12"/>
+					<TextBlock Classes="SectionHeader" Margin="0,0,0,8"><Run Text="// " Foreground="{DynamicResource AccentBrush}"/><Run Text="HIỂN THỊ PHẦN MỀM"/></TextBlock>
 					<Grid ColumnDefinitions="*,Auto">
 						<StackPanel Grid.Column="0">
-							<TextBlock Text="Luôn hiển thị phần mềm trên cùng" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
-							<TextBlock Text="Giữ phần mềm luôn nổi trên các phần mềm khác" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
+							<TextBlock Text="Luôn hiển thị phần mềm trên cùng" Foreground="White" FontSize="14"/>
+							<TextBlock Text="Giữ phần mềm luôn nổi trên các phần mềm khác" Foreground="#8CFFFFFF" FontSize="12" Margin="0,3,0,0"/>
 						</StackPanel>
 						<ToggleSwitch Grid.Column="1" x:Name="ChkAlwaysOnTop" OnContent="" OffContent="" VerticalAlignment="Center" IsCheckedChanged="ChkAlwaysOnTop_Changed"/>
 					</Grid>
 
-					<Border Height="1" Background="{StaticResource BorderBrush1}" Margin="0,12,0,4"/>
+					<Border Height="1" Background="#12FFFFFF" Margin="0,12,0,4"/>
 
 					<Grid ColumnDefinitions="*,Auto" Margin="0,12,0,12">
 						<StackPanel Grid.Column="0">
-							<TextBlock Text="Giảm chuyển động" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
-							<TextBlock Text="Tắt hiệu ứng chuyển cảnh, giải mã chữ và chuyển màu" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
+							<TextBlock Text="Giảm chuyển động" Foreground="White" FontSize="14"/>
+							<TextBlock Text="Tắt hiệu ứng chuyển cảnh, giải mã chữ và chuyển màu" Foreground="#8CFFFFFF" FontSize="12" Margin="0,3,0,0"/>
 						</StackPanel>
 						<ToggleSwitch Grid.Column="1" x:Name="ChkReduceMotion" OnContent="" OffContent="" VerticalAlignment="Center" IsCheckedChanged="ChkReduceMotion_Changed"/>
 					</Grid>
 
-					<Border Height="1" Background="{StaticResource BorderBrush1}" Margin="0,4"/>
+					<Border Height="1" Background="#12FFFFFF" Margin="0,4"/>
 
 					<Grid ColumnDefinitions="*,Auto" Margin="0,12,0,0">
 						<StackPanel Grid.Column="0">
-							<TextBlock Text="Kiểu xem mặc định ở Dự án" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
-							<TextBlock Text="Áp dụng mỗi khi mở tab Dự án" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
+							<TextBlock Text="Kiểu xem mặc định ở Dự án" Foreground="White" FontSize="14"/>
+							<TextBlock Text="Áp dụng mỗi khi mở tab Dự án" Foreground="#8CFFFFFF" FontSize="12" Margin="0,3,0,0"/>
 						</StackPanel>
 						<ComboBox Grid.Column="1" x:Name="CmbLibraryView" VerticalAlignment="Center" MinWidth="130"
 						          SelectionChanged="CmbLibraryView_Changed">
@@ -133,31 +147,35 @@
 						</ComboBox>
 					</Grid>
 				</StackPanel>
+				</Grid>
 			</Border>
 
 			<!-- ===== NHÓM: DỮ LIỆU ===== -->
 			<Border Classes="SettingCard">
+				<Grid>
+					<Border Width="2" HorizontalAlignment="Left" Background="{DynamicResource AccentBrush}" Margin="-17,-13,0,-13"/>
 				<StackPanel>
-					<TextBlock Text="DỮ LIỆU" Classes="SectionHeader" Margin="0,0,0,12"/>
+					<TextBlock Classes="SectionHeader" Margin="0,0,0,8"><Run Text="// " Foreground="{DynamicResource AccentBrush}"/><Run Text="DỮ LIỆU"/></TextBlock>
 
 					<Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
 						<StackPanel Grid.Column="0">
-							<TextBlock Text="Thư mục game đã ghi nhớ" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
-							<TextBlock x:Name="TxtRememberedFolder" Text="(chưa có)" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+							<TextBlock Text="Thư mục game đã ghi nhớ" Foreground="White" FontSize="14"/>
+							<TextBlock x:Name="TxtRememberedFolder" Text="(chưa có)" Foreground="#8CFFFFFF" FontSize="12" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
 						</StackPanel>
 						<Button Grid.Column="1" Content="Xóa" Classes="FlatCardButton" VerticalAlignment="Center" Click="BtnClearFolder_Click"/>
 					</Grid>
 
-					<Border Height="1" Background="{StaticResource BorderBrush1}" Margin="0,4"/>
+					<Border Height="1" Background="#12FFFFFF" Margin="0,4"/>
 
 					<Grid ColumnDefinitions="*,Auto" Margin="0,12,0,0">
 						<StackPanel Grid.Column="0">
-							<TextBlock Text="Nhật ký hoạt động ở Trang chủ" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
-							<TextBlock Text="Xóa toàn bộ nhật ký đã ghi trong phiên này" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,3,0,0"/>
+							<TextBlock Text="Nhật ký hoạt động ở Trang chủ" Foreground="White" FontSize="14"/>
+							<TextBlock Text="Xóa toàn bộ nhật ký đã ghi trong phiên này" Foreground="#8CFFFFFF" FontSize="12" Margin="0,3,0,0"/>
 						</StackPanel>
 						<Button Grid.Column="1" Content="Xóa" Classes="FlatCardButton" VerticalAlignment="Center" Click="BtnClearLog_Click"/>
 					</Grid>
 				</StackPanel>
+				</Grid>
 			</Border>
 
 		</StackPanel>

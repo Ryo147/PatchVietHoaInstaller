@@ -4,17 +4,6 @@
 	<!-- Bố cục bám sát bản HTML đã duyệt: hàng 0 = vùng thanh tiêu đề (44px), hàng 1 = ảnh game 440px, hàng 2 = thân trang -->
 	<Grid RowDefinitions="44,440,*">
 
-		<!-- NỀN: ảnh game làm mờ + tối (tương đương blur 48 / brightness .38 của bản HTML) -->
-		<Border x:Name="BlurBackground" Grid.RowSpan="3" Margin="-40" IsHitTestVisible="False">
-			<Border.Background>
-				<ImageBrush Stretch="UniformToFill"/>
-			</Border.Background>
-			<Border.Effect>
-				<BlurEffect Radius="48"/>
-			</Border.Effect>
-		</Border>
-		<Border Grid.RowSpan="3" Background="#B8070809" IsHitTestVisible="False"/>
-
 		<!-- ẢNH GAME: nằm dưới thanh tiêu đề, mờ dần ở 20% cuối -->
 		<Border x:Name="BannerBorder" Grid.Row="1" IsHitTestVisible="False" Margin="-10,-10,-10,0">
 			<Border.RenderTransform>
@@ -35,6 +24,11 @@
 				</Transitions>
 			</Border.Transitions>
 		</Border>
+
+		<StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,24,40,0" IsHitTestVisible="False">
+			<TextBlock x:Name="TxtHudSys" FontSize="11" LetterSpacing="1.5" Foreground="#B8FFFFFF" FontFamily="Consolas,DejaVu Sans Mono,monospace"/>
+			<TextBlock x:Name="TxtHudStatus" FontSize="11" LetterSpacing="1.5" Foreground="{DynamicResource AccentBrush}" FontFamily="Consolas,DejaVu Sans Mono,monospace"/>
+		</StackPanel>
 
 		<!-- Sci-Fi mức 1: khung góc HUD + đường quét mỗi khi đổi ảnh game -->
 		<Path Grid.Row="1" Data="M0,16 L0,0 L16,0" Stroke="#66FFFFFF" StrokeThickness="1" Margin="18,14,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False"/>
@@ -134,7 +128,10 @@
 				           Margin="0,6,0,0" TextTrimming="CharacterEllipsis"/>
 			</StackPanel>
 
-			<Border Grid.Row="9" Height="1" Background="#24FFFFFF"/>
+			<Grid Grid.Row="9" Height="2" VerticalAlignment="Top">
+				<Border Height="1" VerticalAlignment="Top" Background="#24FFFFFF"/>
+				<Border Width="36" Height="2" HorizontalAlignment="Left" VerticalAlignment="Top" Background="{DynamicResource AccentBrush}"/>
+			</Grid>
 
 			<Grid Grid.Row="11" RowDefinitions="Auto,6,*">
 				<TextBlock Grid.Row="0" Text="NHẬT KÝ HOẠT ĐỘNG" Foreground="{StaticResource TextMutedBrush}" FontSize="11" FontWeight="SemiBold"/>

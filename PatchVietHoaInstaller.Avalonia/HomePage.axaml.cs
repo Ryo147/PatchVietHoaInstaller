@@ -41,11 +41,20 @@ namespace VietHoaInstaller
         {
             InitializeComponent();
             PointerMoved += OnParallaxMove;
+            // Nút Cài: cắt vát 2 góc (trên-trái, dưới-phải) 12px như bản HTML; tính lại mỗi khi đổi kích thước.
+            BtnInstall.SizeChanged += (_, e) =>
+            {
+                double w = e.NewSize.Width, h = e.NewSize.Height;
+                BtnInstall.Clip = Geometry.Parse(FormattableString.Invariant($"M12,0 L{w},0 L{w},{h - 12} L{w - 12},{h} L0,{h} L0,12 Z"));
+            };
             AppendLog($"Khởi động ứng dụng v{AppVersion}");
             LoadDefaultGame();
         }
 
         /// <summary>Thư mục game đang hiển thị trong ô đường dẫn — dùng khi shell cần lưu lại trước khi tự cập nhật.</summary>
+        /// <summary>Ảnh game đã decode xong — MainWindow dùng làm nền mờ chung cho mọi trang.</summary>
+        public event Action<Bitmap>? BannerChanged;
+
         public string CurrentGameFolder => TxtGamePath.Text?.Trim() ?? "";
 
         /// <summary>Cho phép trang Thư viện yêu cầu chọn sẵn 1 game khi chuyển về Trang chủ.</summary>
@@ -71,6 +80,7 @@ namespace VietHoaInstaller
             _selectedProfile = profile;
             DecodeTitle(profile.Title);
             UiTheme.ApplyAccent(profile.AccentColor);
+            UiTheme.CurrentGameName = profile.Name;
             BuildCredits(profile);
 
             _installer.PatchDownloadUrl = profile.PatchDownloadUrl;
@@ -644,7 +654,7 @@ namespace VietHoaInstaller
                     return;
 
                 ((ImageBrush)BannerBorder.Background!).Source = bitmap;
-                ((ImageBrush)BlurBackground.Background!).Source = bitmap;
+                BannerChanged?.Invoke(bitmap);
 
                 // Hiệu ứng mờ-dần khi banner đổi ảnh (Transition khai báo sẵn trong XAML lo phần animate).
                 // Phải đặt Opacity=1 ở tick dispatcher SAU (xem ghi chú tương tự trong SetStatus).
@@ -734,6 +744,8 @@ namespace VietHoaInstaller
         private void SetStatus(string text, string hexColor)
         {
             TxtStatus.Text = text;
+            TxtHudSys.Text = $"SYS v{PlatformHelper.AppVersion} · ";
+            TxtHudStatus.Text = System.Text.RegularExpressions.Regex.Replace(text, @"\d+%", "").Trim().ToUpperInvariant();
             var brush = new SolidColorBrush(Color.Parse(hexColor));
             TxtStatus.Foreground = brush;
             StatusDot.Fill = brush;

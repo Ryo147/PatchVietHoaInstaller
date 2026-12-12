@@ -250,18 +250,20 @@
 		<!-- ============ NÚT PHẲNG DẠNG THẺ (Đổi game / Cài đặt trong LibraryPage) — khớp FlatCardButtonStyle gốc ============ -->
 		<Style Selector="Button.FlatCardButton">
 			<Setter Property="Height" Value="32" />
-			<Setter Property="Padding" Value="12,0" />
-			<Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
-			<Setter Property="Background" Value="#232838" />
-			<Setter Property="BorderThickness" Value="0" />
+			<Setter Property="Padding" Value="16,0" />
+			<Setter Property="Foreground" Value="White" />
+			<Setter Property="Background" Value="Transparent" />
+			<Setter Property="BorderBrush" Value="#3DFFFFFF" />
+			<Setter Property="BorderThickness" Value="1" />
 			<Setter Property="CornerRadius" Value="2" />
-			<Setter Property="FontSize" Value="12" />
+			<Setter Property="FontSize" Value="13" />
 			<Setter Property="HorizontalContentAlignment" Value="Center" />
 			<Setter Property="VerticalContentAlignment" Value="Center" />
 			<Setter Property="Cursor" Value="Hand" />
 			<Setter Property="Template">
 				<ControlTemplate>
-					<Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+					<Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+					        BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
 						<ContentPresenter Content="{TemplateBinding Content}"
 						                  Margin="{TemplateBinding Padding}"
 						                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -270,13 +272,18 @@
 			</Setter>
 		</Style>
 		<Style Selector="Button.FlatCardButton:pointerover /template/ Border">
-			<Setter Property="Background" Value="#2C3244" />
+			<Setter Property="Background" Value="#14FFFFFF" />
+		</Style>
+		<Style Selector="Button.FlatCardButton.Accent /template/ Border">
+			<Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+			<Setter Property="BorderThickness" Value="0" />
 		</Style>
 		<Style Selector="Button.FlatCardButton:disabled">
-			<Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+			<Setter Property="Foreground" Value="#59FFFFFF" />
 		</Style>
 		<Style Selector="Button.FlatCardButton:disabled /template/ Border">
-			<Setter Property="Background" Value="#181C28" />
+			<Setter Property="Background" Value="Transparent" />
+			<Setter Property="BorderBrush" Value="#1FFFFFFF" />
 		</Style>
 
 		<!-- ============ NÚT DẠNG LINK (AboutPage) — khớp LinkButtonStyle gốc ============ -->
@@ -295,23 +302,105 @@
 
 		<!-- ============ Thẻ nhóm cài đặt (SettingsPage) — không có trong bản gốc, tự thiết kế theo cùng tông màu ============ -->
 		<Style Selector="Border.SettingCard">
-			<Setter Property="Background" Value="{StaticResource BgPanelBrush}" />
-			<Setter Property="BorderBrush" Value="#3A3F4E" />
+			<Setter Property="Background" Value="#4D000000" />
+			<Setter Property="BorderBrush" Value="#1FFFFFFF" />
 			<Setter Property="BorderThickness" Value="1" />
 			<Setter Property="CornerRadius" Value="2" />
-			<Setter Property="Padding" Value="16" />
+			<Setter Property="Padding" Value="16,12" />
 			<Setter Property="Margin" Value="0,0,0,14" />
+			<Setter Property="ClipToBounds" Value="True" />
 		</Style>
 		<Style Selector="TextBlock.SectionHeader">
-			<Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+			<Setter Property="Foreground" Value="#8CFFFFFF" />
 			<Setter Property="FontSize" Value="11" />
-			<Setter Property="FontWeight" Value="SemiBold" />
-			<Setter Property="LetterSpacing" Value="0.5" />
+			<Setter Property="FontWeight" Value="Medium" />
+			<Setter Property="LetterSpacing" Value="1.3" />
+		</Style>
+		<Style Selector="TextBlock.PageTitle">
+			<Setter Property="Foreground" Value="White" />
+			<Setter Property="FontSize" Value="26" />
+			<Setter Property="FontWeight" Value="Light" />
+			<Setter Property="Margin" Value="0,0,0,14" />
+		</Style>
+		<Style Selector="TextBlock.Sub">
+			<Setter Property="Foreground" Value="#8CFFFFFF" />
+			<Setter Property="FontSize" Value="12" />
+		</Style>
+		<Style Selector="TextBlock.Mono">
+			<Setter Property="FontFamily" Value="Consolas,DejaVu Sans Mono,monospace" />
+		</Style>
+		<Style Selector="Border.Row">
+			<Setter Property="BorderBrush" Value="#12FFFFFF" />
+			<Setter Property="BorderThickness" Value="0,1,0,0" />
+			<Setter Property="Padding" Value="0,11" />
+		</Style>
+		<Style Selector="Border.Row.First">
+			<Setter Property="BorderThickness" Value="0" />
 		</Style>
 
-		<!-- Thẻ game trong LibraryPage: rê chuột sáng nhẹ viền -->
+		<!-- Công tắc và ô nhập theo bản HTML: công tắc vuông dùng màu nhấn, ô nhập nền tối viền mảnh -->
+		<Style Selector="ToggleSwitch:checked /template/ Border#SwitchKnobBounds">
+			<Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+			<Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+		</Style>
+		<Style Selector="ToggleSwitch:pointerover:checked /template/ Border#SwitchKnobBounds">
+			<Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+			<Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+		</Style>
+		<Style Selector="Border.Field">
+			<Setter Property="Background" Value="#55000000" />
+			<Setter Property="BorderBrush" Value="#2EFFFFFF" />
+			<Setter Property="BorderThickness" Value="1" />
+			<Setter Property="CornerRadius" Value="2" />
+		</Style>
+		<Style Selector="TextBox.SearchBox">
+			<Setter Property="Height" Value="38" />
+			<Setter Property="Background" Value="#40000000" />
+			<Setter Property="BorderBrush" Value="#26FFFFFF" />
+			<Setter Property="CornerRadius" Value="2" />
+			<Setter Property="Padding" Value="14,0" />
+			<Setter Property="VerticalContentAlignment" Value="Center" />
+		</Style>
+		<!-- Nút chọn kiểu xem (Lưới ngang / Danh sách / Lưới vuông) -->
+		<Style Selector="ToggleButton.Seg">
+			<Setter Property="Height" Value="36" />
+			<Setter Property="Padding" Value="14,0" />
+			<Setter Property="CornerRadius" Value="0" />
+			<Setter Property="BorderThickness" Value="0" />
+			<Setter Property="Background" Value="Transparent" />
+			<Setter Property="Foreground" Value="#90FFFFFF" />
+			<Setter Property="FontSize" Value="13" />
+		</Style>
+		<Style Selector="ToggleButton.Seg:checked /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="#1FFFFFFF" />
+			<Setter Property="TextElement.Foreground" Value="White" />
+		</Style>
+		<Style Selector="ToggleButton.Seg:pointerover:not(:checked) /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="#0FFFFFFF" />
+		</Style>
+
+		<!-- Thẻ game trong LibraryPage: viền mảnh, game đang chọn viền màu nhấn, ảnh phóng nhẹ khi rê chuột -->
+		<Style Selector="Border.LibraryCard">
+			<Setter Property="BorderBrush" Value="#1FFFFFFF" />
+			<Setter Property="Transitions">
+				<Transitions><BrushTransition Property="BorderBrush" Duration="0:0:0.3"/></Transitions>
+			</Setter>
+		</Style>
 		<Style Selector="Border.LibraryCard:pointerover">
-			<Setter Property="BorderBrush" Value="#3A4260" />
+			<Setter Property="BorderBrush" Value="#59FFFFFF" />
+		</Style>
+		<Style Selector="Border.LibraryCard.Current">
+			<Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+		</Style>
+		<Style Selector="Image.CardImage">
+			<Setter Property="Stretch" Value="UniformToFill" />
+			<Setter Property="RenderTransformOrigin" Value="50%,50%" />
+			<Setter Property="Transitions">
+				<Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.6" Easing="CubicEaseOut"/></Transitions>
+			</Setter>
+		</Style>
+		<Style Selector="Border.LibraryCard:pointerover Image.CardImage">
+			<Setter Property="RenderTransform" Value="scale(1.03)" />
 		</Style>
 	</Application.Styles>
 </Application>

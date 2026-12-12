@@ -54,6 +54,12 @@ namespace VietHoaInstaller
                 (Avalonia.Application.Current?.ApplicationLifetime as Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?.Shutdown();
             };
 
+            _homePage.BannerChanged += bmp =>
+            {
+                ((Avalonia.Media.ImageBrush)BlurBackdrop.Background!).Source = bmp;
+                BlurBackdrop.Opacity = 1;
+            };
+
             SetPage(_homePage);
             SetNavIndicatorPositionInstant(0);
 
@@ -303,8 +309,9 @@ namespace VietHoaInstaller
             transform.Y = 10;
             MainContent.Opacity = 0;
             // Nội dung nằm dưới thanh tiêu đề trong suốt: Trang chủ tràn lên trên, các trang khác chừa 44px.
-            page.Margin = new Thickness(0, page == _homePage ? 0 : 44, 0, 0);
+            page.Margin = page == _homePage ? new Thickness(0) : new Thickness(90, 68, 90, 30);
             MainContent.Content = page;
+            if (page != _homePage) UiTheme.StaggerIn(page);
 
             // ===== BƯỚC 2: Bật lại Transitions rồi mới đặt giá trị đích -> lần này mới thực sự animate =====
             // Phải đợi tới DispatcherPriority.Render để chắc chắn khung hình "ẩn" ở trên đã kịp render

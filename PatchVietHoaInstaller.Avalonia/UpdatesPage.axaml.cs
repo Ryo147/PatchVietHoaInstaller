@@ -3,6 +3,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using System;
 using System.Threading.Tasks;
+using VietHoaInstaller.Models;
 using VietHoaInstaller.Services;
 
 namespace VietHoaInstaller
@@ -24,8 +25,34 @@ namespace VietHoaInstaller
         public UpdatesPage()
         {
             InitializeComponent();
-            TxtCurrentVersion.Text = $"Phiên bản hiện tại: v{AppVersion}";
+            TxtCurrentVersion.Text = $"Phiên bản hiện tại  v{AppVersion}";
+            BuildPatchList();
             _ = LoadLatestReleaseAsync();
+        }
+
+        /// <summary>Danh sách game kèm trạng thái bản dịch (dữ liệu có sẵn trong GameCatalog, không gọi mạng).</summary>
+        private void BuildPatchList()
+        {
+            bool first = true;
+            foreach (var g in GameCatalog.All)
+            {
+                string text = g.IsPlanned ? "Dự kiến"
+                    : g.IsComingSoon ? (g.TranslationPercent > 0 ? $"Đang dịch {g.TranslationPercent}%" : "Đang thực hiện")
+                    : string.IsNullOrWhiteSpace(g.KnownPatchVersion) ? "Hoàn thành" : $"Hoàn thành · {g.KnownPatchVersion}";
+                string dot = g.IsComingSoon ? "#59FFFFFF" : "#3EC486";
+
+                var row = new Border { Classes = { "Row" } };
+                if (first) row.Classes.Add("First");
+                first = false;
+                var left = new StackPanel { Spacing = 3 };
+                left.Children.Add(new TextBlock { Text = g.Title, Foreground = Brushes.White, FontSize = 14 });
+                var stat = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal };
+                stat.Children.Add(new Avalonia.Controls.Shapes.Ellipse { Width = 8, Height = 8, Fill = new SolidColorBrush(Color.Parse(dot)), Margin = new Avalonia.Thickness(0, 0, 8, 0), VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
+                stat.Children.Add(new TextBlock { Text = text, Foreground = new SolidColorBrush(Color.Parse("#B8FFFFFF")), FontSize = 13 });
+                left.Children.Add(stat);
+                row.Child = left;
+                PatchList.Children.Add(row);
+            }
         }
 
         private async Task LoadLatestReleaseAsync()
@@ -35,7 +62,7 @@ namespace VietHoaInstaller
 
             if (release == null || string.IsNullOrWhiteSpace(release.TagName))
             {
-                SetStatusDot("#8B90A3");
+                SetStatusDot("#59FFFFFF");
                 TxtLatestStatus.Text = fetchResult.Status switch
                 {
                     GitHubFetchStatus.RateLimited =>
@@ -53,12 +80,12 @@ namespace VietHoaInstaller
 
             if (isNewer)
             {
-                SetStatusDot("#FF5A4A");
+                SetStatusDot("#FF8A3D");
                 TxtLatestStatus.Text = $"Có bản mới: {release.TagName}";
             }
             else
             {
-                SetStatusDot("#3DDC97");
+                SetStatusDot("#3EC486");
                 TxtLatestStatus.Text = $"Bạn đang dùng bản mới nhất ({release.TagName}).";
             }
 

@@ -1,7 +1,11 @@
 using Avalonia;
+using Avalonia.Animation;
+using Avalonia.Animation.Easings;
+using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Threading;
 using System;
+using System.Linq;
 
 namespace VietHoaInstaller.Services
 {
@@ -77,5 +81,42 @@ namespace VietHoaInstaller.Services
                 (byte)Math.Min(255, c.R + (255 - c.R) * 0.12),
                 (byte)Math.Min(255, c.G + (255 - c.G) * 0.12),
                 (byte)Math.Min(255, c.B + (255 - c.B) * 0.12));
+
+        /// <summary>Tên (khóa) game đang chọn ở Trang chủ — Dự án dùng để viền màu nhấn quanh game này.</summary>
+        public static string CurrentGameName { get; set; } = "";
+
+        /// <summary>
+        /// Hiệu ứng vào trang như bản HTML ("pin"): từng khối con của trang trượt từ trái 14px + hiện dần,
+        /// lệch nhau 45ms. Không có khối con nào thì bỏ qua; bật "giảm chuyển động" thì không chạy.
+        /// </summary>
+        public static void StaggerIn(Control page)
+        {
+            if (ReduceMotion) return;
+
+            Control? root = (page as UserControl)?.Content as Control;
+            if (root is ScrollViewer sv) root = sv.Content as Control;
+            if (root is not Panel panel || panel.Children.Count == 0) return;
+
+            var kids = panel.Children.ToArray();
+            foreach (var k in kids)
+            {
+                k.Opacity = 0;
+                var t = new TranslateTransform(-14, 0);
+                t.Transitions = new Transitions { new DoubleTransition { Property = TranslateTransform.XProperty, Duration = TimeSpan.FromMilliseconds(450), Easing = new CubicEaseOut() } };
+                k.RenderTransform = t;
+                k.Transitions = new Transitions { new DoubleTransition { Property = Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(450), Easing = new CubicEaseOut() } };
+            }
+
+            int i = 0;
+            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(45) };
+            timer.Tick += (_, _) =>
+            {
+                if (i >= kids.Length) { timer.Stop(); return; }
+                var k = kids[i++];
+                k.Opacity = 1;
+                if (k.RenderTransform is TranslateTransform tt) tt.X = 0;
+            };
+            timer.Start();
+        }
     }
 }
