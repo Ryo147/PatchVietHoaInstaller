@@ -1,5 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+	<!--
+		Publish với -r win-x64 / linux-x64 luôn ra ĐÚNG 1 FILE chạy được (kèm runtime .NET và thư viện native
+		SkiaSharp/HarfBuzz nhúng bên trong), dù publish từ dòng lệnh, VS Code hay Visual Studio, không cần
+		nhớ thêm cờ -p:. Đặt TRƯỚC khối bên dưới vì EnableCompressionInSingleFile đọc PublishSingleFile.
+		Chỉ ảnh hưởng lệnh publish; build thường (F5/dotnet build) không đổi.
+	-->
+	<PropertyGroup Condition="'$(RuntimeIdentifier)' == 'win-x64' or '$(RuntimeIdentifier)' == 'linux-x64'">
+		<SelfContained>true</SelfContained>
+		<PublishSingleFile>true</PublishSingleFile>
+		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+	</PropertyGroup>
+
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
 		<!-- Không còn "-windows": đây là điểm mấu chốt để chạy được trên Linux/macOS -->
