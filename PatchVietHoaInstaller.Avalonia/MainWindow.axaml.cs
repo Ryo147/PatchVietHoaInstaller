@@ -165,7 +165,6 @@ namespace VietHoaInstaller
         /// không cần khởi động lại app.</summary>
         private void RestartPatchUpdateTimer()
         {
-            _patchCheckTimer.Tick += async (_, _) => await CheckForPatchUpdatesAsync(showBalloonIfFound: true, forceToastIfNone: true);
             _patchCheckTimer?.Stop();
             _patchCheckTimer = null;
             StartPatchUpdateTimer();

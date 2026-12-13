@@ -7,7 +7,8 @@ namespace VietHoaInstaller
 {
     public partial class SettingsPage : UserControl
     {
-        private bool _isLoading;
+        // true từ đầu để các handler gắn trong XAML bị bỏ qua khi InitializeComponent/LoadSettings đang chạy.
+        private bool _isLoading = true;
 
         /// <summary>MainWindow lắng nghe để bật/tắt Topmost ngay lập tức, không cần khởi động lại app.</summary>
         public event Action<bool>? AlwaysOnTopChanged;

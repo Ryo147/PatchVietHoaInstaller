@@ -51,6 +51,11 @@ Xem báo cáo chi tiết trên VirusTotal: [Windows](https://www.virustotal.com/
 
 ## Phiên bản gần đây
 
+### 4.4.2 (2026-12-13)
+
+- Sửa lỗi crash ở trang Cài đặt khi bật/tắt "Thu nhỏ xuống khay", "Tự kiểm tra Patch" hoặc đổi chu kỳ kiểm tra (khi tự kiểm tra đang tắt).
+- Chặn các sự kiện Cài đặt chạy sớm lúc trang đang dựng.
+
 ### 4.4.1 (2026-12-12)
 
 - Sửa trang Cập nhật hiển thị sai phiên bản Patch: nay đọc phiên bản thật đã cài trên máy thay vì số ghi sẵn trong app.
