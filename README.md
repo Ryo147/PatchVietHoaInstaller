@@ -51,6 +51,14 @@ Xem báo cáo chi tiết trên VirusTotal: [Windows](https://www.virustotal.com/
 
 ## Phiên bản gần đây
 
+### 4.4.3 (2026-12-15)
+
+- Plague Inc: sao lưu file có sẵn trước khi cài, gỡ cài đặt sẽ khôi phục lại.
+- Cài và gỡ từ chối symlink/junction nằm trong thư mục game.
+- Chuyển thư mục tải tạm ra khỏi thư mục tạm dùng chung.
+- Không cho chọn lại game khi đang cài Patch.
+- Siết kiểm tra tính xác thực của bộ cài và quy trình build. Bản Linux tạm chưa tự kiểm tra file.
+
 ### 4.4.2 (2026-12-13)
 
 - Sửa lỗi crash ở trang Cài đặt khi bật/tắt "Thu nhỏ xuống khay", "Tự kiểm tra Patch" hoặc đổi chu kỳ kiểm tra (khi tự kiểm tra đang tắt).
