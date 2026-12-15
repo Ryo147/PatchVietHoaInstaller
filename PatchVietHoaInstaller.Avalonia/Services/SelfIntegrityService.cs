@@ -65,7 +65,7 @@ namespace VietHoaInstaller.Services
                 if (!OperatingSystem.IsWindows())
                     return new SelfIntegrityResult(SelfIntegrityStatus.Inconclusive, "Chưa hỗ trợ tự kiểm tra trên Linux.");
 
-                string appVersion = Assembly.GetExecutingAssembly().GetName().Version?.ToString(4) ?? "0.0.0.0";
+                string appVersion = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "0.0.0";
 
                 var fetchResult = await GitHubReleaseService.GetLatestReleaseWithStatusAsync(Owner, Repo, ct);
                 var release = fetchResult.Release;
@@ -74,8 +74,9 @@ namespace VietHoaInstaller.Services
 
                 // Chỉ so sánh được khi đang chạy ĐÚNG bản mới nhất — vì ta chỉ tra được digest của asset
                 // mới nhất, không có kho lưu digest của các bản cũ hơn để so cho chính xác.
-                if (GitHubReleaseService.IsNewerVersion(appVersion, release.TagName))
-                    return new SelfIntegrityResult(SelfIntegrityStatus.Inconclusive, "Đang chạy bản cũ hơn latest release, không đủ dữ liệu để so.");
+                if (GitHubReleaseService.IsNewerVersion(appVersion, release.TagName) ||
+                    GitHubReleaseService.IsNewerVersion(release.TagName, appVersion))
+                    return new SelfIntegrityResult(SelfIntegrityStatus.Inconclusive, "Phiên bản đang chạy khác latest release, không đủ dữ liệu để so.");
 
                 var asset = GitHubReleaseService.FindAsset(release, ".exe");
                 string? expectedHash = GitHubReleaseService.ExtractSha256Hex(asset?.Digest);
