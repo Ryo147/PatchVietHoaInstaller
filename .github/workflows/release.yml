@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # cần để tạo Release + upload asset
+  contents: read # chỉ job release được quyền ghi
 
 jobs:
   build:
@@ -40,6 +40,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
@@ -52,7 +54,8 @@ jobs:
       - name: Write build authenticity secret (nếu có cấu hình)
         if: ${{ env.BUILD_SECRET != '' }}
         shell: bash
-        run: echo "$BUILD_SECRET" > PatchVietHoaInstaller.Avalonia/BuildSecret.local.txt
+        # Chỉ nhúng bản hash: ai tải app về cũng đọc được resource, không được để secret gốc trong đó.
+        run: printf '%s' "$BUILD_SECRET" | sha256sum | cut -d' ' -f1 > PatchVietHoaInstaller.Avalonia/BuildSecret.local.txt
 
       - name: Publish (${{ matrix.rid }})
         shell: bash
@@ -99,6 +102,8 @@ jobs:
   release:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Download all artifacts
         uses: actions/download-artifact@v4
@@ -109,7 +114,7 @@ jobs:
       # GitHub tự tính digest (sha256) cho asset upload theo cách này -> GitHubReleaseService.ExtractSha256Hex
       # đọc được ngay, không cần tool tự tính hash rồi đính kèm file .sha256 riêng.
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           files: dist/*
           generate_release_notes: true

@@ -141,12 +141,35 @@ namespace VietHoaInstaller.Services
             "release-assets.githubusercontent.com"
         };
 
-        private static void EnsureWithinRoot(string root, string relativePath, string context)
+        // Chặn cả đường dẫn thoát ra ngoài root lẫn symlink/junction nằm BÊN TRONG root (root là link thì vẫn được).
+        internal static void EnsureWithinRoot(string root, string relativePath, string context)
         {
-            string rootFull = Path.GetFullPath(root) + Path.DirectorySeparatorChar;
+            string rootFull = Path.GetFullPath(root);
+            if (!Path.EndsInDirectorySeparator(rootFull)) rootFull += Path.DirectorySeparatorChar;
             string full = Path.GetFullPath(Path.Combine(root, relativePath));
-            if (!full.StartsWith(rootFull, StringComparison.OrdinalIgnoreCase))
+            var comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+            if (!full.StartsWith(rootFull, comparison))
                 throw new InvalidOperationException($"{context} chứa đường dẫn không hợp lệ: {relativePath}");
+
+            string current = rootFull;
+            foreach (string part in full.Substring(rootFull.Length).Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries))
+            {
+                current = Path.Combine(current, part);
+                if (new FileInfo(current).LinkTarget != null)
+                    throw new InvalidOperationException($"{context} đi qua symlink/junction, không an toàn: {current}");
+            }
+        }
+
+        // Kiểm tra TOÀN BỘ đích trước khi ghi file đầu tiên, để không bỏ dở bản cài nửa chừng.
+        private static void EnsureSafeTargets(string gameFolder, string extractDir, string targetSubFolder)
+        {
+            EnsureWithinRoot(gameFolder, Path.Combine(BackupFolderName, ManifestFileName), "Thư mục game");
+            foreach (var srcFile in Directory.GetFiles(extractDir, "*", SearchOption.AllDirectories))
+            {
+                string relativePath = Path.GetRelativePath(extractDir, srcFile);
+                EnsureWithinRoot(gameFolder, Path.Combine(targetSubFolder, relativePath), "Thư mục game");
+                EnsureWithinRoot(gameFolder, Path.Combine(BackupFolderName, relativePath), "Thư mục sao lưu");
+            }
         }
         internal static void EnsureSafeDownloadUrl(string url)
         {
@@ -239,15 +262,17 @@ namespace VietHoaInstaller.Services
             foreach (char c in Path.GetInvalidFileNameChars())
                 stableKey = stableKey.Replace(c, '_');
 
-            string tempDir = Path.Combine(Path.GetTempPath(), "VietHoaInstaller_dl_" + stableKey);
+            // Thư mục riêng của người dùng (không phải /tmp dùng chung), tên cố định để resume tải dở.
+            string tempDir = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create),
+                "PatchVietHoaInstaller", "downloads", stableKey);
             string zipPath = Path.Combine(tempDir, "patch.zip");
             string extractDir = Path.Combine(tempDir, "extracted_" + Guid.NewGuid().ToString("N"));
-            Directory.CreateDirectory(tempDir);
+            if (OperatingSystem.IsWindows())
+                Directory.CreateDirectory(tempDir);
+            else
+                Directory.CreateDirectory(tempDir, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
 
-            // Đường dẫn tempDir cố định theo profile (để resume tải dở dang giữa các lần chạy) trên máy
-            // nhiều người dùng thì attacker có thể pre-place symlink trỏ nơi khác tại đúng đường dẫn này
-            // trước khi CreateDirectory ở trên chạy tới (CreateDirectory không ghi đè symlink có sẵn) ->
-            // mọi file ghi vào bên trong (zip, extract...) sẽ đi lạc theo symlink. Chặn sớm nếu phát hiện.
             if (new DirectoryInfo(tempDir).Attributes.HasFlag(FileAttributes.ReparsePoint))
                 throw new InvalidOperationException(
                     $"Thư mục tạm '{tempDir}' là symlink/junction bất thường, có thể máy đang bị can thiệp. Vui lòng xóa thủ công thư mục này rồi thử lại.");
@@ -453,8 +478,9 @@ namespace VietHoaInstaller.Services
             }
         }
 
-        private InstallManifest OverwriteGameFiles(string gameFolder, string extractDir, IProgress<InstallProgress> progress)
+        internal InstallManifest OverwriteGameFiles(string gameFolder, string extractDir, IProgress<InstallProgress> progress)
         {
+            EnsureSafeTargets(gameFolder, extractDir, "");
             var backupFolder = GetBackupFolder(gameFolder);
             Directory.CreateDirectory(backupFolder);
 
@@ -500,6 +526,7 @@ namespace VietHoaInstaller.Services
 
         private InstallManifest CopyToModFolder(string gameFolder, string extractDir, IProgress<InstallProgress> progress)
         {
+            EnsureSafeTargets(gameFolder, extractDir, ModFolderRelativePath);
             string modFolder = Path.Combine(gameFolder, ModFolderRelativePath);
             Directory.CreateDirectory(modFolder);
 
@@ -591,6 +618,7 @@ namespace VietHoaInstaller.Services
                         ct.ThrowIfCancellationRequested();
                         EnsureWithinRoot(gameFolder, relativePath, "manifest.json (RelativeFiles)");
                         string destFile = Path.Combine(gameFolder, relativePath);
+                        EnsureWithinRoot(gameFolder, Path.Combine(BackupFolderName, relativePath), "Thư mục sao lưu");
                         string backupFile = Path.Combine(backupFolder, relativePath);
 
                         if (File.Exists(backupFile))
