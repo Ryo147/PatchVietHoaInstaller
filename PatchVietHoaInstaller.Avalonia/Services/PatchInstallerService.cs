@@ -298,12 +298,6 @@ namespace VietHoaInstaller.Services
                             HashAlgorithmName = "SHA256";
                             progress.Report(new InstallProgress(0, $"Đã lấy hash SHA-256 mới nhất từ GitHub cho {asset.Name}."));
                         }
-                        else
-                        {
-                            ExpectedHash = "";
-                            progress.Report(new InstallProgress(0,
-                                "GitHub không cung cấp hash cho file này — bỏ qua bước xác thực toàn vẹn."));
-                        }
 
                         // Version thật của file sắp cài, tách từ chính tên asset — đây mới là "sự thật" cần lưu lại,
                         // không phải KnownPatchVersion hardcode (thứ chỉ đại diện cho lúc app được build).
@@ -313,13 +307,13 @@ namespace VietHoaInstaller.Services
 
                         EnsureEnoughDiskSpace(tempDir, gameFolder, asset.Size);
                     }
-                    else
-                    {
-                        ExpectedHash = "";
-                        progress.Report(new InstallProgress(0,
-                            "Không lấy được thông tin bản mới nhất từ GitHub — dùng link dự phòng, bỏ qua xác thực hash."));
-                    }
                 }
+
+                // Fail-closed: không có hash (GitHub hết lượt gọi, mất mạng, thiếu digest) thì không cài file chưa xác thực.
+                if (string.IsNullOrWhiteSpace(ExpectedHash))
+                    throw new InvalidOperationException(
+                        "Không lấy được mã hash (SHA-256) của bản patch từ GitHub, có thể do hết lượt gọi API hoặc mất mạng.\n\n" +
+                        "Để an toàn, bộ cài không cài file chưa được xác thực. Vui lòng thử lại sau vài phút.");
 
                 progress.Report(new InstallProgress(0, "Đang kết nối máy chủ..."));
                 await DownloadWithRetryAsync(downloadUrl, zipPath, progress, ct);
