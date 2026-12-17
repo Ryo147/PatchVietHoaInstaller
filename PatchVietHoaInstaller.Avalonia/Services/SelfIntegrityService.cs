@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Reflection;
-using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
@@ -59,13 +58,14 @@ namespace VietHoaInstaller.Services
                 if (string.IsNullOrWhiteSpace(processPath) || !File.Exists(processPath))
                     return new SelfIntegrityResult(SelfIntegrityStatus.Inconclusive, "Không xác định được đường dẫn file đang chạy.");
 
-                // Đang chạy qua "dotnet run"/debugger (ProcessPath trỏ tới dotnet.exe/host chung, không
-                // phải file publish thật) -> không có gì để so, tránh báo động giả khi đang phát triển.
-                string exeNameNoExt = Path.GetFileNameWithoutExtension(processPath);
-                if (!string.Equals(exeNameNoExt, "PatchVietHoaInstaller", StringComparison.OrdinalIgnoreCase))
-                    return new SelfIntegrityResult(SelfIntegrityStatus.Inconclusive, "Đang chạy bản dev, bỏ qua kiểm tra.");
+#if DEBUG
+                return new SelfIntegrityResult(SelfIntegrityStatus.Inconclusive, "Đang chạy bản dev, bỏ qua kiểm tra.");
+#endif
+                // Asset Linux là .zip nên digest của nó không so được với file chạy đã giải nén.
+                if (!OperatingSystem.IsWindows())
+                    return new SelfIntegrityResult(SelfIntegrityStatus.Inconclusive, "Chưa hỗ trợ tự kiểm tra trên Linux.");
 
-                string appVersion = Assembly.GetExecutingAssembly().GetName().Version?.ToString(4) ?? "0.0.0.0";
+                string appVersion = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "0.0.0";
 
                 var fetchResult = await GitHubReleaseService.GetLatestReleaseWithStatusAsync(Owner, Repo, ct);
                 var release = fetchResult.Release;
@@ -74,11 +74,11 @@ namespace VietHoaInstaller.Services
 
                 // Chỉ so sánh được khi đang chạy ĐÚNG bản mới nhất — vì ta chỉ tra được digest của asset
                 // mới nhất, không có kho lưu digest của các bản cũ hơn để so cho chính xác.
-                if (GitHubReleaseService.IsNewerVersion(appVersion, release.TagName))
-                    return new SelfIntegrityResult(SelfIntegrityStatus.Inconclusive, "Đang chạy bản cũ hơn latest release, không đủ dữ liệu để so.");
+                if (GitHubReleaseService.IsNewerVersion(appVersion, release.TagName) ||
+                    GitHubReleaseService.IsNewerVersion(release.TagName, appVersion))
+                    return new SelfIntegrityResult(SelfIntegrityStatus.Inconclusive, "Phiên bản đang chạy khác latest release, không đủ dữ liệu để so.");
 
-                string assetHint = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? ".exe" : "linux";
-                var asset = GitHubReleaseService.FindAsset(release, assetHint);
+                var asset = GitHubReleaseService.FindAsset(release, ".exe");
                 string? expectedHash = GitHubReleaseService.ExtractSha256Hex(asset?.Digest);
                 if (string.IsNullOrWhiteSpace(expectedHash))
                     return new SelfIntegrityResult(SelfIntegrityStatus.Inconclusive, "Asset trên GitHub chưa có digest SHA-256 để so.");

@@ -76,6 +76,7 @@ publish/runtimes/win-x64/native/libSkiaSharp.dll
 publish/runtimes/win-x86/native/av_libglesv2.dll
 publish/runtimes/win-x86/native/libHarfBuzzSharp.dll
 publish/runtimes/win-x86/native/libSkiaSharp.dll
+<<<<<<< HEAD
 publish/win-x64/av_libglesv2.dll
 publish/win-x64/libHarfBuzzSharp.dll
 publish/win-x64/libSkiaSharp.dll
@@ -113,3 +114,8 @@ tools/OptimizeBanner/obj/project.assets.json
 tools/OptimizeBanner/obj/project.nuget.cache
 tools/OptimizeBanner/obj/Debug/net8.0/OptimizeBanner.assets.cache
 tools/OptimizeBanner/obj/Debug/net8.0/OptimizeBanner.csproj.AssemblyReference.cache
+=======
+# Mọi thư mục build tự sinh (kể cả tools/ và tests/)
+**/obj/
+**/bin/
+>>>>>>> fde080f79bc374873618e0d0c732e4289462e64a

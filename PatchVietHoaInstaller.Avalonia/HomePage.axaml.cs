@@ -78,6 +78,9 @@ namespace VietHoaInstaller
 
         private void ApplySelectedProfile(GameProfile profile)
         {
+            // Đang cài/gỡ thì không đổi game: _installer dùng chung (ExpectedHash, InstallMode...).
+            if (_cts != null) return;
+
             _selectedProfile = profile;
             DecodeTitle(profile.Title);
             UiTheme.ApplyAccent(profile.AccentColor);

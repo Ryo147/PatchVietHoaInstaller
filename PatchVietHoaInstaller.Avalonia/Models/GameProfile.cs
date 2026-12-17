@@ -121,7 +121,8 @@ namespace VietHoaInstaller.Models
             {
                 Name = "Plague Inc: Evolved",
                 PatchDownloadUrl = "https://github.com/Ryo147/PatchVH/releases/download/1/PATCHVH_P.I._v1.2.0.zip",
-                InstallMode = GameInstallMode.CopyToModFolder,
+                // OverwriteFiles để winhttp.dll/BepInEx người chơi cài sẵn được sao lưu và trả lại khi gỡ.
+                InstallMode = GameInstallMode.OverwriteFiles,
                 RequiredGameFiles = new()
                 {
                     Path.Combine("PlagueIncEvolved_Data", "resources.assets"),

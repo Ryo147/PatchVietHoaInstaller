@@ -148,12 +148,9 @@ namespace VietHoaInstaller
         /// </summary>
         private static async Task RunBuildAuthenticityCheckAsync(Window owner)
         {
-            string? processPath = Environment.ProcessPath;
-            string exeNameNoExt = string.IsNullOrWhiteSpace(processPath)
-                ? string.Empty
-                : System.IO.Path.GetFileNameWithoutExtension(processPath);
-            if (!string.Equals(exeNameNoExt, "PatchVietHoaInstaller", StringComparison.OrdinalIgnoreCase))
-                return; // Đang chạy bản dev, bỏ qua kiểm tra.
+#if DEBUG
+            return; // Bản dev, bỏ qua kiểm tra (không dựa vào tên file vì người phát tán đổi được).
+#endif
 
             if (!string.IsNullOrWhiteSpace(Services.BuildAuthenticity.Token))
                 return; // Có token -> bản build chính thức, không cần cảnh báo.

@@ -26,7 +26,7 @@
 		<ApplicationIcon>Assets\Dich2000sICON.ico</ApplicationIcon>
 
 		<!-- Nguồn duy nhất khai báo version của app. Mỗi lần release, chỉ cần sửa số này ở đây -->
-		<Version>4.4.2</Version>
+		<Version>4.4.3</Version>
 
 		<GenerateAssemblyInfo>true</GenerateAssemblyInfo>
 		<Company>PatchVietHoaInstaller</Company>
@@ -62,7 +62,6 @@
 		<PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
 		<PackageReference Include="Avalonia.Fonts.Inter" Version="11.2.3" />
 		<PackageReference Include="Avalonia.Diagnostics" Version="11.2.3" Condition="'$(Configuration)' == 'Debug'" />
-		<PackageReference Include="Microsoft.Win32.Registry" Version="5.0.0" />
 		<PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
 	</ItemGroup>
 

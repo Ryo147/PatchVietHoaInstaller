@@ -93,3 +93,19 @@ Mỗi mục một dòng, nói việc người dùng thấy được, không nêu
 - [ ] Số trong tag khớp csproj: 3 hoặc 4 phần, không có `v`, không có hậu tố- [ ] Build Windows + Linux đều qua
 - [ ] Ghi chú phát hành đã soạn
 - [ ] Không dùng lại số phiên bản cũ
+
+## 10. Ký bản phát hành (bắt buộc để app tự cập nhật được)
+
+App chỉ tự cập nhật khi file có chữ ký (`<tên asset>.sig`) khớp khoá công khai trong `Services/UpdateSignature.cs`. Khoá bí mật chỉ nằm trên máy bạn.
+
+**Làm 1 lần:**
+1. `dotnet run --project tools/ReleaseSigner -- keygen khoa-bi-mat.txt`
+2. Dán dòng `public const string PublicKey = "..."` mà lệnh in ra vào `Services/UpdateSignature.cs`, commit, push.
+3. Sao lưu `khoa-bi-mat.txt` ở 2 nơi an toàn (không commit, không gửi ai). Mất khoá thì người dùng cũ không tự cập nhật được nữa; lộ khoá thì phải đổi khoá và phát hành lại.
+
+**Mỗi lần phát hành (sau khi push tag, CI tạo release xong):**
+1. `gh release download <tag> -R Ryo147/PatchVietHoaInstaller -D dist`
+2. `dotnet run --project tools/ReleaseSigner -- sign khoa-bi-mat.txt <tag> dist/PatchVietHoaInstaller_win-x64.exe dist/PatchVietHoaInstaller_linux-x64.zip`
+3. `gh release upload <tag> dist/*.sig -R Ryo147/PatchVietHoaInstaller`
+
+`<tag>` phải đúng chuỗi tag của release (ví dụ `4.4.3`). Trong lúc chưa có file `.sig`, app báo "chưa có chữ ký" và không tự cập nhật (người dùng vẫn tải tay được).
