@@ -53,4 +53,10 @@ using var other = System.Security.Cryptography.ECDsa.Create(System.Security.Cryp
 Check(!VietHoaInstaller.Services.UpdateSignature.Verify(Convert.ToBase64String(other.ExportSubjectPublicKeyInfo()), sg, "4.5.0", "app.exe", fh), "signature rejects other key");
 Check(!VietHoaInstaller.Services.UpdateSignature.Verify("", sg, "4.5.0", "app.exe", fh) && !VietHoaInstaller.Services.UpdateSignature.Verify(pub, "not-base64!", "4.5.0", "app.exe", fh), "empty key or garbage refused");
 
+var rel = new GitHubRelease { Assets = new() {
+    new GitHubReleaseAsset { Name = "PatchVietHoaInstaller_win-x64.exe.sig" }, new GitHubReleaseAsset { Name = "PatchVietHoaInstaller_win-x64.exe" },
+    new GitHubReleaseAsset { Name = "PatchVietHoaInstaller_linux-x64.zip.sig" }, new GitHubReleaseAsset { Name = "PatchVietHoaInstaller_linux-x64.zip" } } };
+Check(GitHubReleaseService.FindAsset(rel, ".exe")?.Name == "PatchVietHoaInstaller_win-x64.exe", "FindAsset skips .sig (exe)");
+Check(GitHubReleaseService.FindAsset(rel, "linux")?.Name == "PatchVietHoaInstaller_linux-x64.zip", "FindAsset skips .sig (linux)");
+
 try { Directory.Delete(root, true); } catch { }

@@ -63,6 +63,8 @@ Xem báo cáo chi tiết trên VirusTotal: [Windows](https://www.virustotal.com/
 - Tự cập nhật nay yêu cầu chữ ký của người phát hành (ECDSA), nên chiếm được tài khoản GitHub cũng không giả được bản cập nhật.
 - Sửa lỗi tự cập nhật không khởi động lại app khi đang bật "Thu nhỏ xuống khay" (app bị ẩn xuống khay thay vì thoát nên không thay được file).
 - Ghi chú phát hành ở trang Cập nhật cao hơn và có thanh cuộn khi dài.
+- Bỏ mã xác thực bản dựng (BuildAuthenticity) vì đã có chữ ký cập nhật, hết cảnh báo nhầm cho người tự build.
+- Không chọn nhầm file chữ ký (.sig) làm bản cập nhật.
 - Thêm bộ test tự động (chạy trong CI trên Linux), bỏ file build tự sinh khỏi git.
 
 ### 4.4.2 (2026-12-13)

@@ -31,12 +31,6 @@ jobs:
             publish_file: PatchVietHoaInstaller
 
     runs-on: ${{ matrix.os }}
-    env:
-      # Đưa secret vào biến môi trường cấp JOB trước — KHÔNG được dùng "secrets.BUILD_SECRET" trực tiếp
-      # trong "if:" (GitHub cố tình chặn, xem lỗi "Unrecognized named-value: 'secrets'" nếu làm vậy),
-      # phải so sánh qua "env." như bên dưới.
-      BUILD_SECRET: ${{ secrets.BUILD_SECRET }}
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -47,15 +41,6 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"
-
-      # Token xác thực bản dựng (xem Services/BuildAuthenticity.cs) — CHỈ nhúng khi secret đã được cấu
-      # hình trong repo (Settings > Secrets and variables > Actions > BUILD_SECRET). Không có secret vẫn
-      # build/publish bình thường, chỉ là Token sẽ rỗng (giống build của người fork repo tự build).
-      - name: Write build authenticity secret (nếu có cấu hình)
-        if: ${{ env.BUILD_SECRET != '' }}
-        shell: bash
-        # Chỉ nhúng bản hash: ai tải app về cũng đọc được resource, không được để secret gốc trong đó.
-        run: printf '%s' "$BUILD_SECRET" | sha256sum | cut -d' ' -f1 > PatchVietHoaInstaller.Avalonia/BuildSecret.local.txt
 
       # Test nhanh logic cài/gỡ (chặn symlink, khôi phục file gốc, từ chối khi thiếu hash). Chỉ chạy trên Linux.
       - name: Test

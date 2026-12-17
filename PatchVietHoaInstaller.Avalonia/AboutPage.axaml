@@ -10,9 +10,6 @@
 			<TextBlock x:Name="TxtVersionGroup" Classes="Mono" Foreground="White" FontSize="13"
 			           HorizontalAlignment="Center"/>
 
-			<TextBlock x:Name="TxtBuildAuthenticity" Foreground="#8CFFFFFF" FontSize="11"
-			           HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="0,8,0,0"/>
-
 			<TextBlock Text="Phần mềm miễn phí giúp cài đặt các bản Việt hóa game do nhóm Dịch 2000s thực hiện. Mọi khoản phí được yêu cầu để lấy phần mềm này đều là lừa đảo."
 			           Foreground="#B8FFFFFF" FontSize="14" TextWrapping="Wrap" TextAlignment="Center"
 			           HorizontalAlignment="Center" Margin="0,12,0,22"/>

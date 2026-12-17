@@ -230,18 +230,20 @@ namespace VietHoaInstaller.Services
         /// </summary>
         public static GitHubReleaseAsset? FindAsset(GitHubRelease release, string? nameContains)
         {
-            if (release.Assets.Count == 0)
+            // File chữ ký (.sig) đi kèm asset chỉ để app kiểm tra, không bao giờ được chọn làm asset tải về.
+            var assets = release.Assets.FindAll(a => !a.Name.EndsWith(".sig", StringComparison.OrdinalIgnoreCase));
+            if (assets.Count == 0)
                 return null;
 
             List<GitHubReleaseAsset> matches = string.IsNullOrWhiteSpace(nameContains)
-                ? release.Assets
-                : release.Assets.FindAll(a => a.Name.Contains(nameContains, StringComparison.OrdinalIgnoreCase));
+                ? assets
+                : assets.FindAll(a => a.Name.Contains(nameContains, StringComparison.OrdinalIgnoreCase));
 
             if (matches.Count > 0)
                 return PickNewest(matches);
 
             // Không khớp tên nào & release chỉ có đúng 1 asset -> giữ hành vi cũ (an toàn cho 1 game = 1 release)
-            return release.Assets.Count == 1 ? release.Assets[0] : null;
+            return assets.Count == 1 ? assets[0] : null;
         }
 
         private static GitHubReleaseAsset PickNewest(List<GitHubReleaseAsset> matches)

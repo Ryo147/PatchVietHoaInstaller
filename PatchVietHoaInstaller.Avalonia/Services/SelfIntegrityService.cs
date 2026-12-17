@@ -26,13 +26,9 @@ namespace VietHoaInstaller.Services
     /// Tự kiểm tra chính file .exe đang chạy có đúng nguyên bản GitHub đã publish hay không, bằng cách
     /// so sánh SHA-256 của file đang chạy với digest GitHub trả về cho asset tương ứng.
     ///
-    /// KHÁC với "token xác thực bản dựng" (BuildAuthenticity, xem AboutPage/VietHoaInstaller.csproj):
-    /// token đó là hằng số NHÚNG SẴN trong file lúc build, nên nếu kẻ xấu chỉ chỉnh sửa trực tiếp file
-    /// .exe đã build sẵn (không build lại từ source) thì token vẫn y nguyên -> không phát hiện được.
-    /// Cơ chế ở đây khác về bản chất: giá trị "đáp án đúng" (digest) được LẤY TRỰC TIẾP từ GitHub API
-    /// mỗi lần app khởi động, không nằm sẵn trong file -> kẻ chỉnh sửa .exe không thể tự sửa luôn đáp
-    /// án đúng trừ khi họ xâm nhập được chính GitHub Releases của repo (khó hơn nhiều so với chỉnh 1
-    /// file .exe lẻ). Đây là lớp phòng thủ ĐỘC LẬP, bổ sung cho token tĩnh chứ không thay thế.
+    /// Giá trị "đáp án đúng" (digest) được LẤY TRỰC TIẾP từ GitHub API mỗi lần app khởi động, không nằm
+    /// sẵn trong file -> kẻ chỉnh sửa .exe không thể tự sửa luôn đáp án trừ khi xâm nhập được chính
+    /// GitHub Releases của repo.
     ///
     /// GIỚI HẠN CẦN HIỂU RÕ: đây vẫn là kiểm tra chạy BÊN TRONG chính file đang bị nghi ngờ. Một kẻ tấn
     /// công đủ trình độ, sau khi inject mã độc, có thể tìm và xóa/vô hiệu hóa luôn đoạn code gọi hàm
