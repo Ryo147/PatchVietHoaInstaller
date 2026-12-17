@@ -1,4 +1,4 @@
-# Gộp các bước phát hành sau khi đã push tag: đợi CI -> tải -> ký -> upload .sig -> ghi chú.
+﻿# Gộp các bước phát hành sau khi đã push tag: đợi CI -> tải -> ký -> upload .sig -> ghi chú.
 # Dùng:  .\tools\sign-release.ps1 4.4.3
 # Cần: gh đã đăng nhập (gh auth login), file khoa-bi-mat.txt ở thư mục gốc repo (hoặc -Key <đường dẫn>).
 # Ghi chú phát hành lấy từ release-notes/<tag>.txt nếu có file đó.
