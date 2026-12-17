@@ -12,8 +12,7 @@ namespace VietHoaInstaller.Services
     internal static class UpdateSignature
     {
         /// <summary>Khoá công khai (SubjectPublicKeyInfo, base64). Chạy "ReleaseSigner keygen" rồi dán giá trị in ra vào đây.</summary>
-        public const string PublicKey = "";
-
+        public const string PublicKey = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEu/DpJBnWsnUQ4wzDQMaqiKLy6pShRhYHrldrYO/AQ1/sfRQRC0OQclUNRGtwc+VwGcgszGgMlOLhrhEVQoqXhw==";
         private static byte[] Message(string tag, string assetName, string sha256Hex) =>
             Encoding.UTF8.GetBytes($"PatchVietHoaInstaller|v1|{tag}|{assetName}|{sha256Hex.ToLowerInvariant()}");
 
