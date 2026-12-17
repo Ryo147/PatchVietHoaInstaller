@@ -26,8 +26,10 @@
 								        IsVisible="False" Click="BtnUpdateNow_Click"/>
 							</StackPanel>
 						</Grid>
-						<TextBlock x:Name="TxtChangelog" Foreground="#8CFFFFFF" FontSize="12" TextWrapping="Wrap"
-						           Text="" IsVisible="False" MaxHeight="90" Margin="0,10,0,0"/>
+						<ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+							<TextBlock x:Name="TxtChangelog" Foreground="#8CFFFFFF" FontSize="12" TextWrapping="Wrap"
+							           Text="" IsVisible="False" Margin="0,10,10,0"/>
+						</ScrollViewer>
 					</StackPanel>
 				</Grid>
 			</Border>
