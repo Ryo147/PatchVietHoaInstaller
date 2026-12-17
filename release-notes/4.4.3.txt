@@ -1,0 +1,11 @@
+Cải thiện bảo mật và độ ổn định.
+
+- Tự cập nhật nay kiểm tra chữ ký của người phát hành, nên không thể bị giả mạo.
+- Không cài Patch khi không xác thực được file (hết lượt gọi API hoặc mất mạng) thay vì bỏ qua bước kiểm tra.
+- Cài và gỡ từ chối symlink/junction trong thư mục game.
+- Plague Inc: sao lưu file có sẵn trước khi cài, gỡ cài đặt sẽ khôi phục lại.
+- Cài dở dang vẫn gỡ được.
+- Không cho chọn lại game khi đang cài Patch.
+- Sửa lỗi tự cập nhật không khởi động lại app khi đang bật "Thu nhỏ xuống khay".
+
+Lưu ý: bản Linux tạm chưa tự kiểm tra file.

@@ -103,9 +103,8 @@ App chỉ tự cập nhật khi file có chữ ký (`<tên asset>.sig`) khớp k
 2. Dán dòng `public const string PublicKey = "..."` mà lệnh in ra vào `Services/UpdateSignature.cs`, commit, push.
 3. Sao lưu `khoa-bi-mat.txt` ở 2 nơi an toàn (không commit, không gửi ai). Mất khoá thì người dùng cũ không tự cập nhật được nữa; lộ khoá thì phải đổi khoá và phát hành lại.
 
-**Mỗi lần phát hành (sau khi push tag, CI tạo release xong):**
-1. `gh release download <tag> -R Ryo147/PatchVietHoaInstaller -D dist`
-2. `dotnet run --project tools/ReleaseSigner -- sign khoa-bi-mat.txt <tag> dist/PatchVietHoaInstaller_win-x64.exe dist/PatchVietHoaInstaller_linux-x64.zip`
-3. `gh release upload <tag> dist/*.sig -R Ryo147/PatchVietHoaInstaller`
+**Mỗi lần phát hành:** viết ghi chú (tiếng Việt, ngắn) vào `release-notes/<tag>.txt`, push tag, rồi chạy một lệnh:
 
-`<tag>` phải đúng chuỗi tag của release (ví dụ `4.4.3`). Trong lúc chưa có file `.sig`, app báo "chưa có chữ ký" và không tự cập nhật (người dùng vẫn tải tay được).
+`.\tools\sign-release.ps1 <tag>`
+
+Script tự đợi CI tạo release, tải file, ký, upload `.sig` và cập nhật ghi chú. Cần `gh auth login` một lần và `khoa-bi-mat.txt` ở thư mục gốc repo. `<tag>` phải đúng chuỗi tag của release (ví dụ `4.4.3`). Trong lúc chưa có file `.sig`, app báo "chưa có chữ ký" và không tự cập nhật (người dùng vẫn tải tay được).
