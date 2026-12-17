@@ -100,6 +100,14 @@ namespace VietHoaInstaller.Services
         private static string GetBackupFolder(string gameFolder) => Path.Combine(gameFolder, BackupFolderName);
         private static string GetManifestPath(string gameFolder) => Path.Combine(GetBackupFolder(gameFolder), ManifestFileName);
 
+        private static void SaveManifest(string gameFolder, InstallManifest manifest)
+        {
+            Directory.CreateDirectory(GetBackupFolder(gameFolder));
+            File.WriteAllText(
+                GetManifestPath(gameFolder),
+                JsonSerializer.Serialize(manifest, new JsonSerializerOptions { WriteIndented = true }));
+        }
+
         /// <summary>
         /// Đọc version patch THỰC SỰ đã cài vào thư mục này (ghi lại lúc InstallAsync thành công), không phụ thuộc
         /// vào KnownPatchVersion hardcode trong app. Dùng cho update-checker để biết chính xác máy này đang có
@@ -328,10 +336,7 @@ namespace VietHoaInstaller.Services
                     : OverwriteGameFiles(gameFolder, extractDir, progress);
                 manifest.PatchVersion = installedVersion;
 
-                Directory.CreateDirectory(GetBackupFolder(gameFolder));
-                File.WriteAllText(
-                    GetManifestPath(gameFolder),
-                    JsonSerializer.Serialize(manifest, new JsonSerializerOptions { WriteIndented = true }));
+                SaveManifest(gameFolder, manifest);
 
                 progress.Report(new InstallProgress(100, "Hoàn tất! Đã cài đặt Việt hóa."));
                 installSucceeded = true;
@@ -491,28 +496,37 @@ namespace VietHoaInstaller.Services
             int done = 0;
             var throttle = new ProgressThrottle();
 
-            foreach (var srcFile in allFiles)
+            try
             {
-                string relativePath = Path.GetRelativePath(extractDir, srcFile);
-                string destFile = Path.Combine(gameFolder, relativePath);
-                Directory.CreateDirectory(Path.GetDirectoryName(destFile)!);
-
-                string backupFile = Path.Combine(backupFolder, relativePath);
-                if (File.Exists(destFile) && !File.Exists(backupFile))
+                foreach (var srcFile in allFiles)
                 {
-                    Directory.CreateDirectory(Path.GetDirectoryName(backupFile)!);
-                    File.Copy(destFile, backupFile, overwrite: false);
-                }
+                    string relativePath = Path.GetRelativePath(extractDir, srcFile);
+                    string destFile = Path.Combine(gameFolder, relativePath);
+                    Directory.CreateDirectory(Path.GetDirectoryName(destFile)!);
 
-                File.Copy(srcFile, destFile, overwrite: true);
-                manifest.RelativeFiles.Add(relativePath);
+                    string backupFile = Path.Combine(backupFolder, relativePath);
+                    if (File.Exists(destFile) && !File.Exists(backupFile))
+                    {
+                        Directory.CreateDirectory(Path.GetDirectoryName(backupFile)!);
+                        File.Copy(destFile, backupFile, overwrite: false);
+                    }
 
-                done++;
-                if (throttle.ShouldReport(done, total))
-                {
-                    int pct = 82 + (int)((done / (double)total) * 16);
-                    progress.Report(new InstallProgress(pct, $"Đang cài đặt file ({done}/{total})..."));
+                    manifest.RelativeFiles.Add(relativePath);
+                    File.Copy(srcFile, destFile, overwrite: true);
+
+                    done++;
+                    if (throttle.ShouldReport(done, total))
+                    {
+                        int pct = 82 + (int)((done / (double)total) * 16);
+                        progress.Report(new InstallProgress(pct, $"Đang cài đặt file ({done}/{total})..."));
+                    }
                 }
+            }
+            catch
+            {
+                // Lưu danh sách file đã chép tới lúc lỗi để vẫn gỡ/khôi phục được, không để file mồ côi.
+                try { SaveManifest(gameFolder, manifest); } catch { }
+                throw;
             }
 
             return manifest;
@@ -538,21 +552,30 @@ namespace VietHoaInstaller.Services
             int done = 0;
             var throttle = new ProgressThrottle();
 
-            foreach (var srcFile in allFiles)
+            try
             {
-                string relativePath = Path.GetRelativePath(extractDir, srcFile);
-                string destFile = Path.Combine(modFolder, relativePath);
-                Directory.CreateDirectory(Path.GetDirectoryName(destFile)!);
-
-                File.Copy(srcFile, destFile, overwrite: true);
-                manifest.RelativeFiles.Add(relativePath);
-
-                done++;
-                if (throttle.ShouldReport(done, total))
+                foreach (var srcFile in allFiles)
                 {
-                    int pct = 82 + (int)((done / (double)total) * 16);
-                    progress.Report(new InstallProgress(pct, $"Đang copy mod ({done}/{total})..."));
+                    string relativePath = Path.GetRelativePath(extractDir, srcFile);
+                    string destFile = Path.Combine(modFolder, relativePath);
+                    Directory.CreateDirectory(Path.GetDirectoryName(destFile)!);
+
+                    manifest.RelativeFiles.Add(relativePath);
+                    File.Copy(srcFile, destFile, overwrite: true);
+
+                    done++;
+                    if (throttle.ShouldReport(done, total))
+                    {
+                        int pct = 82 + (int)((done / (double)total) * 16);
+                        progress.Report(new InstallProgress(pct, $"Đang copy mod ({done}/{total})..."));
+                    }
                 }
+            }
+            catch
+            {
+                // Lưu danh sách file đã chép tới lúc lỗi để vẫn gỡ/khôi phục được, không để file mồ côi.
+                try { SaveManifest(gameFolder, manifest); } catch { }
+                throw;
             }
 
             return manifest;

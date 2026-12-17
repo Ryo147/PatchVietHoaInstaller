@@ -59,6 +59,8 @@ Xem báo cáo chi tiết trên VirusTotal: [Windows](https://www.virustotal.com/
 - Không cho chọn lại game khi đang cài Patch.
 - Không cài Patch khi không lấy được hash xác thực từ GitHub (hết lượt gọi API hoặc mất mạng), thay vì bỏ qua bước kiểm tra.
 - Siết kiểm tra tính xác thực của bộ cài và quy trình build. Bản Linux tạm chưa tự kiểm tra file.
+- Cài dở dang (lỗi giữa chừng) vẫn lưu danh sách file đã chép, nên Gỡ cài đặt khôi phục được.
+- Thêm bộ test tự động (chạy trong CI trên Linux), bỏ file build tự sinh khỏi git.
 
 ### 4.4.2 (2026-12-13)
 

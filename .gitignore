@@ -76,3 +76,6 @@ publish/runtimes/win-x64/native/libSkiaSharp.dll
 publish/runtimes/win-x86/native/av_libglesv2.dll
 publish/runtimes/win-x86/native/libHarfBuzzSharp.dll
 publish/runtimes/win-x86/native/libSkiaSharp.dll
+# Mọi thư mục build tự sinh (kể cả tools/ và tests/)
+**/obj/
+**/bin/

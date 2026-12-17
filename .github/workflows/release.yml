@@ -57,6 +57,11 @@ jobs:
         # Chỉ nhúng bản hash: ai tải app về cũng đọc được resource, không được để secret gốc trong đó.
         run: printf '%s' "$BUILD_SECRET" | sha256sum | cut -d' ' -f1 > PatchVietHoaInstaller.Avalonia/BuildSecret.local.txt
 
+      # Test nhanh logic cài/gỡ (chặn symlink, khôi phục file gốc, từ chối khi thiếu hash). Chỉ chạy trên Linux.
+      - name: Test
+        if: runner.os == 'Linux'
+        run: dotnet run --project tests/PatchVietHoaInstaller.Tests -c Release
+
       - name: Publish (${{ matrix.rid }})
         shell: bash
         run: |
