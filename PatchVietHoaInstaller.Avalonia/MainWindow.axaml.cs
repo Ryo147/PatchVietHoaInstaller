@@ -395,7 +395,7 @@ namespace VietHoaInstaller
         /// UpdatesPage tự kiểm tra bản mới và đã tìm sẵn asset + hash; khi người dùng bấm "Cập nhật ngay"
         /// ở đó, nó báo về đây để thực hiện tải + tự thay thế + khởi động lại (cần quyền của cửa sổ chính).
         /// </summary>
-        private async void OnUpdateNowRequested(GitHubReleaseAsset asset, string? expectedHash)
+        private async void OnUpdateNowRequested(GitHubReleaseAsset asset, string? expectedHash, string tag)
         {
             var confirm = await SimpleMessageBox.ShowAsync(this,
                 "App sẽ tự tải bản cập nhật, đóng lại và khởi động lại phiên bản mới. Tiếp tục?",
@@ -414,7 +414,7 @@ namespace VietHoaInstaller
             try
             {
                 string newExePath = await AppUpdaterService.DownloadNewVersionAsync(
-                    asset.BrowserDownloadUrl, expectedHash, progress, CancellationToken.None);
+                    asset.BrowserDownloadUrl, expectedHash, tag, progress, CancellationToken.None);
 
                 _updatesPage.SetUpdateInProgress("Đang khởi động lại để áp dụng bản cập nhật...");
 

@@ -41,4 +41,16 @@ await s.UninstallAsync(game2, p);
 Check(File.ReadAllText(Path.Combine(game2, "winhttp.dll")) == "user-own" && !Directory.Exists(Path.Combine(game2, "VietHoaBackup")), "partial install can be uninstalled");
 bool Throws2(Action a) { try { a(); return false; } catch (Exception) { return true; } }
 
+using var sk = System.Security.Cryptography.ECDsa.Create(System.Security.Cryptography.ECCurve.NamedCurves.nistP256);
+string pub = Convert.ToBase64String(sk.ExportSubjectPublicKeyInfo());
+string fh = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(new byte[] { 1, 2, 3 }));
+string sg = VietHoaInstaller.Services.UpdateSignature.Sign(sk, "4.5.0", "app.exe", fh);
+Check(VietHoaInstaller.Services.UpdateSignature.Verify(pub, sg, "4.5.0", "app.exe", fh.ToLowerInvariant()), "signature valid");
+Check(!VietHoaInstaller.Services.UpdateSignature.Verify(pub, sg, "4.5.0", "app.exe", fh.Replace(fh[0], fh[0] == 'A' ? 'B' : 'A')), "signature rejects other file");
+Check(!VietHoaInstaller.Services.UpdateSignature.Verify(pub, sg, "4.4.0", "app.exe", fh), "signature rejects other tag");
+Check(!VietHoaInstaller.Services.UpdateSignature.Verify(pub, sg, "4.5.0", "other.exe", fh), "signature rejects other asset name");
+using var other = System.Security.Cryptography.ECDsa.Create(System.Security.Cryptography.ECCurve.NamedCurves.nistP256);
+Check(!VietHoaInstaller.Services.UpdateSignature.Verify(Convert.ToBase64String(other.ExportSubjectPublicKeyInfo()), sg, "4.5.0", "app.exe", fh), "signature rejects other key");
+Check(!VietHoaInstaller.Services.UpdateSignature.Verify("", sg, "4.5.0", "app.exe", fh) && !VietHoaInstaller.Services.UpdateSignature.Verify(pub, "not-base64!", "4.5.0", "app.exe", fh), "empty key or garbage refused");
+
 try { Directory.Delete(root, true); } catch { }

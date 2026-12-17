@@ -44,7 +44,7 @@ namespace VietHoaInstaller.Services
         /// theo OS, và nếu đó là ".zip" thì sẽ tự giải nén ra rồi tìm đúng file thực thi bên trong.
         /// </summary>
         public static async Task<string> DownloadNewVersionAsync(
-            string downloadUrl, string? expectedSha256, IProgress<AppUpdateProgress> progress, CancellationToken ct)
+            string downloadUrl, string? expectedSha256, string tag, IProgress<AppUpdateProgress> progress, CancellationToken ct)
         {
             PatchInstallerService.EnsureSafeDownloadUrl(downloadUrl);
 
@@ -104,6 +104,10 @@ namespace VietHoaInstaller.Services
                     try { File.Delete(tempDownloadPath); } catch { }
                     throw new InvalidOperationException("File cập nhật tải về bị lỗi (sai hash). Vui lòng thử lại sau.");
                 }
+
+                // Hash chỉ chứng minh file không hỏng khi tải. Chữ ký của người phát hành mới chứng minh file là thật.
+                try { await VerifySignatureAsync(downloadUrl, tag, actualHash, ct); }
+                catch { try { File.Delete(tempDownloadPath); } catch { } throw; }
             }
 
             // Asset không phải zip (vd .exe của Windows tải thẳng) -> chính nó đã là file thực thi.
@@ -111,6 +115,31 @@ namespace VietHoaInstaller.Services
                 return tempDownloadPath;
 
             return ExtractExecutableFromZip(tempDownloadPath);
+        }
+
+        private static async Task VerifySignatureAsync(string downloadUrl, string tag, string actualHash, CancellationToken ct)
+        {
+            const string manual = "Vui lòng tải bản mới tại trang GitHub của phần mềm.";
+            if (string.IsNullOrWhiteSpace(UpdateSignature.PublicKey))
+                throw new InvalidOperationException("Bản này chưa có khoá xác thực cập nhật nên không tự cập nhật được. " + manual);
+
+            string sigUrl = downloadUrl + ".sig";
+            PatchInstallerService.EnsureSafeDownloadUrl(sigUrl);
+
+            string signature;
+            try
+            {
+                using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                timeout.CancelAfter(TimeSpan.FromSeconds(30));
+                signature = await _http.GetStringAsync(sigUrl, timeout.Token);
+            }
+            catch (HttpRequestException)
+            {
+                throw new InvalidOperationException("Bản cập nhật chưa có chữ ký (file .sig) trên GitHub. " + manual);
+            }
+            if (signature.Length > 512 ||
+                !UpdateSignature.Verify(UpdateSignature.PublicKey, signature, tag, Path.GetFileName(new Uri(downloadUrl).AbsolutePath), actualHash))
+                throw new InvalidOperationException("Chữ ký của bản cập nhật không hợp lệ, có thể file đã bị thay. " + manual);
         }
 
         /// <summary>

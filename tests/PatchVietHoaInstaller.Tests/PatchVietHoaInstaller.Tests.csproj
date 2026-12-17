@@ -6,6 +6,6 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 	</PropertyGroup>
 	<ItemGroup>
-		<Compile Include="../../PatchVietHoaInstaller.Avalonia/Services/PatchInstallerService.cs;../../PatchVietHoaInstaller.Avalonia/Services/GitHubReleaseService.cs;../../PatchVietHoaInstaller.Avalonia/Services/SelfIntegrityService.cs;../../PatchVietHoaInstaller.Avalonia/Services/PlatformHelper.cs;../../PatchVietHoaInstaller.Avalonia/Models/*.cs" />
+		<Compile Include="../../PatchVietHoaInstaller.Avalonia/Services/PatchInstallerService.cs;../../PatchVietHoaInstaller.Avalonia/Services/GitHubReleaseService.cs;../../PatchVietHoaInstaller.Avalonia/Services/SelfIntegrityService.cs;../../PatchVietHoaInstaller.Avalonia/Services/PlatformHelper.cs;../../PatchVietHoaInstaller.Avalonia/Services/UpdateSignature.cs;../../PatchVietHoaInstaller.Avalonia/Models/*.cs" />
 	</ItemGroup>
 </Project>

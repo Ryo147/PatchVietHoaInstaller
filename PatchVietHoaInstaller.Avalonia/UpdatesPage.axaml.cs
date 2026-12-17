@@ -17,10 +17,11 @@ namespace VietHoaInstaller
 
         private GitHubReleaseAsset? _pendingAsset;
         private string? _pendingHash;
+        private string _pendingTag = "";
         private string? _releaseUrl;
 
         /// <summary>Báo cho Shell (MainWindow) biết người dùng bấm "Cập nhật ngay", kèm asset + hash đã tìm sẵn.</summary>
-        public event Action<GitHubReleaseAsset, string?>? UpdateNowRequested;
+        public event Action<GitHubReleaseAsset, string?, string>? UpdateNowRequested;
 
         public UpdatesPage()
         {
@@ -124,6 +125,7 @@ namespace VietHoaInstaller
                 {
                     _pendingAsset = asset;
                     _pendingHash = GitHubReleaseService.ExtractSha256Hex(asset.Digest);
+                    _pendingTag = release.TagName;
                     BtnUpdateNow.IsVisible = true;
                     BtnUpdateNow.IsEnabled = true;
                 }
@@ -145,7 +147,7 @@ namespace VietHoaInstaller
             if (_pendingAsset == null)
                 return;
 
-            UpdateNowRequested?.Invoke(_pendingAsset, _pendingHash);
+            UpdateNowRequested?.Invoke(_pendingAsset, _pendingHash, _pendingTag);
         }
 
         /// <summary>MainWindow gọi để báo tiến trình tải/cài trong lúc tự cập nhật.</summary>
