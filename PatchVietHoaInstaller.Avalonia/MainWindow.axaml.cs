@@ -423,7 +423,12 @@ namespace VietHoaInstaller
                 // dùng chọn/dò thư mục, không đợi tới lúc tự cập nhật mới lưu.
 
                 AppUpdaterService.LaunchUpdaterAndExit(newExePath, () =>
-                    (Avalonia.Application.Current?.ApplicationLifetime as Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?.Shutdown());
+                {
+                    // Phải đặt cờ này, nếu không MainWindow_Closing sẽ chặn đóng (thu nhỏ xuống khay) và
+                    // file .exe đang chạy không bao giờ được giải phóng để script thay thế.
+                    _isExitingForReal = true;
+                    (Avalonia.Application.Current?.ApplicationLifetime as Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?.Shutdown();
+                });
             }
             catch (Exception ex)
             {
