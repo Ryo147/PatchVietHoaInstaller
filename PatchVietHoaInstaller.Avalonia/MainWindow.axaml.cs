@@ -43,6 +43,11 @@ namespace VietHoaInstaller
 
             _libraryPage.InstallRequested += OnInstallRequestedFromLibrary;
             _updatesPage.UpdateNowRequested += OnUpdateNowRequested;
+            _updatesPage.PatchUpdateRequested += profile =>
+            {
+                OnInstallRequestedFromLibrary(profile);
+                ShowToast($"Bấm Cài đặt để cập nhật patch {profile.Title}");
+            };
             _settingsPage.AlwaysOnTopChanged += isOn => Topmost = isOn;
             _settingsPage.ClearActivityLogRequested += () => _homePage.ClearLog();
             _settingsPage.ToastRequested += ShowToast;
@@ -186,6 +191,9 @@ namespace VietHoaInstaller
                 resolveGameFolder: profile => settings.GameFolders.TryGetValue(profile.Name, out var folder) ? folder : null);
             var updates = checkResult.Updates;
 
+            // Trang Cập nhật (nếu đang mở) đổi trạng thái ngay, không cần người dùng mở lại tab.
+            _updatesPage.ApplyPatchCheck(checkResult);
+
             if (updates.Count > 0)
             {
                 NavUpdateDot.IsVisible = true; // tận dụng chấm đỏ có sẵn ở nút "Cập nhật"
@@ -212,17 +220,8 @@ namespace VietHoaInstaller
             {
                 if (checkResult.AnyCheckFailed)
                 {
-                    string message = checkResult.FailureStatus switch
-                    {
-                        GitHubFetchStatus.RateLimited =>
-                            "Đã đạt giới hạn số lần kiểm tra tới GitHub trong giờ này (không phải do mất mạng). Vui lòng thử lại sau ít phút.",
-                        GitHubFetchStatus.NetworkError =>
-                            "Không kết nối được tới GitHub. Vui lòng kiểm tra lại kết nối mạng rồi thử lại.",
-                        GitHubFetchStatus.NotFound =>
-                            "Không tìm thấy đúng bản Patch trên GitHub (có thể do cấu hình repo/tag/tên file bị sai). Vui lòng báo cho nhóm.",
-                        _ => "Không kiểm tra được bản Patch lúc này. Vui lòng thử lại sau ít phút."
-                    };
-                    App.ShowTrayNotification("Không kiểm tra được bản Patch", message);
+                    App.ShowTrayNotification("Không kiểm tra được bản Patch",
+                        PatchUpdateCheckerService.DescribeFailure(checkResult.FailureStatus));
                 }
                 else
                 {
@@ -254,7 +253,10 @@ namespace VietHoaInstaller
 
             // Vào tab Cập nhật rồi thì coi như người dùng đã thấy thông báo -> tắt chấm đỏ
             if (tag == "Updates")
+            {
                 NavUpdateDot.IsVisible = false;
+                _ = _updatesPage.RefreshAsync(); // trạng thái luôn mới mỗi lần mở tab (có cache 10 phút nên không tốn quota)
+            }
 
             // Cả 5 tab nằm chung 1 hàng ngang, chia đều nhau -> chỉ cần biết thứ tự
             int slotIndex = tag switch

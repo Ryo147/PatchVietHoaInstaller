@@ -28,6 +28,18 @@ namespace VietHoaInstaller.Services
     /// </summary>
     public static class PatchUpdateCheckerService
     {
+        /// <summary>Lời giải thích lỗi kiểm tra bản Patch, dùng chung cho toast (MainWindow) và trang Cập nhật.</summary>
+        public static string DescribeFailure(GitHubFetchStatus? status) => status switch
+        {
+            GitHubFetchStatus.RateLimited =>
+                "Đã đạt giới hạn số lần kiểm tra tới GitHub trong giờ này (không phải do mất mạng). Vui lòng thử lại sau ít phút.",
+            GitHubFetchStatus.NetworkError =>
+                "Không kết nối được tới GitHub. Vui lòng kiểm tra lại kết nối mạng rồi thử lại.",
+            GitHubFetchStatus.NotFound =>
+                "Không tìm thấy đúng bản Patch trên GitHub (có thể do cấu hình repo/tag/tên file bị sai). Vui lòng báo cho nhóm.",
+            _ => "Không kiểm tra được bản Patch lúc này. Vui lòng thử lại sau ít phút."
+        };
+
         /// <param name="profiles">Danh sách GameProfile cần kiểm tra.</param>
         /// <param name="resolveGameFolder">
         /// Hàm trả về thư mục game đã cài ứng với 1 profile (để đọc manifest tại đó), hoặc null/"" nếu

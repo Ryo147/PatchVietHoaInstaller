@@ -51,6 +51,15 @@ Xem báo cáo chi tiết trên VirusTotal: [Windows](https://www.virustotal.com/
 
 ## Phiên bản gần đây
 
+### 4.4.4 (2026-12-26)
+
+- Trang Cập nhật: mục Patch Việt hóa nay báo bản mới của từng game, có nút "Cập nhật" chuyển về Trang chủ với game đã chọn sẵn.
+- Trang Cập nhật tự làm mới khi mở tab và khi kiểm tra nền tìm thấy bản mới; thêm nút "Kiểm tra lại".
+- Bỏ biểu tượng cảm xúc ở trang Cập nhật.
+- Script tự cập nhật trên Windows dừng sau khoảng 30 giây nếu không thay được file (trước đây có thể lặp mãi).
+- Báo lỗi lên GitHub không còn kèm tên tài khoản Windows trong đường dẫn.
+- Ghi file cài đặt an toàn khi mất điện giữa chừng.
+
 ### 4.4.3 (2026-12-15)
 
 - Plague Inc: sao lưu file có sẵn trước khi cài, gỡ cài đặt sẽ khôi phục lại.

@@ -20,6 +20,8 @@
 								</StackPanel>
 							</StackPanel>
 							<StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+								<Button x:Name="BtnRecheck" Content="Kiểm tra lại" Classes="FlatCardButton"
+								        Click="BtnRecheck_Click"/>
 								<Button x:Name="TxtOpenReleaseLink" Content="Mở trên GitHub" Classes="FlatCardButton"
 								        IsVisible="False" Click="BtnOpenRelease_Click"/>
 								<Button x:Name="BtnUpdateNow" Content="Cập nhật ngay" Classes="FlatCardButton Accent"

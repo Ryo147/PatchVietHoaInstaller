@@ -209,18 +209,27 @@ namespace VietHoaInstaller.Services
             // tại đúng đường dẫn này để bị ghi đè nội dung script vào file bất kỳ.
             string batPath = Path.Combine(Path.GetTempPath(), "VietHoaInstaller_apply_update_" + Guid.NewGuid().ToString("N") + ".bat");
 
-            // Đợi 2 giây cho app thoát hẳn (giải phóng khóa file) -> thử move đè, nếu vẫn bị khóa thì thử lại vài lần
-            // -> khởi động lại app mới -> tự xóa chính file .bat này.
+            // Đợi 2 giây cho app thoát hẳn (giải phóng khóa file) -> thử move đè, nếu vẫn bị khóa thì thử lại tối đa
+            // 30 lần (~30 giây) -> khởi động lại app mới -> tự xóa chính file .bat này. Quá 30 lần (app cũ không chịu
+            // thoát, hoặc phần mềm diệt virus giữ file) thì bỏ cuộc và dọn file tạm, không để cmd ẩn quay mãi.
+            // Không dùng %tries% bên trong khối ngoặc ( ) vì cmd sẽ thay giá trị ngay khi đọc khối, không phải khi chạy.
             string script =
                 "@echo off\r\n" +
+                "set /a tries=0\r\n" +
                 "timeout /t 2 /nobreak > nul\r\n" +
                 ":retry\r\n" +
                 $"move /y \"{newExePath}\" \"{currentExePath}\" > nul 2>&1\r\n" +
-                "if errorlevel 1 (\r\n" +
-                "    timeout /t 1 /nobreak > nul\r\n" +
-                "    goto retry\r\n" +
-                ")\r\n" +
+                "if not errorlevel 1 goto done\r\n" +
+                "set /a tries+=1\r\n" +
+                "if %tries% geq 30 goto giveup\r\n" +
+                "timeout /t 1 /nobreak > nul\r\n" +
+                "goto retry\r\n" +
+                ":done\r\n" +
                 $"start \"\" \"{currentExePath}\"\r\n" +
+                "del \"%~f0\"\r\n" +
+                "exit /b\r\n" +
+                ":giveup\r\n" +
+                $"del \"{newExePath}\" > nul 2>&1\r\n" +
                 "del \"%~f0\"\r\n";
 
             File.WriteAllText(batPath, script);

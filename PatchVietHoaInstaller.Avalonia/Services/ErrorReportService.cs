@@ -21,6 +21,13 @@ namespace VietHoaInstaller.Services
         /// cho độ dài URL prefill New Issue, cắt bớt để tránh bị cắt cụt giữa chừng khó đọc.</summary>
         private const int MaxErrorDetailLength = 1500;
 
+        /// <summary>Thay thư mục profile của người dùng (vd C:\Users\ten) bằng "~" trước khi đưa ra Issue công khai.</summary>
+        internal static string HideUserProfile(string text)
+        {
+            string profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            return string.IsNullOrWhiteSpace(profile) ? text : text.Replace(profile, "~", StringComparison.OrdinalIgnoreCase);
+        }
+
         /// <summary>
         /// Hiện dialog hỏi có muốn báo lỗi không; nếu đồng ý, mở sẵn trang tạo Issue trên GitHub với
         /// tiêu đề + nội dung (kèm vài dòng log gần nhất) đã điền sẵn để người dùng chỉ cần bấm gửi.
@@ -58,6 +65,10 @@ namespace VietHoaInstaller.Services
                 errorDetail = errorDetail[..MaxErrorDetailLength] + "\n... (đã cắt bớt, xem log đầy đủ trên máy nếu cần)";
 
             string recentLog = AppLog.GetRecentLinesText(RecentLogLineCount);
+
+            // Issue GitHub là công khai: đường dẫn trong stack trace/log chứa tên tài khoản máy (C:\Users\<tên>\...).
+            errorDetail = HideUserProfile(errorDetail);
+            recentLog = HideUserProfile(recentLog);
 
             string issueTitle = gameName != null ? $"[BÁO LỖI TỰ ĐỘNG] {title} - {gameName}" : $"[BÁO LỖI TỰ ĐỘNG] {title}";
 

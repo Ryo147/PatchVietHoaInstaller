@@ -48,7 +48,11 @@ namespace VietHoaInstaller.Services
             {
                 Directory.CreateDirectory(SettingsDir);
                 var json = JsonSerializer.Serialize(settings, new JsonSerializerOptions { WriteIndented = true });
-                File.WriteAllText(SettingsPath, json);
+                // Ghi ra file tạm rồi đổi tên: tắt máy/mất điện giữa chừng không làm hỏng settings.json đang có
+                // (Load() nuốt lỗi và trả về cài đặt mặc định, người dùng sẽ mất thư mục các game đã chọn).
+                string tmp = SettingsPath + ".tmp";
+                File.WriteAllText(tmp, json);
+                File.Move(tmp, SettingsPath, overwrite: true);
             }
             catch
             {
