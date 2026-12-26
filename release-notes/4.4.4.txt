@@ -1,0 +1,10 @@
+Cập nhật trang Cập nhật và vài sửa lỗi nhỏ.
+
+- Trang Cập nhật nay báo khi Patch Việt hóa có bản mới. Mỗi game có bản mới sẽ có nút "Cập nhật": bấm vào sẽ chuyển về Trang chủ với game đã chọn sẵn, chỉ cần bấm Cài đặt.
+- Trang tự làm mới khi bạn mở tab và khi kiểm tra nền tìm thấy bản mới. Thêm nút "Kiểm tra lại" để kiểm tra ngay.
+- Bỏ biểu tượng cảm xúc ở trang Cập nhật.
+- Tự cập nhật trên Windows không còn bị treo ngầm nếu không thay được file (dừng sau khoảng 30 giây).
+- Báo lỗi lên GitHub không còn kèm tên tài khoản Windows trong đường dẫn.
+- Lưu cài đặt an toàn hơn khi máy tắt đột ngột.
+
+Lưu ý: bản Linux tạm chưa tự kiểm tra file.
